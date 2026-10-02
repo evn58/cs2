@@ -77,6 +77,8 @@ PLAYER_PROFILES: Dict[str, Dict[str, str]] = {
     "Brollan": {"team": "MOUZ", "role": "Rifler (Aggressive)", "country": "SE"},
     "Jimpphat": {"team": "MOUZ", "role": "Anchor / Lurker", "country": "FI"},
     "TeSeS": {"team": "Heroic", "role": "Support / Anchor", "country": "DK"},
+    "sh1ro": {"team": "Team Spirit", "role": "AWPer (Sniper)", "country": "RU"},
+    "molodoy": {"team": "FURIA", "role": "AWPer (Sniper)", "country": "KZ"},
 }
 
 TARGET_PLAYERS = set(PLAYER_PROFILES.keys())
