@@ -120,6 +120,16 @@ HLTV guards its match pages and demo downloads behind Cloudflare bot management.
 
 ## Getting Started
 
+### Portfolio radar export
+
+After parsing new demos, rebuild the portfolio heatmap data with:
+
+```bash
+python scripts/extract_radar_full.py
+```
+
+The script reads `data/lake/**/kills.parquet` and the local SQLite match catalog. It writes a compact manifest and one gzip JSON file per Steam ID to `../portfolio/public/data/cs2/radar/`. Each event retains its match ID, so the portfolio can show all matches or filter to one match. Only kills with valid player IDs and usable attacker and victim radar positions can be plotted. The export is static; run it again after ingesting more demos, then redeploy the portfolio.
+
 ### 1. Environment Setup
 
 The project uses the `cs2` conda environment:
