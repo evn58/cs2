@@ -8,8 +8,10 @@ from typing import Optional
 from curl_cffi import requests
 
 from src.config import (
+    BROWSER_IMPERSONATE,
     DEFAULT_HEADERS,
     HLTV_BASE_URL,
+    HLTV_MVP_EVENTS_URL,
     INITIAL_BACKOFF_SECONDS,
     MAX_REQUEST_DELAY_SECONDS,
     MAX_RETRIES,
@@ -34,6 +36,10 @@ class RateLimitError(Exception):
 class StealthHLTVClient:
     """Cautious HTTP client that mimics a real desktop browser and persists session cookies."""
 
+    @staticmethod
+    def _create_http_session() -> requests.Session:
+        return requests.Session(impersonate=BROWSER_IMPERSONATE)
+
     def __init__(
         self,
         min_delay: float = MIN_REQUEST_DELAY_SECONDS,
@@ -48,7 +54,7 @@ class StealthHLTVClient:
         self.initial_backoff = initial_backoff
         self.auto_auth = auto_auth
 
-        self._session = requests.Session(impersonate="chrome150")
+        self._session = self._create_http_session()
         self._last_request_time: float = 0.0
         self.consecutive_errors: int = 0
         self.user_agent = DEFAULT_HEADERS["User-Agent"]
@@ -56,17 +62,17 @@ class StealthHLTVClient:
         if self.auto_auth:
             self._init_session()
 
-    def _init_session(self, force: bool = False) -> None:
-        """Load or acquire active Cloudflare session cookies and matching User-Agent."""
+    def _init_session(self, force: bool = False, target_url: str = HLTV_MVP_EVENTS_URL) -> None:
+        """Load or acquire Cloudflare cookies and the matching Chrome User-Agent."""
         try:
-            session_data = get_or_create_session(force=force)
+            session_data = get_or_create_session(force=force, target_url=target_url)
             if session_data:
                 if force:
                     try:
                         self._session.close()
                     except Exception:
                         pass
-                    self._session = requests.Session(impersonate="chrome150")
+                    self._session = self._create_http_session()
                 if "user_agent" in session_data:
                     self.user_agent = session_data["user_agent"]
                 if "cookies" in session_data:
@@ -74,6 +80,15 @@ class StealthHLTVClient:
                     logger.info("Loaded %d session cookies into HTTP client.", len(session_data["cookies"]))
         except Exception as e:
             logger.warning("Could not auto-initialize session cookies: %s", e)
+            if force:
+                raise
+
+    def build_headers(self, referer: Optional[str] = None) -> dict[str, str]:
+        """Build one coherent header set without curl_cffi's conflicting defaults."""
+        headers = dict(DEFAULT_HEADERS)
+        headers["User-Agent"] = self.user_agent
+        headers["Referer"] = referer or HLTV_BASE_URL + "/"
+        return headers
 
     def _apply_rate_limit(self) -> None:
         """Enforce human-like polite pacing between successive requests."""
@@ -130,12 +145,7 @@ class StealthHLTVClient:
                 logger.info("Cache hit: loaded from %s (0 requests made)", cache_path.name)
                 return cached_content
 
-        headers = dict(DEFAULT_HEADERS)
-        headers["User-Agent"] = self.user_agent
-        if referer:
-            headers["Referer"] = referer
-        else:
-            headers["Referer"] = HLTV_BASE_URL + "/"
+        headers = self.build_headers(referer)
 
         for attempt in range(1, self.max_retries + 1):
             self._apply_rate_limit()
@@ -145,6 +155,7 @@ class StealthHLTVClient:
                 response = self._session.get(
                     url,
                     headers=headers,
+                    default_headers=False,
                     timeout=30,
                 )
                 self._last_request_time = time.time()
@@ -178,10 +189,10 @@ class StealthHLTVClient:
 
             except CloudflareChallengeError as e:
                 logger.warning("Cloudflare challenge encountered: %s", e)
-                if self.auto_auth and attempt <= 2:
+                if self.auto_auth and attempt <= 2 and attempt < self.max_retries:
                     logger.info("Attempting automated session refresh via Chrome CDP...")
-                    self._init_session(force=True)
-                    headers["User-Agent"] = self.user_agent
+                    self._init_session(force=True, target_url=url)
+                    headers = self.build_headers(referer)
                     time.sleep(2.0)
                     continue
                 else:

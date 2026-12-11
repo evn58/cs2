@@ -103,10 +103,12 @@ HLTV guards its match pages and demo downloads behind Cloudflare bot management.
 
 1. **Automated CDP Clearance (`session_manager.py`)**:
    - Uses your installed Google Chrome via Chrome DevTools Protocol (CDP) to clear Cloudflare's interactive Turnstile challenge once.
+   - Opens the actual protected target URL and verifies its rendered content before saving the session.
    - Extracts the resulting `cf_clearance` cookie and matching `User-Agent`, persisting them to disk.
 
 2. **TLS and HTTP/2 Impersonation (`curl_cffi`)**:
-   - Subsequent requests impersonate real desktop Chrome (`impersonate="chrome124"`), preventing TLS client hello (JA3/JA4) fingerprint detection.
+   - Subsequent requests use the closest supported real desktop Chrome profile (`chrome152`).
+   - Explicit request headers prevent `curl_cffi` from adding client hints that contradict the captured Chrome `User-Agent`.
 
 3. **Circuit Breaker**:
    - Every incoming response is checked for Cloudflare challenge markers (`"Just a moment..."`, Turnstile tokens, or 403 status).
@@ -156,7 +158,7 @@ python -m src.scraper.harvest_events
 
 Outputs:
 
-- [`data/catalog/mvp_events.json`](data/catalog/mvp_events.json) (65 events, 4,092+ maps)
+- [`data/catalog/mvp_events.json`](data/catalog/mvp_events.json) (73 events, 4,092+ maps)
 - Populates the `events` table in the SQLite database.
 
 ### 3. Harvest Matches, Demo Targets, and HLTV Stats
@@ -257,12 +259,26 @@ To orchestrate complete tournaments through harvesting, match crawling, demo res
 # Ingest an entire tournament by Event ID
 python -m src.tournament_runner --event 6865
 
-# Ingest multiple tournaments in batch
-python -m src.tournament_runner --events 6865,6972,7148
+# Limit a run to the first three chronological tournaments
+python -m src.tournament_runner --all --limit-events 3
 
 # Run all remaining pending tournaments across the entire catalog
-python -m src.tournament_runner --all-events
+python -m src.tournament_runner --all
+
+# Keep every extracted .dem on a separate disk; delete .rar after extraction
+CS2_STORAGE_DIR="/mnt/cs2-storage" python -m src.tournament_runner --all --keep-demos
+
+# Optionally retain the downloaded .rar archives as well
+CS2_STORAGE_DIR="/mnt/cs2-storage" python -m src.tournament_runner --all --keep-demos --keep-archives
 ```
+
+`CS2_STORAGE_DIR` moves `archives/`, `demos/`, and `lake/` to the selected disk. The event catalog, HTML cache, and SQLite database remain under the project's `data/` directory. For a persistent setting, add the following line to `.env.local` instead of prefixing every command:
+
+```bash
+CS2_STORAGE_DIR=/mnt/cs2-storage
+```
+
+Use the same storage setting on subsequent runs. With `--keep-demos`, already parsed demos are processed again only when their retained `.dem` files are missing. Without retention flags, raw `.rar` and `.dem` files are purged after successful parsing.
 
 ### 8. Live Incremental Event Syncer (`src.scraper.sync_live_events`)
 

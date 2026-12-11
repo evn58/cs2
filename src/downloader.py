@@ -15,6 +15,7 @@ from src.config import (
     UNAR_PATH,
 )
 from src.db import get_db
+from src.utils.browser_downloader import download_via_cdp
 from src.utils.client import StealthHLTVClient
 
 logging.basicConfig(
@@ -79,46 +80,50 @@ def download_demo_archive(demo_id: int, client: Optional[StealthHLTVClient] = No
                          (demo_id,))
             conn.commit()
 
-        headers = dict(client._session.headers)
-        headers["Referer"] = row["match_url"]
-        headers["User-Agent"] = client.user_agent
+        headers = client.build_headers(referer=row["match_url"])
 
         start_time = time.time()
         resp = client._session.get(
             row["download_url"],
             headers=headers,
+            default_headers=False,
             stream=True,
             allow_redirects=True,
             timeout=30,
         )
 
-        if resp.status_code in (403, 503):
+        # HLTV serves demo archives from r2-demos.hltv.org behind a Cloudflare
+        # managed challenge that curl_cffi cannot pass (it needs JS). When the
+        # direct stream is blocked, fall back to a real browser (Chrome via CDP).
+        if resp.status_code != 200:
             logger.warning(
-                "Demo %d download returned HTTP %d. Refreshing Cloudflare session via CDP...",
+                "Direct stream download of demo %d returned HTTP %d (Cloudflare challenge on "
+                "r2-demos.hltv.org). Falling back to browser (CDP) download...",
                 demo_id,
                 resp.status_code,
             )
-            client._init_session(force=True)
-            time.sleep(2.0)
-            headers = dict(client._session.headers)
-            headers["Referer"] = row["match_url"]
-            headers["User-Agent"] = client.user_agent
-            resp = client._session.get(
-                row["download_url"],
-                headers=headers,
-                stream=True,
-                allow_redirects=True,
-                timeout=30,
-            )
-
-        if resp.status_code != 200:
-            err_msg = f"Failed to download demo {demo_id}: HTTP {resp.status_code}"
-            logger.error(err_msg)
-            with get_db() as conn:
-                conn.execute("UPDATE demos SET status = 'FAILED', error_message = ? WHERE demo_id = ?",
-                             (err_msg, demo_id))
-                conn.commit()
-            raise RuntimeError(err_msg)
+            try:
+                downloaded_file = download_via_cdp(row["download_url"], download_dir=ARCHIVES_DIR)
+                if archive_path.exists():
+                    archive_path.unlink()
+                downloaded_file.replace(archive_path)
+                final_size_mb = archive_path.stat().st_size / (1024 * 1024)
+                logger.info("[COMPLETE] Browser-downloaded %s (%.1f MB)", archive_path.name, final_size_mb)
+                with get_db() as conn:
+                    conn.execute(
+                        "UPDATE demos SET status = 'DOWNLOADED', archive_path = ?, updated_at = CURRENT_TIMESTAMP WHERE demo_id = ?",
+                        (str(archive_path), demo_id),
+                    )
+                    conn.commit()
+                return archive_path
+            except Exception as e:
+                err_msg = f"Failed to download demo {demo_id} (browser fallback): {e}"
+                logger.error(err_msg)
+                with get_db() as conn:
+                    conn.execute("UPDATE demos SET status = 'FAILED', error_message = ? WHERE demo_id = ?",
+                                 (err_msg, demo_id))
+                    conn.commit()
+                raise RuntimeError(err_msg)
 
         total_size = int(resp.headers.get("content-length", 0))
         downloaded = 0

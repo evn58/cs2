@@ -20,11 +20,11 @@ from typing import Any, Dict, List, Optional
 
 from src.config import (
     ARCHIVES_DIR,
-    DATA_DIR,
     DEMOS_DIR,
     LAKE_DIR,
     MAX_REQUEST_DELAY_SECONDS,
     MIN_REQUEST_DELAY_SECONDS,
+    STORAGE_DIR,
 )
 from src.db import get_db, init_db
 from src.downloader import download_demo_archive, extract_demo_archive
@@ -42,7 +42,7 @@ logger = logging.getLogger("cs2_pipeline.pipeline")
 MIN_FREE_DISK_BYTES = 2 * 1024 * 1024 * 1024
 
 
-def check_disk_space(target_path: Path = DATA_DIR) -> float:
+def check_disk_space(target_path: Path = STORAGE_DIR) -> float:
     """Return free disk space in GB and raise error if below safety threshold."""
     usage = shutil.disk_usage(target_path)
     free_gb = usage.free / (1024 * 1024 * 1024)
@@ -65,6 +65,23 @@ def get_queue_summary() -> Dict[str, int]:
     return {row["status"]: row["cnt"] for row in rows}
 
 
+def _extracted_files_missing(serialized_paths: Optional[str]) -> bool:
+    """Return True when a parsed demo no longer has all retained .dem files."""
+    if not serialized_paths:
+        return True
+    try:
+        paths = json.loads(serialized_paths)
+    except (TypeError, json.JSONDecodeError):
+        return True
+    if not isinstance(paths, list) or not paths:
+        return True
+    return any(not Path(path).expanduser().is_file() for path in paths)
+
+
+def _archive_file_missing(archive_path: Optional[str]) -> bool:
+    return not archive_path or not Path(archive_path).expanduser().is_file()
+
+
 def fetch_pending_demos(
     event_id: Optional[int] = None,
     demo_id: Optional[int] = None,
@@ -72,6 +89,8 @@ def fetch_pending_demos(
     include_failed: bool = False,
     force: bool = False,
     limit: Optional[int] = None,
+    recover_missing_demos: bool = False,
+    recover_missing_archives: bool = False,
 ) -> List[Dict[str, Any]]:
     """Query demo targets from SQLite database matching filter criteria."""
     query = """
@@ -96,20 +115,48 @@ def fetch_pending_demos(
         query += " AND m.event_id = ?"
         params.append(event_id)
 
+    recovery_enabled = recover_missing_demos or recover_missing_archives
     if not force and not demo_id and not match_id:
+        pending_statuses = "'DISCOVERED', 'DOWNLOADING', 'DOWNLOADED', 'EXTRACTED'"
         if include_failed:
-            query += " AND d.status IN ('DISCOVERED', 'DOWNLOADING', 'DOWNLOADED', 'EXTRACTED', 'FAILED')"
+            pending_statuses += ", 'FAILED'"
+        if recovery_enabled:
+            query += f" AND (d.status IN ({pending_statuses}) OR d.status = 'PARSED')"
         else:
-            query += " AND d.status IN ('DISCOVERED', 'DOWNLOADING', 'DOWNLOADED', 'EXTRACTED')"
+            query += f" AND d.status IN ({pending_statuses})"
 
     query += " ORDER BY m.event_id ASC, d.match_id ASC"
 
-    if limit:
+    # Apply the limit after filtering retained files when recovery is enabled.
+    if limit and not recovery_enabled:
         query += f" LIMIT {int(limit)}"
 
     with get_db() as conn:
         rows = conn.execute(query, params).fetchall()
-        return [dict(row) for row in rows]
+
+    targets: List[Dict[str, Any]] = []
+    for row in rows:
+        target = dict(row)
+        if (
+            target["status"] == "PARSED"
+            and recovery_enabled
+            and not force
+            and not demo_id
+            and not match_id
+        ):
+            missing_demos = recover_missing_demos and _extracted_files_missing(
+                target.get("extracted_paths_json")
+            )
+            missing_archive = recover_missing_archives and _archive_file_missing(
+                target.get("archive_path")
+            )
+            if not missing_demos and not missing_archive:
+                continue
+        targets.append(target)
+
+    if limit and recovery_enabled:
+        targets = targets[: int(limit)]
+    return targets
 
 
 def process_single_demo(
@@ -284,6 +331,8 @@ def run_pipeline(
         match_id=match_id,
         force=force,
         limit=limit,
+        recover_missing_demos=keep_demos,
+        recover_missing_archives=keep_archives,
     )
 
     logger.info("Found %d demo targets matching criteria.", len(targets))

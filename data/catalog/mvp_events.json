@@ -27,20 +27,20 @@
     "end_date": null
   },
   {
-    "event_id": 6975,
-    "name": "BLAST Premier Fall Final 2023",
-    "winner": "Vitality",
-    "maps_count": 32,
-    "results_url": "https://www.hltv.org/results?event=6975",
-    "start_date": null,
-    "end_date": null
-  },
-  {
     "event_id": 6868,
     "name": "ESL Challenger J\u00f6nk\u00f6ping 2023",
     "winner": "Monte",
     "maps_count": 23,
     "results_url": "https://www.hltv.org/results?event=6868",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 6975,
+    "name": "BLAST Premier Fall Final 2023",
+    "winner": "Vitality",
+    "maps_count": 32,
+    "results_url": "https://www.hltv.org/results?event=6975",
     "start_date": null,
     "end_date": null
   },
@@ -63,20 +63,20 @@
     "end_date": null
   },
   {
-    "event_id": 6976,
-    "name": "BLAST Premier World Final 2023",
-    "winner": "Vitality",
-    "maps_count": 29,
-    "results_url": "https://www.hltv.org/results?event=6976",
-    "start_date": null,
-    "end_date": null
-  },
-  {
     "event_id": 6869,
     "name": "ESL Challenger Atlanta 2023",
     "winner": "Virtus.pro",
     "maps_count": 22,
     "results_url": "https://www.hltv.org/results?event=6869",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 6976,
+    "name": "BLAST Premier World Final 2023",
+    "winner": "Vitality",
+    "maps_count": 29,
+    "results_url": "https://www.hltv.org/results?event=6976",
     "start_date": null,
     "end_date": null
   },
@@ -387,20 +387,20 @@
     "end_date": null
   },
   {
-    "event_id": 8067,
-    "name": "Thunderpick World Championship 2025",
-    "winner": "FURIA",
-    "maps_count": 38,
-    "results_url": "https://www.hltv.org/results?event=8067",
-    "start_date": null,
-    "end_date": null
-  },
-  {
     "event_id": 8027,
     "name": "CS Asia Championships 2025",
     "winner": "Legacy",
     "maps_count": 68,
     "results_url": "https://www.hltv.org/results?event=8027",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8067,
+    "name": "Thunderpick World Championship 2025",
+    "winner": "FURIA",
+    "maps_count": 38,
+    "results_url": "https://www.hltv.org/results?event=8067",
     "start_date": null,
     "end_date": null
   },
@@ -513,20 +513,20 @@
     "end_date": null
   },
   {
-    "event_id": 8243,
-    "name": "IEM Atlanta 2026",
-    "winner": "Natus Vincere",
-    "maps_count": 73,
-    "results_url": "https://www.hltv.org/results?event=8243",
-    "start_date": null,
-    "end_date": null
-  },
-  {
     "event_id": 8049,
     "name": "PGL Astana 2026",
     "winner": "Spirit",
     "maps_count": 96,
     "results_url": "https://www.hltv.org/results?event=8049",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8243,
+    "name": "IEM Atlanta 2026",
+    "winner": "Natus Vincere",
+    "maps_count": 73,
+    "results_url": "https://www.hltv.org/results?event=8243",
     "start_date": null,
     "end_date": null
   },
@@ -587,9 +587,72 @@
   {
     "event_id": 8266,
     "name": "FISSURE Playground 3",
-    "winner": null,
-    "maps_count": 64,
+    "winner": "Legacy",
+    "maps_count": 69,
     "results_url": "https://www.hltv.org/results?event=8266",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8057,
+    "name": "StarLadder StarSeries Fall 2026",
+    "winner": "Vitality",
+    "maps_count": 36,
+    "results_url": "https://www.hltv.org/results?event=8057",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8244,
+    "name": "ESL Pro League Season 24",
+    "winner": "Vitality",
+    "maps_count": 99,
+    "results_url": "https://www.hltv.org/results?event=8244",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8932,
+    "name": "Thunderpick World Championship 2026",
+    "winner": "FURIA",
+    "maps_count": 37,
+    "results_url": "https://www.hltv.org/results?event=8932",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8050,
+    "name": "PGL Masters Bucharest 2026",
+    "winner": "FURIA",
+    "maps_count": 97,
+    "results_url": "https://www.hltv.org/results?event=8050",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8245,
+    "name": "IEM Beijing 2026",
+    "winner": "MOUZ",
+    "maps_count": 74,
+    "results_url": "https://www.hltv.org/results?event=8245",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8251,
+    "name": "BLAST Rivals 2026 Season 2",
+    "winner": "FURIA",
+    "maps_count": 33,
+    "results_url": "https://www.hltv.org/results?event=8251",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "winner": null,
+    "maps_count": 91,
+    "results_url": "https://www.hltv.org/results?event=8302",
     "start_date": null,
     "end_date": null
   }

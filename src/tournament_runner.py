@@ -3,8 +3,8 @@
 Coordinates the complete lifecycle per event in chronological order:
 1. Harvest matches, GOTV demo URLs, and official HLTV boxscores with Round Swing.
 2. Ingest, unpack, parse, and write Snappy Parquet lake tables via the rolling worker.
-3. Auto-purge raw .rar and .dem files to ensure minimal peak disk usage.
-4. Checkpoint state after every match, enabling seamless pause/resume.
+3. Optionally preserves raw .dem files and .rar archives on the configured storage disk.
+4. Checkpoints state after every match, enabling seamless pause/resume.
 """
 import argparse
 import json
@@ -15,11 +15,7 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from src.config import (
-    CATALOG_DIR,
-    DATA_DIR,
-    LAKE_DIR,
-)
+from src.config import CATALOG_DIR, LAKE_DIR, STORAGE_DIR
 from src.db import get_db, init_db
 from src.pipeline import check_disk_space, run_pipeline
 from src.scraper.harvest_matches import harvest_matches_for_event
@@ -80,7 +76,12 @@ def get_event_progress(event_id: int) -> Dict[str, Any]:
     }
 
 
-def process_event(event: Dict[str, Any], force: bool = False) -> Dict[str, Any]:
+def process_event(
+    event: Dict[str, Any],
+    force: bool = False,
+    keep_demos: bool = False,
+    keep_archives: bool = False,
+) -> Dict[str, Any]:
     """Execute match harvesting and demo parsing for a single tournament."""
     event_id = event["event_id"]
     event_name = event["name"]
@@ -88,7 +89,8 @@ def process_event(event: Dict[str, Any], force: bool = False) -> Dict[str, Any]:
     check_disk_space()
     progress = get_event_progress(event_id)
 
-    if not force and progress["is_complete"]:
+    # With retention enabled, completed events are checked for missing raw files.
+    if not force and progress["is_complete"] and not (keep_demos or keep_archives):
         logger.info(
             "Tournament %d (%s) already 100%% parsed (%d/%d matches). Skipping.",
             event_id,
@@ -123,8 +125,8 @@ def process_event(event: Dict[str, Any], force: bool = False) -> Dict[str, Any]:
     logger.info("Phase 2: Ingesting and parsing demos into Parquet lake for %s...", event_name)
     pipeline_res = run_pipeline(
         event_id=event_id,
-        keep_demos=False,
-        keep_archives=False,
+        keep_demos=keep_demos,
+        keep_archives=keep_archives,
         force=force,
     )
 
@@ -143,6 +145,8 @@ def run_all_tournaments(
     limit_events: Optional[int] = None,
     specific_event: Optional[int] = None,
     force: bool = False,
+    keep_demos: bool = False,
+    keep_archives: bool = False,
 ) -> None:
     """Run pipeline sequentially across tournaments."""
     init_db()
@@ -160,15 +164,21 @@ def run_all_tournaments(
         targets = targets[:limit_events]
 
     logger.info(
-        "Beginning tournament runner for %d tournaments (Free Disk: %.1f GB)...",
+        "Beginning tournament runner for %d tournaments (Storage: %s, Free Disk: %.1f GB)...",
         len(targets),
+        STORAGE_DIR,
         check_disk_space(),
     )
 
     for idx, event in enumerate(targets, 1):
         try:
             logger.info("--- Tournament [%d/%d] ---", idx, len(targets))
-            process_event(event, force=force)
+            process_event(
+                event,
+                force=force,
+                keep_demos=keep_demos,
+                keep_archives=keep_archives,
+            )
         except Exception as e:
             logger.error(
                 "Error processing tournament %d (%s): %s",
@@ -249,6 +259,8 @@ if __name__ == "__main__":
     parser.add_argument("--event", type=int, default=None, help="Process a specific tournament event ID")
     parser.add_argument("--limit-events", type=int, default=None, help="Limit number of tournaments to process")
     parser.add_argument("--force", action="store_true", help="Reprocess already completed tournaments")
+    parser.add_argument("--keep-demos", action="store_true", help="Keep extracted .dem files and restore missing ones")
+    parser.add_argument("--keep-archives", action="store_true", help="Keep downloaded .rar archives and restore missing ones")
     parser.add_argument("--status", action="store_true", help="Display global tournament progress dashboard")
 
     args = parser.parse_args()
@@ -260,4 +272,6 @@ if __name__ == "__main__":
             limit_events=args.limit_events,
             specific_event=args.event,
             force=args.force,
+            keep_demos=args.keep_demos,
+            keep_archives=args.keep_archives,
         )

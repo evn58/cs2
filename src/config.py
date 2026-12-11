@@ -52,9 +52,12 @@ EVENTS_CACHE_DIR = CACHE_DIR / "events"
 MATCHES_CACHE_DIR = CACHE_DIR / "matches"
 CATALOG_DIR = DATA_DIR / "catalog"
 DATABASE_PATH = CATALOG_DIR / "cs2_pro_demos.sqlite"
-ARCHIVES_DIR = DATA_DIR / "archives"
-DEMOS_DIR = DATA_DIR / "demos"
-LAKE_DIR = DATA_DIR / "lake"
+
+# Large artifacts can live on a separate disk. Catalog, cache, and SQLite stay local.
+STORAGE_DIR = Path(os.getenv("CS2_STORAGE_DIR", str(DATA_DIR))).expanduser().resolve()
+ARCHIVES_DIR = STORAGE_DIR / "archives"
+DEMOS_DIR = STORAGE_DIR / "demos"
+LAKE_DIR = STORAGE_DIR / "lake"
 
 # Extraction tool paths (prefer unar for full RAR5 support on macOS)
 UNAR_PATH = shutil.which("unar") or "/opt/homebrew/bin/unar"
@@ -67,6 +70,7 @@ for path in (
     EVENTS_CACHE_DIR,
     MATCHES_CACHE_DIR,
     CATALOG_DIR,
+    STORAGE_DIR,
     ARCHIVES_DIR,
     DEMOS_DIR,
     LAKE_DIR,
@@ -86,22 +90,25 @@ MAX_REQUEST_DELAY_SECONDS = 9.0
 MAX_RETRIES = 3
 INITIAL_BACKOFF_SECONDS = 45.0
 
-# Realistic Browser Headers
+# Closest Chrome TLS/HTTP2 profile available in curl_cffi 0.17.x.
+BROWSER_IMPERSONATE = "chrome152"
+DEFAULT_USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/152.0.0.0 Safari/537.36"
+)
+
+# Request headers shared by all callers. Client hints are intentionally omitted:
+# curl_cffi otherwise inserts hints for its impersonation profile, which can
+# contradict the User-Agent captured from the actual Chrome CDP session.
 DEFAULT_HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/124.0.0.0 Safari/537.36"
-    ),
+    "User-Agent": DEFAULT_USER_AGENT,
     "Accept": (
         "text/html,application/xhtml+xml,application/xml;q=0.9,"
         "image/avif,image/webp,image/apng,*/*;q=0.8,"
         "application/signed-exchange;v=b3;q=0.7"
     ),
     "Accept-Language": "en-US,en;q=0.9",
-    "Sec-CH-UA": '"Chromium";v="124", "Google Chrome";v="124", "Not-A.Brand";v="99"',
-    "Sec-CH-UA-Mobile": "?0",
-    "Sec-CH-UA-Platform": '"macOS"',
     "Sec-Fetch-Dest": "document",
     "Sec-Fetch-Mode": "navigate",
     "Sec-Fetch-Site": "same-origin",
