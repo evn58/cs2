@@ -1,20 +1,13 @@
 """Extractor for official HLTV match stats, player scoreboards, and map results."""
 import logging
 import re
-import sys
-from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 from bs4 import BeautifulSoup
 
-from src.config import MATCHES_CACHE_DIR
+from src.config import MATCHES_CACHE_DIR, setup_logging
 from src.db import get_db, upsert_hltv_map_stat, upsert_hltv_player_stat
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-    handlers=[logging.StreamHandler(sys.stdout)],
-)
-logger = logging.getLogger("cs2_pipeline.harvest_stats")
+logger = logging.getLogger(__name__)
 
 
 def parse_hltv_match_stats(html_content: str, match_id: int, event_id: int) -> Dict[str, Any]:
@@ -185,6 +178,7 @@ def extract_stats_for_event(event_id: int) -> None:
 
 
 if __name__ == "__main__":
+    setup_logging()
     import argparse
     parser = argparse.ArgumentParser(description="Extract HLTV stats from cached match HTML files.")
     parser.add_argument("--event", type=int, default=6865, help="Event ID (default: 6865 for IEM Sydney 2023)")

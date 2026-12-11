@@ -1,19 +1,16 @@
 """Harvest matches, demo download links, and official HLTV stats with cautious rate limiting and caching."""
 import argparse
-import json
 import logging
 import re
-import sys
-from datetime import datetime
-from pathlib import Path
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 from bs4 import BeautifulSoup
 
 from src.config import (
     EVENTS_CACHE_DIR,
     MATCHES_CACHE_DIR,
-    CATALOG_DIR,
     HLTV_BASE_URL,
+    setup_logging,
 )
 from src.db import (
     get_db,
@@ -22,16 +19,10 @@ from src.db import (
     upsert_hltv_map_stat,
     upsert_hltv_player_stat,
 )
-from src.models import Match
 from src.scraper.harvest_stats import parse_hltv_match_stats
 from src.utils.client import StealthHLTVClient
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-    handlers=[logging.StreamHandler(sys.stdout)],
-)
-logger = logging.getLogger("cs2_pipeline.harvest_matches")
+logger = logging.getLogger(__name__)
 
 
 def parse_event_matches_html(html_content: str, event_id: int, event_name: str = "") -> List[Dict[str, Any]]:
@@ -59,10 +50,9 @@ def parse_event_matches_html(html_content: str, event_id: int, event_name: str =
         team1_name = team1_elem.find("div", class_="team").text.strip() if team1_elem and team1_elem.find("div", class_="team") else "Unknown"
         team2_name = team2_elem.find("div", class_="team").text.strip() if team2_elem and team2_elem.find("div", class_="team") else "Unknown"
 
-        score_won = r.find("span", class_="score-won")
-        score_lost = r.find("span", class_="score-lost")
-        score1 = int(score_lost.text.strip()) if score_lost else 0
-        score2 = int(score_won.text.strip()) if score_won else 0
+        # Spans appear in team order; the won/lost classes only mark the winner.
+        scores = [int(s.text.strip()) for s in r.select("span.score-won, span.score-lost")]
+        score1, score2 = scores[:2] if len(scores) >= 2 else (0, 0)
 
         format_elem = r.find("div", class_="map-text")
         match_format = format_elem.text.strip().lower() if format_elem else "bo3"
@@ -70,7 +60,7 @@ def parse_event_matches_html(html_content: str, event_id: int, event_name: str =
         unix_ts = r.get("data-zonedgrouping-entry-unix")
         match_date = None
         if unix_ts and unix_ts.isdigit():
-            match_date = datetime.utcfromtimestamp(int(unix_ts) / 1000.0).strftime("%Y-%m-%d %H:%M:%S")
+            match_date = datetime.fromtimestamp(int(unix_ts) / 1000.0, timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
 
         matches.append({
             "match_id": match_id,
@@ -208,6 +198,7 @@ def harvest_matches_for_event(
 
 
 if __name__ == "__main__":
+    setup_logging()
     parser = argparse.ArgumentParser(description="Harvest matches, demos, and HLTV stats for an event.")
     parser.add_argument("--event", type=int, default=6865, help="HLTV Event ID (default: 6865 for IEM Sydney 2023)")
     parser.add_argument("--max-matches", type=int, default=None, help="Limit number of match pages to crawl")

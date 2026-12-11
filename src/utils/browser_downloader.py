@@ -9,31 +9,17 @@ import asyncio
 import json
 import logging
 import os
-import subprocess
 import time
-import urllib.request
 from pathlib import Path
-from typing import List, Optional
+from typing import List
 
 import websockets
 
-logger = logging.getLogger("cs2_pipeline.browser_downloader")
+from src.utils.chrome import start_chrome, stop_chrome, wait_for_cdp_endpoint
 
-CHROME_BIN = "/usr/bin/google-chrome"
+logger = logging.getLogger(__name__)
+
 CDP_PORT = 9223
-USER_DATA_DIR = "/tmp/chrome_cs2_downloads"
-
-
-def _wait_for_cdp_endpoint(port: int, timeout: float = 60.0) -> Optional[dict]:
-    """Poll Chrome's CDP endpoint until it is responsive."""
-    start = time.time()
-    while time.time() - start < timeout:
-        try:
-            resp = urllib.request.urlopen(f"http://127.0.0.1:{port}/json/version", timeout=1.0)
-            return json.loads(resp.read().decode("utf-8"))
-        except Exception:
-            time.sleep(0.5)
-    return None
 
 
 def _find_new_files(download_dir: Path, before: List[str]) -> List[Path]:
@@ -137,33 +123,13 @@ def download_via_cdp(url: str, download_dir: Path, timeout: float = 180.0) -> Pa
     download_dir.mkdir(parents=True, exist_ok=True)
     before = os.listdir(download_dir)
 
-    subprocess.run(
-        ["pkill", "-f", f"remote-debugging-port={CDP_PORT}"], stderr=subprocess.DEVNULL
-    )
-    time.sleep(0.5)
-
-    cmd = [
-        CHROME_BIN,
-        f"--remote-debugging-port={CDP_PORT}",
-        f"--user-data-dir={USER_DATA_DIR}",
-        "--no-first-run",
-        "--no-default-browser-check",
-        "about:blank",
-    ]
-    proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-
+    proc = start_chrome(CDP_PORT, "chrome_cs2_downloads")
     try:
-        ver = _wait_for_cdp_endpoint(CDP_PORT)
+        ver = wait_for_cdp_endpoint(CDP_PORT)
         if not ver:
             raise RuntimeError("Timed out waiting for Chrome CDP endpoint.")
         return asyncio.run(
             _navigate_and_download(ver["webSocketDebuggerUrl"], url, download_dir, before, timeout)
         )
     finally:
-        subprocess.run(
-            ["pkill", "-f", f"remote-debugging-port={CDP_PORT}"], stderr=subprocess.DEVNULL
-        )
-        try:
-            proc.kill()
-        except Exception:
-            pass
+        stop_chrome(proc)

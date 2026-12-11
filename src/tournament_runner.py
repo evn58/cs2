@@ -9,23 +9,15 @@ Coordinates the complete lifecycle per event in chronological order:
 import argparse
 import json
 import logging
-import shutil
-import sys
-import time
-from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from src.config import CATALOG_DIR, LAKE_DIR, STORAGE_DIR
+from src.config import CATALOG_DIR, LAKE_DIR, STORAGE_DIR, setup_logging
 from src.db import get_db, init_db
 from src.pipeline import check_disk_space, run_pipeline
 from src.scraper.harvest_matches import harvest_matches_for_event
+from src.utils.client import CloudflareChallengeError
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-    handlers=[logging.StreamHandler(sys.stdout)],
-)
-logger = logging.getLogger("cs2_pipeline.tournament_runner")
+logger = logging.getLogger(__name__)
 
 
 def load_chronological_events() -> List[Dict[str, Any]]:
@@ -187,8 +179,7 @@ def run_all_tournaments(
                 e,
                 exc_info=True,
             )
-            # If Cloudflare block occurs, pause to protect IP
-            if "challenge" in str(e).lower() or "cloudflare" in str(e).lower():
+            if isinstance(e, CloudflareChallengeError):
                 logger.critical("Cloudflare challenge encountered. Halting runner to protect IP.")
                 break
 
@@ -252,6 +243,7 @@ def display_global_dashboard() -> None:
 
 
 if __name__ == "__main__":
+    setup_logging()
     parser = argparse.ArgumentParser(
         description="Master tournament runner across all CS2 MVP events."
     )

@@ -6,6 +6,7 @@ exporting normalized columnar Parquet tables to the data lake.
 """
 import logging
 import re
+from bisect import bisect_left
 from pathlib import Path
 from typing import Any, Callable, Dict, Optional, Tuple
 
@@ -14,31 +15,9 @@ import polars as pl
 from demoparser2 import DemoParser
 
 from src.config import LAKE_DIR
+from src.radar import normalize_radar_coords
 
 logger = logging.getLogger(__name__)
-
-# Official radar calibration parameters for standard competitive CS2 maps
-# Formula:
-#   radar_x = (world_x - pos_x) / (scale * 1024.0)
-#   radar_y = (pos_y - world_y) / (scale * 1024.0)
-MAP_RADAR_CALIBRATION: Dict[str, Dict[str, float]] = {
-    "de_anubis": {"pos_x": -2796.0, "pos_y": 3328.0, "scale": 5.22},
-    "anubis": {"pos_x": -2796.0, "pos_y": 3328.0, "scale": 5.22},
-    "de_ancient": {"pos_x": -2953.0, "pos_y": 2164.0, "scale": 5.0},
-    "ancient": {"pos_x": -2953.0, "pos_y": 2164.0, "scale": 5.0},
-    "de_inferno": {"pos_x": -2087.0, "pos_y": 3870.0, "scale": 4.9},
-    "inferno": {"pos_x": -2087.0, "pos_y": 3870.0, "scale": 4.9},
-    "de_mirage": {"pos_x": -3230.0, "pos_y": 1713.0, "scale": 5.0},
-    "mirage": {"pos_x": -3230.0, "pos_y": 1713.0, "scale": 5.0},
-    "de_nuke": {"pos_x": -3453.0, "pos_y": 2887.0, "scale": 7.0},
-    "nuke": {"pos_x": -3453.0, "pos_y": 2887.0, "scale": 7.0},
-    "de_vertigo": {"pos_x": -3168.0, "pos_y": 1762.0, "scale": 4.0},
-    "vertigo": {"pos_x": -3168.0, "pos_y": 1762.0, "scale": 4.0},
-    "de_dust2": {"pos_x": -2476.0, "pos_y": 3239.0, "scale": 4.4},
-    "dust2": {"pos_x": -2476.0, "pos_y": 3239.0, "scale": 4.4},
-    "de_overpass": {"pos_x": -4820.0, "pos_y": 3540.0, "scale": 5.2},
-    "overpass": {"pos_x": -4820.0, "pos_y": 3540.0, "scale": 5.2},
-}
 
 ROUND_WIN_REASONS: Dict[int, str] = {
     1: "target_bombed",
@@ -62,29 +41,6 @@ def to_df(data: Any) -> pd.DataFrame:
     return pd.DataFrame()
 
 
-def normalize_radar_coords(
-    x: Optional[float], y: Optional[float], map_name: str
-) -> Tuple[Optional[float], Optional[float]]:
-    """Convert in-game 3D world coordinates into normalized 2D radar coordinates [0.0, 1.0]."""
-    if x is None or y is None or pd.isna(x) or pd.isna(y):
-        return None, None
-
-    clean_map = map_name.lower().replace(" ", "_")
-    cal = MAP_RADAR_CALIBRATION.get(clean_map)
-    if not cal:
-        if clean_map.startswith("de_"):
-            cal = MAP_RADAR_CALIBRATION.get(clean_map[3:])
-        else:
-            cal = MAP_RADAR_CALIBRATION.get(f"de_{clean_map}")
-
-    if not cal:
-        return None, None
-
-    radar_x = (float(x) - cal["pos_x"]) / (cal["scale"] * 1024.0)
-    radar_y = (cal["pos_y"] - float(y)) / (cal["scale"] * 1024.0)
-    return round(radar_x, 5), round(radar_y, 5)
-
-
 def build_round_timeline(
     parser: DemoParser,
 ) -> Tuple[pd.DataFrame, Callable[[int], int], int]:
@@ -92,9 +48,9 @@ def build_round_timeline(
     ms = to_df(parser.parse_event("round_announce_match_start"))
     match_start_tick = int(ms.iloc[0]["tick"]) if not ms.empty else 0
 
-    re = to_df(parser.parse_event("round_end"))
-    if not re.empty and match_start_tick > 0:
-        re = re[re["tick"] > match_start_tick].reset_index(drop=True)
+    round_ends = to_df(parser.parse_event("round_end"))
+    if not round_ends.empty and match_start_tick > 0:
+        round_ends = round_ends[round_ends["tick"] > match_start_tick].reset_index(drop=True)
 
     fe = to_df(parser.parse_event("round_freeze_end"))
     if not fe.empty and match_start_tick > 0:
@@ -102,12 +58,12 @@ def build_round_timeline(
 
     rounds = []
     end_ticks = []
-    total_rounds = len(re)
+    total_rounds = len(round_ends)
 
     for i in range(total_rounds):
-        round_end_tick = int(re.iloc[i]["tick"])
+        round_end_tick = int(round_ends.iloc[i]["tick"])
         freeze_end_tick = int(fe.iloc[i]["tick"]) if i < len(fe) else None
-        raw_winner = re.iloc[i]["winner"] if "winner" in re.columns else None
+        raw_winner = round_ends.iloc[i]["winner"] if "winner" in round_ends.columns else None
         if raw_winner in (2, "2", "T", "t", "TERRORIST"):
             winner_str = "T"
             winner_code = 2
@@ -118,7 +74,7 @@ def build_round_timeline(
             winner_str = "UNKNOWN"
             winner_code = None
 
-        raw_reason = re.iloc[i]["reason"] if "reason" in re.columns else None
+        raw_reason = round_ends.iloc[i]["reason"] if "reason" in round_ends.columns else None
         try:
             reason_code = int(raw_reason) if pd.notna(raw_reason) else None
         except (ValueError, TypeError):
@@ -149,10 +105,9 @@ def build_round_timeline(
     df_rounds = pd.DataFrame(rounds)
 
     def round_mapper(tick: int) -> int:
-        for idx, end_tick in enumerate(end_ticks):
-            if tick <= end_tick:
-                return idx + 1
-        return max(1, len(end_ticks))
+        """Return the 1-based round of a tick; ticks after the last round map to it."""
+        idx = bisect_left(end_ticks, tick)
+        return min(idx + 1, max(1, len(end_ticks)))
 
     return df_rounds, round_mapper, match_start_tick
 

@@ -2,13 +2,12 @@
 """Build complete, match-filterable radar data from the parsed demo lake.
 
 Run from the cs2 repository with Polars installed:
-    python scripts/extract_radar_full.py [lake_dir] [radar_public_dir]
+    python -m scripts.extract_radar_full [lake_dir] [radar_public_dir]
 """
 
 import gzip
 import glob
 import json
-import os
 import re
 import sqlite3
 import sys
@@ -18,7 +17,8 @@ from pathlib import Path
 
 import polars as pl
 
-from extract_radar_events import ALL_MAPS, normalize_coord, resolve_match_sides
+from src.match_sides import resolve_match_sides
+from src.radar import ALL_MAPS, radar_coords_in_bounds
 
 
 def radar_position(row, prefix, map_name):
@@ -26,10 +26,10 @@ def radar_position(row, prefix, map_name):
     try:
         x, y = float(x), float(y)
     except (TypeError, ValueError):
-        return normalize_coord(row.get(f"{prefix}_X"), row.get(f"{prefix}_Y"), map_name)
+        return radar_coords_in_bounds(row.get(f"{prefix}_X"), row.get(f"{prefix}_Y"), map_name)
     if 0 <= x <= 1 and 0 <= y <= 1:
         return round(x, 4), round(y, 4)
-    return normalize_coord(row.get(f"{prefix}_X"), row.get(f"{prefix}_Y"), map_name)
+    return radar_coords_in_bounds(row.get(f"{prefix}_X"), row.get(f"{prefix}_Y"), map_name)
 
 
 def valid_steamid(value):

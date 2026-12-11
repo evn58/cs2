@@ -5,7 +5,6 @@ import os
 import sqlite3
 import sys
 import time
-from pathlib import Path
 from typing import Any, Dict, List
 from urllib import error, request
 
@@ -17,6 +16,7 @@ from src.config import (
 
 SERVICE_ROLE_KEY = SUPABASE_SERVICE_ROLE_KEY
 BATCH_SIZE = 500
+MAX_ATTEMPTS = 3
 
 
 def clean_val(v: Any) -> Any:
@@ -41,14 +41,17 @@ def upsert_batch(table: str, on_conflict: str, batch: List[Dict[str, Any]]) -> N
             "Prefer": "resolution=merge-duplicates,return=minimal",
         },
     )
-    for attempt in range(3):
+    for attempt in range(MAX_ATTEMPTS):
         try:
             with request.urlopen(req, timeout=60):
                 return
-        except error.HTTPError as e:
-            err_msg = e.read().decode("utf-8", errors="replace")
-            if attempt == 2:
-                raise RuntimeError(f"Failed upsert to {table} (HTTP {e.code}): {err_msg}")
+        except (error.URLError, TimeoutError) as e:  # HTTPError is a URLError
+            if isinstance(e, error.HTTPError):
+                reason = f"HTTP {e.code}: {e.read().decode('utf-8', errors='replace')}"
+            else:
+                reason = str(e)
+            if attempt == MAX_ATTEMPTS - 1:
+                raise RuntimeError(f"Failed upsert to {table} ({reason})") from e
             time.sleep(2 * (attempt + 1))
 
 
@@ -63,9 +66,9 @@ def upload_table(table_name: str, on_conflict: str, rows: List[Dict[str, Any]]):
 
 
 def main():
-    if not SERVICE_ROLE_KEY:
-        print("Error: SUPABASE_SERVICE_ROLE_KEY is required.")
-        print("Please set SUPABASE_SERVICE_ROLE_KEY in your .env.local file.")
+    if not SERVICE_ROLE_KEY or not SUPABASE_URL:
+        print("Error: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required.")
+        print("Please set them in your .env.local file (see .env.local.example).")
         sys.exit(1)
 
     if not os.path.exists(DATABASE_PATH):

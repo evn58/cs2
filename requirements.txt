@@ -1,8 +1,7 @@
-curl_cffi>=0.16.0
-beautifulsoup4>=4.12.0
-websockets>=12.0
-demoparser2>=0.40.0
-awpy>=2.0.0
-polars>=1.0.0
-pandas>=2.0.0
-python-dotenv>=1.0.0
+curl_cffi==0.17.0
+beautifulsoup4==4.15.0
+websockets==17.4
+demoparser2==0.42.2
+polars==2.2.0
+pandas==3.1.2
+python-dotenv==1.2.4

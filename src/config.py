@@ -1,10 +1,22 @@
 """Configuration settings for CS2 demo pipeline."""
+import logging
 import os
 import shutil
+import sys
+import tempfile
 from pathlib import Path
 
 # Base Paths
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+def setup_logging(level: int = logging.INFO) -> None:
+    """Configure logging once. Call it from command-line entry points only."""
+    logging.basicConfig(
+        level=level,
+        format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+        handlers=[logging.StreamHandler(sys.stdout)],
+    )
 
 
 def _load_env() -> None:
@@ -36,12 +48,8 @@ def _load_env() -> None:
 
 _load_env()
 
-# Supabase Configuration
-SUPABASE_URL = (
-    os.getenv("SUPABASE_URL")
-    or os.getenv("NEXT_PUBLIC_SUPABASE_URL")
-    or "https://gliegwgwtusdetfmxfwi.supabase.co"
-)
+# Supabase Configuration (set in .env.local; there is no default project)
+SUPABASE_URL = os.getenv("SUPABASE_URL") or os.getenv("NEXT_PUBLIC_SUPABASE_URL") or ""
 SUPABASE_SERVICE_ROLE_KEY = (
     os.getenv("SUPABASE_SERVICE_ROLE_KEY") or os.getenv("SERVICE_ROLE_KEY") or ""
 )
@@ -59,9 +67,17 @@ ARCHIVES_DIR = STORAGE_DIR / "archives"
 DEMOS_DIR = STORAGE_DIR / "demos"
 LAKE_DIR = STORAGE_DIR / "lake"
 
-# Extraction tool paths (prefer unar for full RAR5 support on macOS)
-UNAR_PATH = shutil.which("unar") or "/opt/homebrew/bin/unar"
-SEVEN_ZIP_PATH = shutil.which("7zz") or "/opt/homebrew/bin/7zz"
+# External tools. Override with env vars; empty string means "not installed".
+# unar is preferred for full RAR5 support, 7zz is the fallback.
+UNAR_PATH = os.getenv("UNAR_PATH") or shutil.which("unar") or ""
+SEVEN_ZIP_PATH = os.getenv("SEVEN_ZIP_PATH") or shutil.which("7zz") or ""
+CHROME_BIN = (
+    os.getenv("CHROME_BIN")
+    or shutil.which("google-chrome")
+    or shutil.which("chromium")
+    or "/usr/bin/google-chrome"
+)
+CHROME_PROFILE_ROOT = Path(tempfile.gettempdir())
 
 # Ensure directories exist
 for path in (

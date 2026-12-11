@@ -20,7 +20,7 @@ from src.config import (
 from src.utils.cache import DiskCache
 from src.utils.session_manager import get_or_create_session
 
-logger = logging.getLogger("cs2_pipeline.client")
+logger = logging.getLogger(__name__)
 
 
 class CloudflareChallengeError(Exception):

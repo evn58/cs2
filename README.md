@@ -60,9 +60,11 @@ flowchart TD
 ## Project Structure
 
 ```text
-/Users/jankasen/dev/cs2/
+cs2/
 |-- README.md
 |-- requirements.txt
+|-- pyproject.toml                # pytest and ruff settings
+|-- .env.local.example            # Template for the Supabase credentials
 |-- explore.py                    # Fast interactive Polars query tool for data lake analytics
 |-- data/
 |   |-- archives/                 # Downloaded .rar archives (temporary or archived)
@@ -71,20 +73,31 @@ flowchart TD
 |   |   |-- matches/              # Raw HTML cache for individual match pages
 |   |   `-- session_cookies.json  # Stored cf_clearance and browser fingerprint
 |   |-- catalog/
-|   |   |-- mvp_events.json       # All 66 CS2 MVP events catalog (chronological order)
+|   |   |-- mvp_events.json       # All 73 CS2 MVP events catalog (chronological order)
 |   |   `-- cs2_pro_demos.sqlite  # SQLite database tracking events, matches, stats, and demos
 |   |-- demos/                    # Extracted CS2 .dem files organized by event/match
 |   `-- lake/                     # Snappy-compressed columnar Parquet tables (partitioned)
+|-- scripts/
+|   |-- extract_radar_full.py     # Match-filterable radar export for the portfolio site
+|   |-- extract_radar_events.py   # Radar export for a fixed list of featured players
+|   `-- player_profiles.json      # Team, role, and country of the featured players
+|-- supabase/migrations/          # PostgreSQL schema for the Supabase upload
+|-- tests/                        # Unit tests (one file per module)
 `-- src/
-    |-- config.py                 # Paths, rate limits, jitter settings, browser headers
+    |-- config.py                 # Paths, rate limits, tool paths, browser headers, setup_logging()
     |-- db.py                     # SQLite WAL mode connection, schema, and upsert helpers
     |-- downloader.py             # Streaming downloader, unar extractor, and CS2 header checker
-    |-- models.py                 # Data models: MVPEvent, Match
+    |-- match_sides.py            # Detects which side (T/CT) each player started on
+    |-- models.py                 # Data model: MVPEvent
     |-- parser.py                 # Source 2 feature extraction engine (kills, damage, utility, bomb, rounds)
     |-- pipeline.py               # Rolling worker pipeline orchestrator
+    |-- radar.py                  # Per-map radar calibration and world-to-radar coordinates
     |-- tournament_runner.py      # Resilient batch tournament runner with auto-checkpointing
+    |-- upload_supabase.py        # Uploads the SQLite catalog to Supabase
     |-- utils/
+    |   |-- browser_downloader.py # Downloads demo archives through headful Chrome (CDP)
     |   |-- cache.py              # DiskCache (ensures 0 redundant network calls)
+    |   |-- chrome.py             # Starts, polls, and stops Chrome with a CDP port
     |   |-- client.py             # StealthHLTVClient with TLS impersonation & circuit breaker
     |   `-- session_manager.py    # Automated Chrome CDP Cloudflare clearance solver
     `-- scraper/
@@ -93,6 +106,34 @@ flowchart TD
         |-- harvest_stats.py      # Parses official HLTV player boxscores and map results
         `-- sync_live_events.py   # Incremental syncer for newly concluded events and live matches
 ```
+
+Run every command from the repository root with `python -m` (for example `python -m src.pipeline`). Running `python src/pipeline.py` does not work because the `src` package is not on the import path.
+
+### Entry points
+
+| Command | Purpose |
+| :--- | :--- |
+| `python -m src.scraper.harvest_events` | Discover all MVP events |
+| `python -m src.scraper.harvest_matches --event ID` | Crawl matches, demo links, and stats of one event |
+| `python -m src.downloader --demo ID` | Download and unpack one demo |
+| `python -m src.pipeline` | Rolling worker (download, parse, clean up) |
+| `python -m src.tournament_runner` | Batch runner over whole tournaments |
+| `python -m src.scraper.sync_live_events` | Incremental sync of new events |
+| `python -m src.upload_supabase` | Upload the catalog to Supabase |
+| `python -m scripts.extract_radar_full` | Export radar data for the portfolio |
+| `python explore.py` | Analytics on the Parquet lake |
+| `python -m unittest discover -s tests -t .` | Run the tests |
+
+### Configuration
+
+Settings live in `src/config.py`. Machine-specific values come from environment variables or `.env.local` (see `.env.local.example`):
+
+| Variable | Meaning | Default |
+| :--- | :--- | :--- |
+| `CS2_STORAGE_DIR` | Disk for `archives/`, `demos/`, and `lake/` | `data/` |
+| `CHROME_BIN` | Chrome or Chromium binary | `google-chrome` or `chromium` from `PATH` |
+| `UNAR_PATH`, `SEVEN_ZIP_PATH` | RAR extractors (`unar` is preferred, `7zz` is the fallback) | found on `PATH` |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Required only for `src.upload_supabase` | none |
 
 
 ---
@@ -127,7 +168,7 @@ HLTV guards its match pages and demo downloads behind Cloudflare bot management.
 After parsing new demos, rebuild the portfolio heatmap data with:
 
 ```bash
-python scripts/extract_radar_full.py
+python -m scripts.extract_radar_full
 ```
 
 The script reads `data/lake/**/kills.parquet` and the local SQLite match catalog. It writes a compact manifest and one gzip JSON file per Steam ID to `../portfolio/public/data/cs2/radar/`. Each event retains its match ID, so the portfolio can show all matches or filter to one match. Only kills with valid player IDs and usable attacker and victim radar positions can be plotted. The export is static; run it again after ingesting more demos, then redeploy the portfolio.
@@ -145,8 +186,11 @@ Required packages:
 - `curl_cffi` (TLS/HTTP2 impersonation)
 - `beautifulsoup4` (HTML parsing)
 - `websockets` (CDP communication)
-- `demoparser2` and `awpy` (CS2 Source 2 demo parsing)
-- `polars` and `pyarrow` (High-performance Parquet generation)
+- `demoparser2` (CS2 Source 2 demo parsing)
+- `polars` and `pandas` (data frames and Parquet generation)
+- `python-dotenv` (loads `.env.local`)
+
+Install them with `pip install -r requirements.txt`. Extracting `.rar` archives also needs the `unar` or `7zz` command-line tool.
 
 ### 2. Harvest MVP CS2 Events
 
@@ -289,10 +333,10 @@ Continuously or incrementally queries HLTV to discover newly crowned championshi
 python -m src.scraper.sync_live_events
 
 # Run sync with automated end-to-end demo parsing for any new events
-python -m src.scraper.sync_live_events --auto-parse
+python -m src.scraper.sync_live_events --parse
 
 # Continuous daemon mode polling HLTV every 30 minutes
-python -m src.scraper.sync_live_events --watch --interval 1800 --auto-parse
+python -m src.scraper.sync_live_events --watch --interval 1800 --parse
 ```
 
 ### 9. Interactive Analytics & Telemetry CLI (`explore.py`)
@@ -305,7 +349,7 @@ python explore.py
 
 # Query a specific metric view
 python explore.py --kills          # Top kill leaders and headshot percentages
-python explore.py --openings       # Opening duel conversion leaders by weapon
+python explore.py --openers        # Opening duel conversion leaders by weapon
 python explore.py --trades         # Trade kill reaction latency leaders
 python explore.py --swing          # HLTV Round Swing % peak individual performances
 python explore.py --utility        # Grenade detonation totals and map distributions

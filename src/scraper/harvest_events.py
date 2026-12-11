@@ -2,21 +2,15 @@
 import json
 import logging
 import re
-import sys
 from typing import Optional
 from bs4 import BeautifulSoup
 
-from src.config import EVENTS_CACHE_DIR, CATALOG_DIR, HLTV_BASE_URL, HLTV_MVP_EVENTS_URL
+from src.config import EVENTS_CACHE_DIR, CATALOG_DIR, HLTV_BASE_URL, HLTV_MVP_EVENTS_URL, setup_logging
 from src.db import get_db, upsert_event
 from src.models import MVPEvent
 from src.utils.client import StealthHLTVClient
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-    handlers=[logging.StreamHandler(sys.stdout)],
-)
-logger = logging.getLogger("cs2_pipeline.harvest_events")
+logger = logging.getLogger(__name__)
 
 
 def parse_mvp_events_html(html_content: str) -> list[MVPEvent]:
@@ -131,4 +125,5 @@ def harvest_mvp_events(
 
 
 if __name__ == "__main__":
+    setup_logging()
     harvest_mvp_events()

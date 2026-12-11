@@ -13,30 +13,23 @@ import json
 import logging
 import random
 import shutil
-import sys
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from src.config import (
-    ARCHIVES_DIR,
-    DEMOS_DIR,
     LAKE_DIR,
     MAX_REQUEST_DELAY_SECONDS,
     MIN_REQUEST_DELAY_SECONDS,
     STORAGE_DIR,
+    setup_logging,
 )
 from src.db import get_db, init_db
 from src.downloader import download_demo_archive, extract_demo_archive
 from src.parser import parse_demo_to_lake
-from src.utils.client import StealthHLTVClient
+from src.utils.client import CloudflareChallengeError, StealthHLTVClient
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-    handlers=[logging.StreamHandler(sys.stdout)],
-)
-logger = logging.getLogger("cs2_pipeline.pipeline")
+logger = logging.getLogger(__name__)
 
 # Safety threshold: abort if free disk space falls below 2.0 GB
 MIN_FREE_DISK_BYTES = 2 * 1024 * 1024 * 1024
@@ -372,8 +365,7 @@ def run_pipeline(
             except Exception as e:
                 failed_count += 1
                 logger.error("Skipping demo %d due to error: %s", target["demo_id"], e)
-                # Halt if Turnstile or Cloudflare challenge detected
-                if "challenge" in str(e).lower() or "cloudflare" in str(e).lower():
+                if isinstance(e, CloudflareChallengeError):
                     logger.critical("Cloudflare challenge encountered. Aborting pipeline run.")
                     break
     finally:
@@ -409,6 +401,7 @@ def display_status() -> None:
 
 
 if __name__ == "__main__":
+    setup_logging()
     parser = argparse.ArgumentParser(
         description="Autonomous rolling worker pipeline for CS2 demos and Parquet lake generation."
     )

@@ -13,23 +13,17 @@ Features:
 """
 import argparse
 import logging
-import sys
 import time
 from typing import Any, Dict, List, Optional, Set
 
-from src.config import HLTV_MVP_EVENTS_URL
-from src.db import get_db, init_db, upsert_event
+from src.config import HLTV_MVP_EVENTS_URL, setup_logging
+from src.db import get_db, init_db
 from src.pipeline import run_pipeline
 from src.scraper.harvest_events import harvest_mvp_events
 from src.scraper.harvest_matches import harvest_matches_for_event
 from src.utils.client import StealthHLTVClient
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-    handlers=[logging.StreamHandler(sys.stdout)],
-)
-logger = logging.getLogger("cs2_pipeline.sync_live_events")
+logger = logging.getLogger(__name__)
 
 
 def get_stored_events_summary() -> Dict[int, Dict[str, Any]]:
@@ -216,6 +210,7 @@ def run_sync_daemon(interval_seconds: int = 1800, auto_parse: bool = False) -> N
 
 
 if __name__ == "__main__":
+    setup_logging()
     parser = argparse.ArgumentParser(
         description="Automated synchronizer for new CS2 MVP events, matches, and GOTV demos."
     )

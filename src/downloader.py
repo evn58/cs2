@@ -3,27 +3,27 @@ import argparse
 import json
 import logging
 import subprocess
-import sys
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import List, Optional
 
 from src.config import (
     ARCHIVES_DIR,
     DEMOS_DIR,
     SEVEN_ZIP_PATH,
     UNAR_PATH,
+    setup_logging,
 )
 from src.db import get_db
 from src.utils.browser_downloader import download_via_cdp
 from src.utils.client import StealthHLTVClient
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-    handlers=[logging.StreamHandler(sys.stdout)],
-)
-logger = logging.getLogger("cs2_pipeline.downloader")
+logger = logging.getLogger(__name__)
+
+
+def _slug(text: str) -> str:
+    """Make text safe for file names: non-alphanumerics become '_'."""
+    return "".join(c if c.isalnum() else "_" for c in text).strip("_")
 
 
 def validate_cs2_demo(dem_path: Path) -> bool:
@@ -57,9 +57,7 @@ def download_demo_archive(demo_id: int, client: Optional[StealthHLTVClient] = No
         if not row:
             raise ValueError(f"Demo ID {demo_id} not found in database!")
 
-        clean_t1 = "".join(c if c.isalnum() else "_" for c in row["team1"]).strip("_")
-        clean_t2 = "".join(c if c.isalnum() else "_" for c in row["team2"]).strip("_")
-        filename = f"{row['event_id']}_{row['match_id']}_{demo_id}_{clean_t1}_vs_{clean_t2}.rar"
+        filename = f"{row['event_id']}_{row['match_id']}_{demo_id}_{_slug(row['team1'])}_vs_{_slug(row['team2'])}.rar"
         archive_path = ARCHIVES_DIR / filename
         part_path = ARCHIVES_DIR / f"{filename}.part"
 
@@ -96,6 +94,7 @@ def download_demo_archive(demo_id: int, client: Optional[StealthHLTVClient] = No
         # managed challenge that curl_cffi cannot pass (it needs JS). When the
         # direct stream is blocked, fall back to a real browser (Chrome via CDP).
         if resp.status_code != 200:
+            resp.close()
             logger.warning(
                 "Direct stream download of demo %d returned HTTP %d (Cloudflare challenge on "
                 "r2-demos.hltv.org). Falling back to browser (CDP) download...",
@@ -130,22 +129,28 @@ def download_demo_archive(demo_id: int, client: Optional[StealthHLTVClient] = No
         chunk_size = 2 * 1024 * 1024  # 2MB chunks
         last_log_time = time.time()
 
-        with open(part_path, "wb") as f:
-            for chunk in resp.iter_content(chunk_size=chunk_size):
-                if chunk:
-                    f.write(chunk)
-                    downloaded += len(chunk)
+        try:
+            with open(part_path, "wb") as f:
+                for chunk in resp.iter_content(chunk_size=chunk_size):
+                    if chunk:
+                        f.write(chunk)
+                        downloaded += len(chunk)
 
-                    now = time.time()
-                    if now - last_log_time >= 3.0 or downloaded == total_size:
-                        speed_mb = (downloaded / (1024 * 1024)) / max(0.1, (now - start_time))
-                        if total_size > 0:
-                            pct = (downloaded / total_size) * 100
-                            logger.info("Downloading: %.1f%% (%.1f / %.1f MB at %.2f MB/s)",
-                                        pct, downloaded / (1024 * 1024), total_size / (1024 * 1024), speed_mb)
-                        else:
-                            logger.info("Downloading: %.1f MB at %.2f MB/s", downloaded / (1024 * 1024), speed_mb)
-                        last_log_time = now
+                        now = time.time()
+                        if now - last_log_time >= 3.0 or downloaded == total_size:
+                            speed_mb = (downloaded / (1024 * 1024)) / max(0.1, (now - start_time))
+                            if total_size > 0:
+                                pct = (downloaded / total_size) * 100
+                                logger.info("Downloading: %.1f%% (%.1f / %.1f MB at %.2f MB/s)",
+                                            pct, downloaded / (1024 * 1024), total_size / (1024 * 1024), speed_mb)
+                            else:
+                                logger.info("Downloading: %.1f MB at %.2f MB/s", downloaded / (1024 * 1024), speed_mb)
+                            last_log_time = now
+        except BaseException:
+            part_path.unlink(missing_ok=True)  # never leave a truncated .part behind
+            raise
+        finally:
+            resp.close()
 
         part_path.rename(archive_path)
         elapsed = time.time() - start_time
@@ -180,9 +185,12 @@ def extract_demo_archive(demo_id: int, archive_path: Path, keep_archive: bool = 
             WHERE d.demo_id = ?
         """, (demo_id,)).fetchone()
 
-    clean_event = "".join(c if c.isalnum() else "_" for c in row["event_name"]).strip("_")
-    clean_t1 = "".join(c if c.isalnum() else "_" for c in row["team1"]).strip("_")
-    clean_t2 = "".join(c if c.isalnum() else "_" for c in row["team2"]).strip("_")
+    if not row:
+        raise ValueError(f"Demo ID {demo_id} not found in database!")
+
+    clean_event = _slug(row["event_name"])
+    clean_t1 = _slug(row["team1"])
+    clean_t2 = _slug(row["team2"])
 
     year = "2023"
     if row["match_date"]:
@@ -194,10 +202,12 @@ def extract_demo_archive(demo_id: int, archive_path: Path, keep_archive: bool = 
     logger.info("Extracting %s into %s...", archive_path.name, extract_dir)
 
     # Prefer unar for full RAR5 support
-    if Path(UNAR_PATH).exists():
+    if UNAR_PATH:
         cmd = [UNAR_PATH, "-o", str(extract_dir), "-f", "-D", str(archive_path)]
-    else:
+    elif SEVEN_ZIP_PATH:
         cmd = [SEVEN_ZIP_PATH, "x", str(archive_path), f"-o{extract_dir}", "-y"]
+    else:
+        raise RuntimeError("No extractor found. Install unar or 7zz, or set UNAR_PATH / SEVEN_ZIP_PATH.")
 
     result = subprocess.run(cmd, capture_output=True, text=True)
 
@@ -210,14 +220,14 @@ def extract_demo_archive(demo_id: int, archive_path: Path, keep_archive: bool = 
             conn.commit()
         raise RuntimeError(err_msg)
 
-    dem_files = list(extract_dir.rglob("*.dem"))
-    logger.info("Successfully extracted %d .dem files:", len(dem_files))
-
-    for df in dem_files:
-        is_cs2 = validate_cs2_demo(df)
-        size_mb = df.stat().st_size / (1024 * 1024)
-        tag = "[CS2 Source 2 Verified]" if is_cs2 else "[Non-CS2 Header!]"
-        logger.info("  - %s (%.1f MB) %s", df.name, size_mb, tag)
+    dem_files = []
+    for df in extract_dir.rglob("*.dem"):
+        if validate_cs2_demo(df):
+            logger.info("  - %s (%.1f MB) [CS2 Source 2 Verified]", df.name, df.stat().st_size / (1024 * 1024))
+            dem_files.append(df)
+        else:
+            logger.warning("  - %s skipped: not a CS2 Source 2 demo (bad header)", df.name)
+    logger.info("Extracted %d valid .dem files.", len(dem_files))
 
     with get_db() as conn:
         conn.execute("""
@@ -244,6 +254,7 @@ def run_demo_pipeline(demo_id: int, keep_archive: bool = True) -> List[Path]:
 
 
 if __name__ == "__main__":
+    setup_logging()
     parser = argparse.ArgumentParser(description="Download and extract CS2 pro match demo archives.")
     parser.add_argument("--demo", type=int, required=True, help="Demo ID to download and unpack")
     parser.add_argument("--delete-archive", action="store_true", help="Delete the .rar archive after extraction")

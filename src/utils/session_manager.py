@@ -2,17 +2,16 @@
 import asyncio
 import json
 import logging
-import subprocess
 import time
-import urllib.request
 from typing import Any, Dict, Optional
 from urllib.parse import urlparse
 
 import websockets
 
-from src.config import CACHE_DIR, HLTV_MVP_EVENTS_URL
+from src.config import CACHE_DIR, HLTV_MVP_EVENTS_URL, setup_logging
+from src.utils.chrome import start_chrome, stop_chrome, wait_for_cdp_endpoint
 
-logger = logging.getLogger("cs2_pipeline.session_manager")
+logger = logging.getLogger(__name__)
 SESSION_FILE = CACHE_DIR / "session_cookies.json"
 CHALLENGE_MARKERS = (
     "just a moment",
@@ -76,36 +75,11 @@ def acquire_cf_session(
 ) -> Dict[str, Any]:
     """Launch Chrome, solve Cloudflare, and verify the requested page itself."""
     logger.info("Launching Chrome via CDP to acquire Cloudflare clearance for %s...", target_url)
-    chrome_bin = "/usr/bin/google-chrome"
-    user_data_dir = "/tmp/chrome_cs2_session"
     port = 9222
 
-    # Clean up previous session lock if any
-    subprocess.run(["pkill", "-f", f"remote-debugging-port={port}"], stderr=subprocess.DEVNULL)
-    time.sleep(0.5)
-
-    cmd = [
-        chrome_bin,
-        f"--remote-debugging-port={port}",
-        f"--user-data-dir={user_data_dir}",
-        "--no-first-run",
-        "--no-default-browser-check",
-        "about:blank",
-    ]
-
-    proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    proc = start_chrome(port, "chrome_cs2_session")
     try:
-        # Wait for CDP endpoint to be responsive
-        start = time.time()
-        ver_data = None
-        while time.time() - start < timeout:
-            try:
-                resp = urllib.request.urlopen(f"http://127.0.0.1:{port}/json/version", timeout=1.0)
-                ver_data = json.loads(resp.read().decode("utf-8"))
-                break
-            except Exception:
-                time.sleep(0.5)
-
+        ver_data = wait_for_cdp_endpoint(port, timeout)
         if not ver_data:
             raise RuntimeError("Timed out waiting for Chrome CDP endpoint.")
 
@@ -227,11 +201,7 @@ def acquire_cf_session(
         return session_data
 
     finally:
-        subprocess.run(["pkill", "-f", f"remote-debugging-port={port}"], stderr=subprocess.DEVNULL)
-        try:
-            proc.kill()
-        except Exception:
-            pass
+        stop_chrome(proc)
 
 
 def get_or_create_session(
@@ -248,5 +218,5 @@ def get_or_create_session(
 
 
 if __name__ == "__main__":
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+    setup_logging()
     get_or_create_session(force=True)
