@@ -324,6 +324,62 @@ CS2_STORAGE_DIR=/mnt/cs2-storage
 
 Use the same storage setting on subsequent runs. With `--keep-demos`, already parsed demos are processed again only when their retained `.dem` files are missing. Without retention flags, raw `.rar` and `.dem` files are purged after successful parsing.
 
+#### Starting from a clean database
+
+All tables are created automatically on startup (`init_db()` uses `CREATE TABLE IF NOT EXISTS`), so a clean start only means removing the SQLite files. Stop any running pipeline first, then run from the repository root:
+
+```bash
+# 1. Delete the catalog database together with its WAL/SHM side files
+rm -f data/catalog/cs2_pro_demos.sqlite data/catalog/cs2_pro_demos.sqlite-wal data/catalog/cs2_pro_demos.sqlite-shm
+
+# 2. Rebuild the event catalog (recreates mvp_events.json and the `events` table)
+python -m src.scraper.harvest_events
+
+# 3. Re-ingest a tournament (matches, demo targets, HLTV stats, parsing)
+python -m src.tournament_runner --event 6865 --limit-events 1 --keep-demos --keep-archives
+```
+
+The database always lives in `data/catalog/`, even when `CS2_STORAGE_DIR` points to another disk.
+
+What a database-only reset keeps and what it costs:
+
+| Kept on disk | Effect on the next run |
+| :--- | :--- |
+| `data/cache/` (HTML pages) | Event and match pages are read from the cache, so no HLTV requests are made for them |
+| `archives/*.rar` | Archives are found by their file name and reused instead of downloaded again (`Archive already exists on disk`) |
+| `demos/` (`.dem`) | Archives are unpacked again, then parsed again |
+| `lake/` (Parquet) | Partitions `lake/event_<id>/match_<id>/<map>/` are overwritten with identical data |
+
+The database forgets which demos were already parsed, so every demo is parsed again. Only the downloads are saved by the archive and HTML cache.
+
+For a fully clean start, also delete the cached and generated data. This forces every page and demo to be downloaded again, so it is slow and sends many requests to HLTV:
+
+```bash
+# Default layout (CS2_STORAGE_DIR unset)
+rm -rf data/cache data/archives data/demos data/lake
+
+# With a separate storage disk
+rm -rf data/cache "$CS2_STORAGE_DIR"/archives "$CS2_STORAGE_DIR"/demos "$CS2_STORAGE_DIR"/lake
+```
+
+Use the same `--keep-demos` / `--keep-archives` flags as before, otherwise the raw files are purged after parsing. Do not delete only part of the files (for example the `.sqlite` without its `-wal`), because a stale WAL file can be replayed into the new database.
+
+To retry a single demo without a full reset, remove its `.rar` and set its status back to `DISCOVERED`. Demos with `FAILED` are not picked up automatically:
+
+```bash
+rm /path/to/archives/<event>_<match>_<demo>_*.rar
+python - <<'PY'
+from src.db import get_db
+with get_db() as conn:
+    conn.execute(
+        "UPDATE demos SET status='DISCOVERED', archive_path=NULL, "
+        "extracted_paths_json=NULL, error_message=NULL WHERE demo_id=?",
+        (82852,),
+    )
+    conn.commit()
+PY
+```
+
 ### 8. Live Incremental Event Syncer (`src.scraper.sync_live_events`)
 
 Continuously or incrementally queries HLTV to discover newly crowned championship events and detect map count increases while adhering to the concluded-only ingestion policy:
