@@ -326,18 +326,23 @@ Use the same storage setting on subsequent runs. With `--keep-demos`, already pa
 
 #### Starting from a clean database
 
-All tables are created automatically on startup (`init_db()` uses `CREATE TABLE IF NOT EXISTS`), so a clean start only means removing the SQLite files. Stop any running pipeline first, then run from the repository root:
+A clean start means removing the SQLite files and creating the tables again. `src.tournament_runner`, `src.pipeline`, and `src.scraper.sync_live_events` create missing tables on startup, but `src.scraper.harvest_events` does not: on an empty database it fails with `no such table: events`. Run `init_db()` explicitly first. Stop any running pipeline, then run from the repository root:
 
 ```bash
 # 1. Delete the catalog database together with its WAL/SHM side files
 rm -f data/catalog/cs2_pro_demos.sqlite data/catalog/cs2_pro_demos.sqlite-wal data/catalog/cs2_pro_demos.sqlite-shm
 
-# 2. Rebuild the event catalog (recreates mvp_events.json and the `events` table)
+# 2. Create the empty database schema (safe to repeat: CREATE TABLE IF NOT EXISTS)
+python -c "from src.db import init_db; init_db()"
+
+# 3. Rebuild the event catalog (recreates mvp_events.json and the `events` table)
 python -m src.scraper.harvest_events
 
-# 3. Re-ingest a tournament (matches, demo targets, HLTV stats, parsing)
-python -m src.tournament_runner --event 6865 --limit-events 1 --keep-demos --keep-archives
+# 4. Ingest all tournaments (matches, demo targets, HLTV stats, parsing)
+python -m src.tournament_runner --all --keep-demos
 ```
+
+To ingest a single tournament instead of the whole catalog, replace step 4 with `python -m src.tournament_runner --event 6865 --keep-demos`. Add `--keep-archives` to retain the `.rar` files as well. Without any retention flags, raw `.rar` and `.dem` files are deleted after parsing and only the Parquet lake remains.
 
 The database always lives in `data/catalog/`, even when `CS2_STORAGE_DIR` points to another disk.
 
