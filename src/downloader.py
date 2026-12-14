@@ -35,6 +35,12 @@ def validate_cs2_demo(dem_path: Path) -> bool:
     return header.startswith(b"PBDEMS2")
 
 
+def _has_rar_signature(path: Path) -> bool:
+    """Check the RAR4 (Rar!\\x1a\\x07\\x00) / RAR5 (Rar!\\x1a\\x07\\x01\\x00) magic bytes."""
+    with open(path, "rb") as f:
+        return f.read(7).startswith(b"Rar!\x1a\x07")
+
+
 def download_demo_archive(demo_id: int, client: Optional[StealthHLTVClient] = None) -> Path:
     """Stream download a demo archive from HLTV/R2 with atomic write."""
     close_client_at_end = False
@@ -209,10 +215,27 @@ def extract_demo_archive(demo_id: int, archive_path: Path, keep_archive: bool = 
     else:
         raise RuntimeError("No extractor found. Install unar or 7zz, or set UNAR_PATH / SEVEN_ZIP_PATH.")
 
-    result = subprocess.run(cmd, capture_output=True, text=True)
+    if not _has_rar_signature(archive_path):
+        err_msg = (
+            f"Extraction error: {archive_path.name} is not a RAR archive "
+            f"(bad signature, size {archive_path.stat().st_size} bytes); likely a truncated "
+            f"download or an HTML error page"
+        )
+        logger.error(err_msg)
+        with get_db() as conn:
+            conn.execute("UPDATE demos SET status = 'FAILED', error_message = ? WHERE demo_id = ?",
+                         (err_msg, demo_id))
+            conn.commit()
+        raise RuntimeError(err_msg)
+
+    result = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
 
     if result.returncode != 0:
-        err_msg = f"Extraction error: {result.stderr.strip()}"
+        # unar/7zz print most diagnostics to stdout, so include both streams.
+        details = "\n".join(
+            part for part in (result.stderr.strip(), result.stdout.strip()[-2000:]) if part
+        ) or "no output from extractor"
+        err_msg = f"Extraction error (rc={result.returncode}, cmd={Path(cmd[0]).name}): {details}"
         logger.error(err_msg)
         with get_db() as conn:
             conn.execute("UPDATE demos SET status = 'FAILED', error_message = ? WHERE demo_id = ?",
