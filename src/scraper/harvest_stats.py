@@ -33,17 +33,22 @@ def parse_hltv_match_stats(html_content: str, match_id: int, event_id: int) -> D
             continue
 
         map_name = name_elem.text.strip()
-        teams = results_div.find_all(class_=lambda c: c and "results-teamname" in c)
-        scores = results_div.find_all(class_=lambda c: c and "results-team-score" in c)
+        # Exact team names. Note: the substring selector also matched the
+        # `.results-teamname-container` wrapper, whose text includes the score,
+        # producing values like "MOUZ19" and duplicating the left team in both
+        # team1 and team2. Select the precise `.results-teamname` elements only.
+        # Left/right order on the page matches matches.team1/team2.
+        team_names = [el.text.strip() for el in results_div.find_all("div", class_="results-teamname")]
+        score_elems = results_div.find_all("div", class_="results-team-score")
 
-        team1 = teams[0].text.strip() if len(teams) > 0 else "Team 1"
-        team2 = teams[1].text.strip() if len(teams) > 1 else "Team 2"
-        score1 = int(scores[0].text.strip()) if len(scores) > 0 and scores[0].text.strip().isdigit() else 0
-        score2 = int(scores[1].text.strip()) if len(scores) > 1 and scores[1].text.strip().isdigit() else 0
+        team1 = team_names[0] if len(team_names) > 0 else "Team 1"
+        team2 = team_names[1] if len(team_names) > 1 else "Team 2"
+        score1 = int(score_elems[0].text.strip()) if len(score_elems) > 0 and score_elems[0].text.strip().isdigit() else 0
+        score2 = int(score_elems[1].text.strip()) if len(score_elems) > 1 and score_elems[1].text.strip().isdigit() else 0
 
-        # Half scores: e.g. (5:7; 8:4)
-        half_scores_elem = results_div.find(class_=lambda c: c and ("halfscore" in c or "decay" in c))
-        half_scores = half_scores_elem.text.strip() if half_scores_elem else None
+        # Half scores: e.g. "(4:8; 8:4) (1:4)" in .results-center-half-score
+        half_scores_elem = results_div.find(class_="results-center-half-score")
+        half_scores = "".join(half_scores_elem.stripped_strings) if half_scores_elem else None
 
         map_results.append({
             "match_id": match_id,
