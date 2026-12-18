@@ -6,7 +6,7 @@ from typing import Optional
 from bs4 import BeautifulSoup
 
 from src.config import EVENTS_CACHE_DIR, CATALOG_DIR, HLTV_BASE_URL, HLTV_MVP_EVENTS_URL, setup_logging
-from src.db import get_db, upsert_event
+from src.db import get_db, get_db_conn, upsert_event
 from src.models import MVPEvent
 from src.utils.client import StealthHLTVClient
 
@@ -109,7 +109,7 @@ def harvest_mvp_events(
             json.dump([e.to_dict() for e in all_events], f, indent=2)
 
         # Upsert events into SQLite catalog
-        with get_db() as conn:
+        with get_db_conn() as conn:
             for e in all_events:
                 upsert_event(conn, e.to_dict())
             conn.commit()

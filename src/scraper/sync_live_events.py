@@ -17,7 +17,7 @@ import time
 from typing import Any, Dict, List, Optional, Set
 
 from src.config import HLTV_MVP_EVENTS_URL, setup_logging
-from src.db import get_db, init_db
+from src.db import get_db, get_db_conn, init_db
 from src.pipeline import run_pipeline
 from src.scraper.harvest_events import harvest_mvp_events
 from src.scraper.harvest_matches import harvest_matches_for_event
@@ -28,7 +28,7 @@ logger = logging.getLogger(__name__)
 
 def get_stored_events_summary() -> Dict[int, Dict[str, Any]]:
     """Retrieve existing events from SQLite with map counts and match counts."""
-    with get_db() as conn:
+    with get_db_conn() as conn:
         rows = conn.execute("""
             SELECT e.event_id, e.name, e.winner, e.maps_count,
                    COUNT(m.match_id) as matches_in_db,
@@ -130,7 +130,7 @@ def sync_mvp_events(
         ename = ev["name"]
         logger.info("--- Syncing Matches [%d/%d]: %d - %s ---", idx, len(events_to_sync), eid, ename)
 
-        with get_db() as conn:
+        with get_db_conn() as conn:
             prior_match_ids: Set[int] = {
                 r["match_id"] for r in conn.execute("SELECT match_id FROM matches WHERE event_id = ?", (eid,))
             }
@@ -149,7 +149,7 @@ def sync_mvp_events(
             force_refresh_results=True,
         )
 
-        with get_db() as conn:
+        with get_db_conn() as conn:
             after_match_ids: Set[int] = {
                 r["match_id"] for r in conn.execute("SELECT match_id FROM matches WHERE event_id = ?", (eid,))
             }

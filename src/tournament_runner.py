@@ -12,7 +12,7 @@ import logging
 from typing import Any, Dict, List, Optional
 
 from src.config import CATALOG_DIR, LAKE_DIR, STORAGE_DIR, setup_logging
-from src.db import get_db, init_db
+from src.db import get_db, get_db_conn, init_db
 from src.pipeline import check_disk_space, run_pipeline
 from src.scraper.harvest_matches import harvest_matches_for_event
 from src.utils.client import CloudflareChallengeError
@@ -27,7 +27,7 @@ def load_chronological_events() -> List[Dict[str, Any]]:
         with open(catalog_json, "r", encoding="utf-8") as f:
             return json.load(f)
 
-    with get_db() as conn:
+    with get_db_conn() as conn:
         rows = conn.execute("""
             SELECT event_id, name, winner, maps_count, results_url
             FROM events
@@ -38,7 +38,7 @@ def load_chronological_events() -> List[Dict[str, Any]]:
 
 def get_event_progress(event_id: int) -> Dict[str, Any]:
     """Calculate match and demo progress for a specific event."""
-    with get_db() as conn:
+    with get_db_conn() as conn:
         matches = conn.execute(
             "SELECT COUNT(*) as cnt FROM matches WHERE event_id = ?",
             (event_id,),

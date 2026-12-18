@@ -24,7 +24,7 @@ from src.config import (
     STORAGE_DIR,
     setup_logging,
 )
-from src.db import get_db, init_db
+from src.db import get_db, get_db_conn, init_db
 from src.downloader import download_demo_archive, extract_demo_archive
 from src.parser import parse_demo_to_lake
 from src.utils.client import CloudflareChallengeError, StealthHLTVClient
@@ -49,7 +49,7 @@ def check_disk_space(target_path: Path = STORAGE_DIR) -> float:
 
 def get_queue_summary() -> Dict[str, int]:
     """Return summary of demo statuses in the catalog database."""
-    with get_db() as conn:
+    with get_db_conn() as conn:
         rows = conn.execute("""
             SELECT status, COUNT(*) as cnt
             FROM demos
@@ -124,7 +124,7 @@ def fetch_pending_demos(
     if limit and not recovery_enabled:
         query += f" LIMIT {int(limit)}"
 
-    with get_db() as conn:
+    with get_db_conn() as conn:
         rows = conn.execute(query, params).fetchall()
 
     targets: List[Dict[str, Any]] = []
@@ -233,7 +233,7 @@ def process_single_demo(
             logger.info("Purged raw archive: %s", archive_path.name)
 
         # Step 5: Update database status to PARSED
-        with get_db() as conn:
+        with get_db_conn() as conn:
             conn.execute(
                 """
                 UPDATE demos
@@ -291,7 +291,7 @@ def process_single_demo(
             except Exception:
                 pass
 
-        with get_db() as conn:
+        with get_db_conn() as conn:
             conn.execute(
                 """
                 UPDATE demos

@@ -1,6 +1,7 @@
 """SQLite database catalog for CS2 professional match demos and HLTV stats."""
 import json
 import sqlite3
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Dict
 
@@ -17,9 +18,19 @@ def get_db(db_path: Path = DATABASE_PATH) -> sqlite3.Connection:
     return conn
 
 
+@contextmanager
+def get_db_conn(db_path: Path = DATABASE_PATH):
+    """Yield a database connection that is always closed on exit (fd-safe)."""
+    conn = get_db(db_path)
+    try:
+        yield conn
+    finally:
+        conn.close()
+
+
 def init_db(db_path: Path = DATABASE_PATH) -> None:
     """Initialize database tables if they do not exist."""
-    with get_db(db_path) as conn:
+    with get_db_conn(db_path) as conn:
         conn.executescript("""
         CREATE TABLE IF NOT EXISTS events (
             event_id INTEGER PRIMARY KEY,

@@ -49,8 +49,8 @@ class PipelineRetentionTests(unittest.TestCase):
             ]
             connection = MagicMock()
             connection.execute.return_value.fetchall.return_value = rows
-            with patch("src.pipeline.get_db") as get_db:
-                get_db.return_value.__enter__.return_value = connection
+            with patch("src.pipeline.get_db_conn") as get_db_conn:
+                get_db_conn.return_value.__enter__.return_value = connection
                 retained = fetch_pending_demos(recover_missing_demos=True)
                 demo.unlink()
                 missing = fetch_pending_demos(recover_missing_demos=True)

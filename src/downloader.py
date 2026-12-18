@@ -10,11 +10,12 @@ from typing import List, Optional
 from src.config import (
     ARCHIVES_DIR,
     DEMOS_DIR,
+    LSAR_PATH,
     SEVEN_ZIP_PATH,
     UNAR_PATH,
     setup_logging,
 )
-from src.db import get_db
+from src.db import get_db, get_db_conn
 from src.utils.browser_downloader import download_via_cdp
 from src.utils.client import StealthHLTVClient
 
@@ -35,6 +36,42 @@ def validate_cs2_demo(dem_path: Path) -> bool:
     return header.startswith(b"PBDEMS2")
 
 
+def _validate_downloaded_archive(path: Path) -> None:
+    """Refuse empty or non-RAR downloads (truncated file / HTML challenge page)."""
+    if not path.exists() or path.stat().st_size == 0:
+        raise RuntimeError(f"Downloaded archive is empty: {path.name}")
+    if not _has_rar_signature(path):
+        raise RuntimeError(
+            f"Downloaded file {path.name} is not a RAR archive (bad signature); "
+            f"likely truncated or an HTML/challenge page"
+        )
+    if not verify_archive_integrity(path):
+        raise RuntimeError(
+            f"Downloaded archive {path.name} failed integrity check (corrupt/truncated)"
+        )
+
+
+def verify_archive_integrity(path: Path) -> bool:
+    """Verify a downloaded .rar is complete and uncorrupted.
+
+    Uses 7-Zip's ``t`` (test) command when available — a robust CRC check that
+    catches truncated RAR5 archives — otherwise falls back to ``lsar -t``.
+    """
+    cmd = None
+    if SEVEN_ZIP_PATH:
+        cmd = [SEVEN_ZIP_PATH, "t", str(path)]
+    elif LSAR_PATH:
+        cmd = [LSAR_PATH, "-t", str(path)]
+    if not cmd:
+        return True  # no integrity tool available
+    result = subprocess.run(cmd, capture_output=True, text=True)
+    if result.returncode != 0:
+        logger.warning("Archive integrity check failed for %s: rc=%d (%s)",
+                       path.name, result.returncode,
+                       (result.stdout + result.stderr).strip()[:200])
+    return result.returncode == 0
+
+
 def _has_rar_signature(path: Path) -> bool:
     """Check the RAR4 (Rar!\\x1a\\x07\\x00) / RAR5 (Rar!\\x1a\\x07\\x01\\x00) magic bytes."""
     with open(path, "rb") as f:
@@ -42,14 +79,30 @@ def _has_rar_signature(path: Path) -> bool:
 
 
 def download_demo_archive(demo_id: int, client: Optional[StealthHLTVClient] = None) -> Path:
-    """Stream download a demo archive from HLTV/R2 with atomic write."""
+    """Stream a demo archive from HLTV/R2; detect truncation and retry via CDP.
+
+    A successful download is validated against ``content-length`` (when present)
+    and the RAR magic signature before being recorded. Truncated or non-RAR
+    results are discarded and retried through the browser (CDP) fallback.
+    """
     close_client_at_end = False
     if client is None:
         client = StealthHLTVClient()
         close_client_at_end = True
 
+    def mark_downloaded() -> Path:
+        logger.info("[COMPLETE] Downloaded %s (%.1f MB)", archive_path.name,
+                    archive_path.stat().st_size / (1024 * 1024))
+        with get_db_conn() as conn:
+            conn.execute(
+                "UPDATE demos SET status = 'DOWNLOADED', archive_path = ?, updated_at = CURRENT_TIMESTAMP WHERE demo_id = ?",
+                (str(archive_path), demo_id),
+            )
+            conn.commit()
+        return archive_path
+
     try:
-        with get_db() as conn:
+        with get_db_conn() as conn:
             row = conn.execute("""
                 SELECT d.demo_id, d.match_id, d.download_url, d.status,
                        m.event_id, m.team1, m.team2, m.format, m.url as match_url,
@@ -67,111 +120,113 @@ def download_demo_archive(demo_id: int, client: Optional[StealthHLTVClient] = No
         archive_path = ARCHIVES_DIR / filename
         part_path = ARCHIVES_DIR / f"{filename}.part"
 
-        if archive_path.exists() and archive_path.stat().st_size > 0:
-            logger.info("Archive already exists on disk: %s (%.1f MB)",
-                        archive_path.name, archive_path.stat().st_size / (1024 * 1024))
-            with get_db() as conn:
-                conn.execute("UPDATE demos SET status = 'DOWNLOADED', archive_path = ? WHERE demo_id = ?",
-                             (str(archive_path), demo_id))
-                conn.commit()
-            return archive_path
+        if archive_path.exists():
+            if (archive_path.stat().st_size > 0 and _has_rar_signature(archive_path)
+                    and verify_archive_integrity(archive_path)):
+                logger.info("Archive already exists on disk (verified): %s (%.1f MB)",
+                            archive_path.name, archive_path.stat().st_size / (1024 * 1024))
+                return mark_downloaded()
+            logger.warning("Discarding stale/corrupt archive: %s", archive_path.name)
+            archive_path.unlink(missing_ok=True)
 
         logger.info("Starting download for demo %d (%s vs %s, %s)...",
                     demo_id, row["team1"], row["team2"], row["format"])
 
-        with get_db() as conn:
+        with get_db_conn() as conn:
             conn.execute("UPDATE demos SET status = 'DOWNLOADING', updated_at = CURRENT_TIMESTAMP WHERE demo_id = ?",
                          (demo_id,))
             conn.commit()
 
         headers = client.build_headers(referer=row["match_url"])
+        last_error: Optional[Exception] = None
 
-        start_time = time.time()
-        resp = client._session.get(
-            row["download_url"],
-            headers=headers,
-            default_headers=False,
-            stream=True,
-            allow_redirects=True,
-            timeout=30,
-        )
+        for attempt in (1, 2):
+            if attempt > 1:
+                logger.info("Retrying demo %d (attempt 2)...", demo_id)
 
-        # HLTV serves demo archives from r2-demos.hltv.org behind a Cloudflare
-        # managed challenge that curl_cffi cannot pass (it needs JS). When the
-        # direct stream is blocked, fall back to a real browser (Chrome via CDP).
-        if resp.status_code != 200:
-            resp.close()
-            logger.warning(
-                "Direct stream download of demo %d returned HTTP %d (Cloudflare challenge on "
-                "r2-demos.hltv.org). Falling back to browser (CDP) download...",
-                demo_id,
-                resp.status_code,
-            )
+            # --- Direct stream (curl_cffi) ---
+            try:
+                resp = client._session.get(
+                    row["download_url"], headers=headers, default_headers=False,
+                    stream=True, allow_redirects=True, timeout=30,
+                )
+            except Exception as e:
+                resp = None
+                last_error = e
+                logger.warning("Direct stream request failed for demo %d: %s", demo_id, e)
+
+            if resp is not None and resp.status_code == 200:
+                total_size = int(resp.headers.get("content-length", 0) or 0)
+                downloaded = 0
+                last_log_time = time.time()
+                start_time = time.time()
+                try:
+                    with open(part_path, "wb") as f:
+                        for chunk in resp.iter_content(chunk_size=2 * 1024 * 1024):
+                            if chunk:
+                                f.write(chunk)
+                                downloaded += len(chunk)
+                                now = time.time()
+                                if now - last_log_time >= 3.0:
+                                    speed = (downloaded / (1024 * 1024)) / max(0.1, now - start_time)
+                                    if total_size > 0:
+                                        logger.info("Downloading: %.1f%% (%.1f MB, %.1f MB/s)",
+                                                    (downloaded / total_size) * 100,
+                                                    downloaded / (1024 * 1024), speed)
+                                    last_log_time = now
+                except BaseException:
+                    part_path.unlink(missing_ok=True)  # never leave a truncated .part behind
+                    resp.close()
+                    raise
+                finally:
+                    resp.close()
+
+                if total_size > 0 and downloaded != total_size:
+                    part_path.unlink(missing_ok=True)
+                    last_error = RuntimeError(
+                        f"Incomplete stream download: {downloaded}/{total_size} bytes "
+                        f"({100 * downloaded / total_size:.1f}%)"
+                    )
+                    logger.warning("%s — falling back to browser (CDP)...", last_error)
+                else:
+                    part_path.rename(archive_path)
+                    try:
+                        _validate_downloaded_archive(archive_path)
+                        return mark_downloaded()
+                    except Exception as e:
+                        archive_path.unlink(missing_ok=True)
+                        last_error = e
+                        logger.warning("%s — falling back to browser (CDP)...", e)
+            else:
+                if resp is not None:
+                    resp.close()
+                last_error = RuntimeError(
+                    f"Direct stream returned HTTP {resp.status_code if resp is not None else 'request error'}"
+                )
+                logger.warning(
+                    "Direct stream download of demo %d returned HTTP %s — falling back to browser (CDP)...",
+                    demo_id, resp.status_code if resp is not None else "request error",
+                )
+
+            # --- Browser (CDP) fallback ---
             try:
                 downloaded_file = download_via_cdp(row["download_url"], download_dir=ARCHIVES_DIR)
                 if archive_path.exists():
                     archive_path.unlink()
                 downloaded_file.replace(archive_path)
-                final_size_mb = archive_path.stat().st_size / (1024 * 1024)
-                logger.info("[COMPLETE] Browser-downloaded %s (%.1f MB)", archive_path.name, final_size_mb)
-                with get_db() as conn:
-                    conn.execute(
-                        "UPDATE demos SET status = 'DOWNLOADED', archive_path = ?, updated_at = CURRENT_TIMESTAMP WHERE demo_id = ?",
-                        (str(archive_path), demo_id),
-                    )
-                    conn.commit()
-                return archive_path
+                _validate_downloaded_archive(archive_path)
+                return mark_downloaded()
             except Exception as e:
-                err_msg = f"Failed to download demo {demo_id} (browser fallback): {e}"
-                logger.error(err_msg)
-                with get_db() as conn:
-                    conn.execute("UPDATE demos SET status = 'FAILED', error_message = ? WHERE demo_id = ?",
-                                 (err_msg, demo_id))
-                    conn.commit()
-                raise RuntimeError(err_msg)
+                last_error = e
+                logger.error("Browser fallback failed for demo %d (attempt %d): %s", demo_id, attempt, e)
 
-        total_size = int(resp.headers.get("content-length", 0))
-        downloaded = 0
-        chunk_size = 2 * 1024 * 1024  # 2MB chunks
-        last_log_time = time.time()
-
-        try:
-            with open(part_path, "wb") as f:
-                for chunk in resp.iter_content(chunk_size=chunk_size):
-                    if chunk:
-                        f.write(chunk)
-                        downloaded += len(chunk)
-
-                        now = time.time()
-                        if now - last_log_time >= 3.0 or downloaded == total_size:
-                            speed_mb = (downloaded / (1024 * 1024)) / max(0.1, (now - start_time))
-                            if total_size > 0:
-                                pct = (downloaded / total_size) * 100
-                                logger.info("Downloading: %.1f%% (%.1f / %.1f MB at %.2f MB/s)",
-                                            pct, downloaded / (1024 * 1024), total_size / (1024 * 1024), speed_mb)
-                            else:
-                                logger.info("Downloading: %.1f MB at %.2f MB/s", downloaded / (1024 * 1024), speed_mb)
-                            last_log_time = now
-        except BaseException:
-            part_path.unlink(missing_ok=True)  # never leave a truncated .part behind
-            raise
-        finally:
-            resp.close()
-
-        part_path.rename(archive_path)
-        elapsed = time.time() - start_time
-        final_size_mb = archive_path.stat().st_size / (1024 * 1024)
-        logger.info("[COMPLETE] Downloaded %s (%.1f MB in %.1fs, avg %.2f MB/s)",
-                    archive_path.name, final_size_mb, elapsed, final_size_mb / max(0.1, elapsed))
-
-        with get_db() as conn:
-            conn.execute(
-                "UPDATE demos SET status = 'DOWNLOADED', archive_path = ?, updated_at = CURRENT_TIMESTAMP WHERE demo_id = ?",
-                (str(archive_path), demo_id),
-            )
+        err_msg = f"Failed to download demo {demo_id}: {last_error}"
+        logger.error(err_msg)
+        with get_db_conn() as conn:
+            conn.execute("UPDATE demos SET status = 'FAILED', error_message = ? WHERE demo_id = ?",
+                         (err_msg, demo_id))
             conn.commit()
-
-        return archive_path
+        raise RuntimeError(err_msg)
 
     finally:
         if close_client_at_end:
@@ -180,7 +235,7 @@ def download_demo_archive(demo_id: int, client: Optional[StealthHLTVClient] = No
 
 def extract_demo_archive(demo_id: int, archive_path: Path, keep_archive: bool = True) -> List[Path]:
     """Unpack .rar archive via unar/7zz and validate CS2 demo files."""
-    with get_db() as conn:
+    with get_db_conn() as conn:
         row = conn.execute("""
             SELECT d.demo_id, d.match_id,
                    m.event_id, m.team1, m.team2, m.format, m.match_date,
@@ -207,13 +262,13 @@ def extract_demo_archive(demo_id: int, archive_path: Path, keep_archive: bool = 
 
     logger.info("Extracting %s into %s...", archive_path.name, extract_dir)
 
-    # Prefer unar for full RAR5 support
-    if UNAR_PATH:
-        cmd = [UNAR_PATH, "-o", str(extract_dir), "-f", "-D", str(archive_path)]
-    elif SEVEN_ZIP_PATH:
+    # 7-Zip handles RAR5 reliably; unar is only a fallback.
+    if SEVEN_ZIP_PATH:
         cmd = [SEVEN_ZIP_PATH, "x", str(archive_path), f"-o{extract_dir}", "-y"]
+    elif UNAR_PATH:
+        cmd = [UNAR_PATH, "-o", str(extract_dir), "-f", "-D", str(archive_path)]
     else:
-        raise RuntimeError("No extractor found. Install unar or 7zz, or set UNAR_PATH / SEVEN_ZIP_PATH.")
+        raise RuntimeError("No extractor found. Install 7-Zip (7zz/7z) or unar, or set SEVEN_ZIP_PATH / UNAR_PATH.")
 
     if not _has_rar_signature(archive_path):
         err_msg = (
@@ -222,7 +277,7 @@ def extract_demo_archive(demo_id: int, archive_path: Path, keep_archive: bool = 
             f"download or an HTML error page"
         )
         logger.error(err_msg)
-        with get_db() as conn:
+        with get_db_conn() as conn:
             conn.execute("UPDATE demos SET status = 'FAILED', error_message = ? WHERE demo_id = ?",
                          (err_msg, demo_id))
             conn.commit()
@@ -237,7 +292,7 @@ def extract_demo_archive(demo_id: int, archive_path: Path, keep_archive: bool = 
         ) or "no output from extractor"
         err_msg = f"Extraction error (rc={result.returncode}, cmd={Path(cmd[0]).name}): {details}"
         logger.error(err_msg)
-        with get_db() as conn:
+        with get_db_conn() as conn:
             conn.execute("UPDATE demos SET status = 'FAILED', error_message = ? WHERE demo_id = ?",
                          (err_msg, demo_id))
             conn.commit()
@@ -252,7 +307,7 @@ def extract_demo_archive(demo_id: int, archive_path: Path, keep_archive: bool = 
             logger.warning("  - %s skipped: not a CS2 Source 2 demo (bad header)", df.name)
     logger.info("Extracted %d valid .dem files.", len(dem_files))
 
-    with get_db() as conn:
+    with get_db_conn() as conn:
         conn.execute("""
             UPDATE demos
             SET status = 'EXTRACTED',

@@ -14,6 +14,7 @@ from src.config import (
 )
 from src.db import (
     get_db,
+    get_db_conn,
     upsert_match,
     upsert_demo,
     upsert_hltv_map_stat,
@@ -131,7 +132,7 @@ def harvest_matches_for_event(
         matches = parse_event_matches_html(html, event_id=event_id)
 
         # Upsert matches to DB
-        with get_db() as conn:
+        with get_db_conn() as conn:
             for m in matches:
                 upsert_match(conn, m)
             conn.commit()
@@ -139,7 +140,7 @@ def harvest_matches_for_event(
         if not resolve_demos:
             return matches
 
-        with get_db() as conn:
+        with get_db_conn() as conn:
             existing_match_demos = {row["match_id"] for row in conn.execute("SELECT match_id FROM demos")}
 
         target_matches = matches[:max_matches] if max_matches else matches
@@ -153,7 +154,7 @@ def harvest_matches_for_event(
             match_cache = MATCHES_CACHE_DIR / f"match_{match_id}.html"
 
             # Check if we already have both the demo and the stats
-            with get_db() as conn:
+            with get_db_conn() as conn:
                 stats_exist = conn.execute(
                     "SELECT 1 FROM hltv_player_stats WHERE match_id = ? LIMIT 1",
                     (match_id,),
@@ -172,7 +173,7 @@ def harvest_matches_for_event(
             # 1. Resolve Demo Target
             demo_info = parse_match_page_demos(soup, match_id)
             if demo_info:
-                with get_db() as conn:
+                with get_db_conn() as conn:
                     upsert_demo(conn, demo_info)
                     conn.commit()
                 resolved_count += 1
@@ -180,7 +181,7 @@ def harvest_matches_for_event(
 
             # 2. Extract HLTV Stats & Scoreboards
             parsed_stats = parse_hltv_match_stats(match_html, match_id=match_id, event_id=event_id)
-            with get_db() as conn:
+            with get_db_conn() as conn:
                 for mr in parsed_stats["map_results"]:
                     upsert_hltv_map_stat(conn, mr)
                 for ps in parsed_stats["player_stats"]:

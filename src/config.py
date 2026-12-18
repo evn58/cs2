@@ -68,9 +68,10 @@ DEMOS_DIR = STORAGE_DIR / "demos"
 LAKE_DIR = STORAGE_DIR / "lake"
 
 # External tools. Override with env vars; empty string means "not installed".
-# unar is preferred for full RAR5 support, 7zz is the fallback.
+# 7-Zip (7zz/7z) is preferred for reliable RAR5 extraction; unar is the fallback.
 UNAR_PATH = os.getenv("UNAR_PATH") or shutil.which("unar") or ""
-SEVEN_ZIP_PATH = os.getenv("SEVEN_ZIP_PATH") or shutil.which("7zz") or ""
+SEVEN_ZIP_PATH = os.getenv("SEVEN_ZIP_PATH") or shutil.which("7zz") or shutil.which("7z") or ""
+LSAR_PATH = os.getenv("LSAR_PATH") or shutil.which("lsar") or ""
 CHROME_BIN = (
     os.getenv("CHROME_BIN")
     or shutil.which("google-chrome")

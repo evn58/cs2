@@ -5,7 +5,7 @@ from typing import Any, Dict, List
 from bs4 import BeautifulSoup
 
 from src.config import MATCHES_CACHE_DIR, setup_logging
-from src.db import get_db, upsert_hltv_map_stat, upsert_hltv_player_stat
+from src.db import get_db, get_db_conn, upsert_hltv_map_stat, upsert_hltv_player_stat
 
 logger = logging.getLogger(__name__)
 
@@ -146,7 +146,7 @@ def extract_stats_for_match(match_id: int, event_id: int) -> int:
     html = cache_path.read_text(encoding="utf-8")
     parsed = parse_hltv_match_stats(html, match_id=match_id, event_id=event_id)
 
-    with get_db() as conn:
+    with get_db_conn() as conn:
         for mr in parsed["map_results"]:
             upsert_hltv_map_stat(conn, mr)
         for ps in parsed["player_stats"]:
@@ -158,7 +158,7 @@ def extract_stats_for_match(match_id: int, event_id: int) -> int:
 
 def extract_stats_for_event(event_id: int) -> None:
     """Extract HLTV stats for all cached matches belonging to an event."""
-    with get_db() as conn:
+    with get_db_conn() as conn:
         matches = conn.execute(
             "SELECT match_id, event_id, team1, team2 FROM matches WHERE event_id = ?",
             (event_id,),
@@ -186,7 +186,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     if args.match:
-        with get_db() as conn:
+        with get_db_conn() as conn:
             m = conn.execute("SELECT event_id FROM matches WHERE match_id = ?", (args.match,)).fetchone()
             eid = m["event_id"] if m else args.event
         extract_stats_for_match(args.match, eid)
