@@ -1,5 +1,68 @@
 [
   {
+    "event_id": 1040,
+    "name": "Showmatch CS",
+    "winner": null,
+    "maps_count": 1,
+    "results_url": "https://www.hltv.org/results?event=1040",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7418,
+    "name": "ESL Challenger J\u00f6nk\u00f6ping 2023 North America Open Qualifier",
+    "winner": null,
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=7418",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7416,
+    "name": "ESL Challenger J\u00f6nk\u00f6ping 2023 Europe Open Qualifier",
+    "winner": null,
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=7416",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7419,
+    "name": "ESL Challenger J\u00f6nk\u00f6ping 2023 North America Closed Qualifier",
+    "winner": "Nouns",
+    "maps_count": 11,
+    "results_url": "https://www.hltv.org/results?event=7419",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7417,
+    "name": "ESL Challenger J\u00f6nk\u00f6ping 2023 Europe Closed Qualifier",
+    "winner": "Looking4Org",
+    "maps_count": 29,
+    "results_url": "https://www.hltv.org/results?event=7417",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7460,
+    "name": "Tipsport Prague Cup Fall 2023 Finals",
+    "winner": "ECLOT",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=7460",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7421,
+    "name": "ESL Challenger J\u00f6nk\u00f6ping 2023 South America Closed Qualifier",
+    "winner": "MIBR",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=7421",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 6865,
     "name": "IEM Sydney 2023",
     "winner": "FaZe",
@@ -9,11 +72,119 @@
     "end_date": null
   },
   {
+    "event_id": 7383,
+    "name": "CCT North Europe Series 8",
+    "winner": "BIG",
+    "maps_count": 29,
+    "results_url": "https://www.hltv.org/results?event=7383",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7493,
+    "name": "Skyesports Championship 5.0 Europe Closed Qualifier",
+    "winner": "Aurora",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=7493",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7489,
+    "name": "CCT Central Europe Series 8 Closed Qualifier",
+    "winner": null,
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=7489",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7451,
+    "name": "CCT East Europe Series 3",
+    "winner": "1win",
+    "maps_count": 50,
+    "results_url": "https://www.hltv.org/results?event=7451",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7423,
+    "name": "ESL Challenger J\u00f6nk\u00f6ping 2023 Asia Closed Qualifier",
+    "winner": "TYLOO",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=7423",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7443,
+    "name": "Game Arena Cup Season 1",
+    "winner": "paiN",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=7443",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7225,
+    "name": "Roobet Cup 2023",
+    "winner": "Virtus.pro",
+    "maps_count": 71,
+    "results_url": "https://www.hltv.org/results?event=7225",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7483,
+    "name": "IEM Chengdu 2024 China Closed Qualifier",
+    "winner": "Lynn Vision",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=7483",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7496,
+    "name": "CCT Oceania Series 3",
+    "winner": "Rooster",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=7496",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 7289,
     "name": "Thunderpick World Championship 2023",
     "winner": "FaZe",
-    "maps_count": 66,
+    "maps_count": 61,
     "results_url": "https://www.hltv.org/results?event=7289",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7484,
+    "name": "European Pro League Season 11",
+    "winner": "00NATION",
+    "maps_count": 19,
+    "results_url": "https://www.hltv.org/results?event=7484",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7357,
+    "name": "CCT Central Europe Series 8",
+    "winner": "BETBOOM",
+    "maps_count": 66,
+    "results_url": "https://www.hltv.org/results?event=7357",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7480,
+    "name": "YaLLa Compass Fall 2023 Contenders",
+    "winner": null,
+    "maps_count": 9,
+    "results_url": "https://www.hltv.org/results?event=7480",
     "start_date": null,
     "end_date": null
   },
@@ -21,8 +192,125 @@
     "event_id": 7365,
     "name": "CS Asia Championships 2023",
     "winner": "FaZe",
-    "maps_count": 28,
+    "maps_count": 25,
     "results_url": "https://www.hltv.org/results?event=7365",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7464,
+    "name": "ESL Challenger Atlanta 2023 Europe Open Qualifier",
+    "winner": null,
+    "maps_count": 1,
+    "results_url": "https://www.hltv.org/results?event=7464",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7467,
+    "name": "ESL Challenger Atlanta 2023 North America Closed Qualifier",
+    "winner": "M80",
+    "maps_count": 9,
+    "results_url": "https://www.hltv.org/results?event=7467",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7465,
+    "name": "ESL Challenger Atlanta 2023 Europe Closed Qualifier",
+    "winner": "Apeks",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=7465",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7469,
+    "name": "ESL Challenger Atlanta 2023 Asia Closed Qualifier",
+    "winner": "The MongolZ",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=7469",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7495,
+    "name": "CCT East Europe Series 4",
+    "winner": "Into the Breach",
+    "maps_count": 21,
+    "results_url": "https://www.hltv.org/results?event=7495",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7513,
+    "name": "CCT Oceania Series 4",
+    "winner": "Rooster",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=7513",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7516,
+    "name": "CCT 2023 Online Finals 4",
+    "winner": "Preasy",
+    "maps_count": 52,
+    "results_url": "https://www.hltv.org/results?event=7516",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7527,
+    "name": "PARI Please 2023",
+    "winner": "9 Pandas",
+    "maps_count": 28,
+    "results_url": "https://www.hltv.org/results?event=7527",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7390,
+    "name": "ESL Australia & NZ Championship Season 17",
+    "winner": "Grayhound",
+    "maps_count": 11,
+    "results_url": "https://www.hltv.org/results?event=7390",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7519,
+    "name": "LEON TEAMPLAY Season 2",
+    "winner": "PERA",
+    "maps_count": 10,
+    "results_url": "https://www.hltv.org/results?event=7519",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7500,
+    "name": "BetBoom Dacha 2023 Closed Qualifier",
+    "winner": null,
+    "maps_count": 25,
+    "results_url": "https://www.hltv.org/results?event=7500",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7542,
+    "name": "ESL Polish Championship Autumn 2023",
+    "winner": "PALOMA",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=7542",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7529,
+    "name": "CBCS Invitational 2023",
+    "winner": "Imperial",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=7529",
     "start_date": null,
     "end_date": null
   },
@@ -45,6 +333,24 @@
     "end_date": null
   },
   {
+    "event_id": 7459,
+    "name": "A1 Gaming League Season 7",
+    "winner": "Gucci Academy",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=7459",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7471,
+    "name": "Svenska Cupen 2023",
+    "winner": "EYEBALLERS",
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=7471",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 7250,
     "name": "Elisa Masters Espoo 2023",
     "winner": "FURIA",
@@ -54,11 +360,74 @@
     "end_date": null
   },
   {
+    "event_id": 7543,
+    "name": "CCT 2023 Online Finals 5",
+    "winner": "BIG",
+    "maps_count": 43,
+    "results_url": "https://www.hltv.org/results?event=7543",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7359,
+    "name": "ESL Challenger League Season 46 Asia-Pacific",
+    "winner": "The MongolZ",
+    "maps_count": 10,
+    "results_url": "https://www.hltv.org/results?event=7359",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 7499,
     "name": "BetBoom Dacha 2023",
     "winner": "Spirit",
     "maps_count": 31,
     "results_url": "https://www.hltv.org/results?event=7499",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7287,
+    "name": "ESL Challenger League Season 46 North America",
+    "winner": "M80",
+    "maps_count": 19,
+    "results_url": "https://www.hltv.org/results?event=7287",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7288,
+    "name": "ESL Challenger League Season 46 Europe",
+    "winner": "3DMAX",
+    "maps_count": 111,
+    "results_url": "https://www.hltv.org/results?event=7288",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7544,
+    "name": "European Pro League Season 12",
+    "winner": "Preasy",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=7544",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7576,
+    "name": "Mythic Cup Winter 2023",
+    "winner": "M80",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=7576",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7479,
+    "name": "YaLLa Compass Fall 2023",
+    "winner": "BIG",
+    "maps_count": 70,
+    "results_url": "https://www.hltv.org/results?event=7479",
     "start_date": null,
     "end_date": null
   },
@@ -81,11 +450,542 @@
     "end_date": null
   },
   {
+    "event_id": 7592,
+    "name": "22BET Christmas Cup 2023",
+    "winner": "PERA",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=7592",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7393,
+    "name": "PGL CS2 Major Copenhagen 2024 Europe RMR Open Qualifier 1",
+    "winner": "ex-ThunderFlash",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=7393",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7394,
+    "name": "PGL CS2 Major Copenhagen 2024 Europe RMR Open Qualifier 2",
+    "winner": "HEROIC",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=7394",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7395,
+    "name": "PGL CS2 Major Copenhagen 2024 Europe RMR Open Qualifier 3",
+    "winner": "ECSTATIC",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=7395",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7610,
+    "name": "IEM Chengdu 2024 South America Open Qualifier 1",
+    "winner": "Sharks",
+    "maps_count": 1,
+    "results_url": "https://www.hltv.org/results?event=7610",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7630,
+    "name": "Copenhagen Gaming Week 2024",
+    "winner": "Astralis",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=7630",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7409,
+    "name": "PGL CS2 Major Copenhagen 2024 NA RMR Closed Qualifier",
+    "winner": null,
+    "maps_count": 13,
+    "results_url": "https://www.hltv.org/results?event=7409",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7607,
+    "name": "IEM Chengdu 2024 North America Open Qualifier 1",
+    "winner": "Liquid",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=7607",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7396,
+    "name": "PGL CS2 Major Copenhagen 2024 Europe RMR Open Qualifier 4",
+    "winner": null,
+    "maps_count": 1,
+    "results_url": "https://www.hltv.org/results?event=7396",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7604,
+    "name": "IEM Chengdu 2024 Europe Open Qualifier 1",
+    "winner": null,
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=7604",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7612,
+    "name": "IEM Chengdu 2024 South America Closed Qualifier",
+    "winner": "9z",
+    "maps_count": 9,
+    "results_url": "https://www.hltv.org/results?event=7612",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7609,
+    "name": "IEM Chengdu 2024 North America Closed Qualifier",
+    "winner": "M80",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=7609",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7392,
+    "name": "PGL CS2 Major Copenhagen 2024 Europe RMR Closed Qualifier A",
+    "winner": "Natus Vincere",
+    "maps_count": 35,
+    "results_url": "https://www.hltv.org/results?event=7392",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7619,
+    "name": "PGL CS2 Major Copenhagen 2024 Europe RMR Closed Qualifier B",
+    "winner": "AMKAL",
+    "maps_count": 35,
+    "results_url": "https://www.hltv.org/results?event=7619",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7391,
+    "name": "PGL CS2 Major Copenhagen 2024 Europe RMR Decider Qualifier",
+    "winner": null,
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=7391",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7397,
+    "name": "PGL CS2 Major Copenhagen 2024 China RMR Closed Qualifier",
+    "winner": "Lynn Vision",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=7397",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7410,
+    "name": "PGL CS2 Major Copenhagen 2024 SA RMR Closed Qualifier",
+    "winner": null,
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=7410",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7628,
+    "name": "ESL Pro League Season 19 South America Open Qualifier",
+    "winner": null,
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=7628",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7629,
+    "name": "ESL Pro League Season 19 NC Europe Qualifier",
+    "winner": "PERA",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=7629",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7618,
+    "name": "IEM Chengdu 2024 Asia Closed Qualifier",
+    "winner": "TYLOO",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=7618",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7595,
+    "name": "eXTREMESLAND 2023",
+    "winner": "The MongolZ",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=7595",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7552,
+    "name": "BLAST Premier Spring Groups 2024",
+    "winner": null,
+    "maps_count": 61,
+    "results_url": "https://www.hltv.org/results?event=7552",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7512,
+    "name": "ESL Challenger League Season 46 Europe Relegation",
+    "winner": null,
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=7512",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7605,
+    "name": "IEM Chengdu 2024 Europe Open Qualifier 2",
+    "winner": null,
+    "maps_count": 1,
+    "results_url": "https://www.hltv.org/results?event=7605",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7674,
+    "name": "Pelaajat Series Spring 2024 Nordics Open Qualifier 1",
+    "winner": "Metizport",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=7674",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7551,
+    "name": "IEM Katowice 2024 Play-in",
+    "winner": null,
+    "maps_count": 36,
+    "results_url": "https://www.hltv.org/results?event=7551",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7677,
+    "name": "Pelaajat Series Spring 2024 Nordics Open Qualifier 2",
+    "winner": "Espionage",
+    "maps_count": 1,
+    "results_url": "https://www.hltv.org/results?event=7677",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7668,
+    "name": "RTP Arena Spring Cup 2024 - BLAST Premier Qualifier",
+    "winner": "SAW",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=7668",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7625,
+    "name": "Ace North American Masters Spring 2024 - BLAST Premier Qualifier",
+    "winner": "timbermen",
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=7625",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7626,
+    "name": "Ace South American Masters Spring 2024 - BLAST Premier Qualifier",
+    "winner": "Imperial",
+    "maps_count": 10,
+    "results_url": "https://www.hltv.org/results?event=7626",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7640,
+    "name": "European Pro League Season 13",
+    "winner": "Preasy",
+    "maps_count": 29,
+    "results_url": "https://www.hltv.org/results?event=7640",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7606,
+    "name": "IEM Chengdu 2024 Europe Closed Qualifier",
+    "winner": "Nemiga",
+    "maps_count": 20,
+    "results_url": "https://www.hltv.org/results?event=7606",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7682,
+    "name": "RES Western European Masters Spring 2024 - BLAST Premier Qualifier",
+    "winner": "Metizport",
+    "maps_count": 11,
+    "results_url": "https://www.hltv.org/results?event=7682",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 7435,
     "name": "IEM Katowice 2024",
     "winner": "Spirit",
     "maps_count": 72,
     "results_url": "https://www.hltv.org/results?event=7435",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7643,
+    "name": "IEM Dallas 2024 South America Open Qualifier 1",
+    "winner": "Imperial",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=7643",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7259,
+    "name": "PGL CS2 Major Copenhagen 2024 Europe RMR A",
+    "winner": null,
+    "maps_count": 51,
+    "results_url": "https://www.hltv.org/results?event=7259",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7683,
+    "name": "RES Eastern European Masters Spring 2024 - BLAST Premier Qualifier",
+    "winner": "Monte",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=7683",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7577,
+    "name": "PGL CS2 Major Copenhagen 2024 Europe RMR B",
+    "winner": null,
+    "maps_count": 53,
+    "results_url": "https://www.hltv.org/results?event=7577",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7645,
+    "name": "IEM Dallas 2024 South America Closed Qualifier",
+    "winner": "9z",
+    "maps_count": 13,
+    "results_url": "https://www.hltv.org/results?event=7645",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7578,
+    "name": "PGL CS2 Major Copenhagen 2024 Europe Last Chance Qualifier",
+    "winner": "9 Pandas",
+    "maps_count": 11,
+    "results_url": "https://www.hltv.org/results?event=7578",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7692,
+    "name": "RES Regional Series 1 LATAM",
+    "winner": "Fluxo",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=7692",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7648,
+    "name": "IEM Dallas 2024 North America Closed Qualifier",
+    "winner": "Liquid",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=7648",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7664,
+    "name": "ESL Challenger Melbourne 2024 Europe Open Qualifier",
+    "winner": null,
+    "maps_count": 1,
+    "results_url": "https://www.hltv.org/results?event=7664",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7260,
+    "name": "PGL CS2 Major Copenhagen 2024 Asia RMR",
+    "winner": "The MongolZ",
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=7260",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7665,
+    "name": "ESL Challenger Melbourne 2024 Europe Closed Qualifier",
+    "winner": "Aurora",
+    "maps_count": 18,
+    "results_url": "https://www.hltv.org/results?event=7665",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7652,
+    "name": "IEM Dallas 2024 Europe Open Qualifier 1",
+    "winner": null,
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=7652",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7261,
+    "name": "PGL CS2 Major Copenhagen 2024 Americas RMR",
+    "winner": null,
+    "maps_count": 38,
+    "results_url": "https://www.hltv.org/results?event=7261",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7653,
+    "name": "IEM Dallas 2024 Europe Open Qualifier 2",
+    "winner": null,
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=7653",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7709,
+    "name": "RES Regional Series 1 Europe",
+    "winner": "fnatic",
+    "maps_count": 38,
+    "results_url": "https://www.hltv.org/results?event=7709",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7641,
+    "name": "YaLLa Compass Spring 2024 Contenders",
+    "winner": null,
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=7641",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7553,
+    "name": "BLAST Premier Spring Showdown 2024",
+    "winner": null,
+    "maps_count": 29,
+    "results_url": "https://www.hltv.org/results?event=7553",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7717,
+    "name": "ESL Challenger J\u00f6nk\u00f6ping 2024 North America Open Qualifier",
+    "winner": null,
+    "maps_count": 1,
+    "results_url": "https://www.hltv.org/results?event=7717",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7654,
+    "name": "IEM Dallas 2024 Europe Closed Qualifier",
+    "winner": "Virtus.pro",
+    "maps_count": 36,
+    "results_url": "https://www.hltv.org/results?event=7654",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7731,
+    "name": "RES Regional Series 2 LATAM",
+    "winner": "Solid",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=7731",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7701,
+    "name": "Elisa Invitational Spring 2024 Contenders",
+    "winner": null,
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=7701",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7735,
+    "name": "EPL World Series Americas Season 7",
+    "winner": "RED Canids",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=7735",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7258,
+    "name": "PGL CS2 Major Copenhagen 2024 Opening Stage",
+    "winner": null,
+    "maps_count": 50,
+    "results_url": "https://www.hltv.org/results?event=7258",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7733,
+    "name": "Skyesports Masters 2024 Europe Closed Qualifier",
+    "winner": "FORZE",
+    "maps_count": 16,
+    "results_url": "https://www.hltv.org/results?event=7733",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7730,
+    "name": "ESEA Advanced Season 48 Europe",
+    "winner": "Espionage",
+    "maps_count": 10,
+    "results_url": "https://www.hltv.org/results?event=7730",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7723,
+    "name": "ESL Challenger J\u00f6nk\u00f6ping 2024 Europe Open Qualifier",
+    "winner": null,
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=7723",
     "start_date": null,
     "end_date": null
   },
@@ -99,11 +999,263 @@
     "end_date": null
   },
   {
+    "event_id": 7722,
+    "name": "ESL Challenger J\u00f6nk\u00f6ping 2024 Asia Closed Qualifier",
+    "winner": "The MongolZ",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=7722",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7718,
+    "name": "ESL Challenger J\u00f6nk\u00f6ping 2024 North America Closed Qualifier",
+    "winner": "Party Astronauts",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=7718",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7720,
+    "name": "ESL Challenger J\u00f6nk\u00f6ping 2024 South America Closed Qualifier",
+    "winner": "MIBR",
+    "maps_count": 9,
+    "results_url": "https://www.hltv.org/results?event=7720",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7724,
+    "name": "ESL Challenger J\u00f6nk\u00f6ping 2024 Europe Closed Qualifier",
+    "winner": "Aurora",
+    "maps_count": 26,
+    "results_url": "https://www.hltv.org/results?event=7724",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7771,
+    "name": "BetBoom Dacha Belgrade 2024 South America Closed Qualifier",
+    "winner": "MIBR",
+    "maps_count": 25,
+    "results_url": "https://www.hltv.org/results?event=7771",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7757,
+    "name": "BetBoom Dacha Belgrade 2024 Europe Closed Qualifier",
+    "winner": "Aurora",
+    "maps_count": 38,
+    "results_url": "https://www.hltv.org/results?event=7757",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7672,
+    "name": "A1 Gaming League Season 8",
+    "winner": "BETBOOM",
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=7672",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7711,
+    "name": "Skyesports Masters 2024",
+    "winner": "Aurora",
+    "maps_count": 32,
+    "results_url": "https://www.hltv.org/results?event=7711",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 7437,
     "name": "IEM Chengdu 2024",
     "winner": "FaZe",
-    "maps_count": 57,
+    "maps_count": 54,
     "results_url": "https://www.hltv.org/results?event=7437",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7769,
+    "name": "RES Regional Series 3 LATAM",
+    "winner": "MIBR",
+    "maps_count": 13,
+    "results_url": "https://www.hltv.org/results?event=7769",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7762,
+    "name": "Esports World Cup 2024 South America Open Qualifier",
+    "winner": null,
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=7762",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7758,
+    "name": "Esports World Cup 2024 Europe Open Qualifier",
+    "winner": null,
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=7758",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7761,
+    "name": "Esports World Cup 2024 North America Closed Qualifier",
+    "winner": "M80",
+    "maps_count": 10,
+    "results_url": "https://www.hltv.org/results?event=7761",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7763,
+    "name": "Esports World Cup 2024 South America Closed Qualifier",
+    "winner": "MIBR",
+    "maps_count": 15,
+    "results_url": "https://www.hltv.org/results?event=7763",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7765,
+    "name": "Esports World Cup 2024 Asia Closed Qualifier",
+    "winner": "The MongolZ",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=7765",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7767,
+    "name": "Esports World Cup 2024 Oceania Closed Qualifier",
+    "winner": "FlyQuest",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=7767",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7759,
+    "name": "Esports World Cup 2024 Europe Closed Qualifier",
+    "winner": "Sashi",
+    "maps_count": 16,
+    "results_url": "https://www.hltv.org/results?event=7759",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7742,
+    "name": "Global Esports Tour Rio 2024",
+    "winner": "paiN",
+    "maps_count": 27,
+    "results_url": "https://www.hltv.org/results?event=7742",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7749,
+    "name": "Thunderpick World Championship 2024 EU Closed Qualifier 1",
+    "winner": "BLEED",
+    "maps_count": 37,
+    "results_url": "https://www.hltv.org/results?event=7749",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7776,
+    "name": "RES Regional Series 2 Europe",
+    "winner": "Nemiga",
+    "maps_count": 31,
+    "results_url": "https://www.hltv.org/results?event=7776",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7600,
+    "name": "ESL Challenger Melbourne 2024",
+    "winner": "MIBR",
+    "maps_count": 12,
+    "results_url": "https://www.hltv.org/results?event=7600",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7642,
+    "name": "YaLLa Compass Spring 2024",
+    "winner": "Sashi",
+    "maps_count": 55,
+    "results_url": "https://www.hltv.org/results?event=7642",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7805,
+    "name": "RES Regional Series 3 Europe",
+    "winner": "Nemiga",
+    "maps_count": 28,
+    "results_url": "https://www.hltv.org/results?event=7805",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7781,
+    "name": "CCT Season 2 Europe Series 1",
+    "winner": "AMKAL",
+    "maps_count": 68,
+    "results_url": "https://www.hltv.org/results?event=7781",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7812,
+    "name": "IESF World Championship 2024 Denmark Closed Qualifier",
+    "winner": "Gaimin Gladiators",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=7812",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7796,
+    "name": "Hellcase Cup 9",
+    "winner": "Sashi",
+    "maps_count": 13,
+    "results_url": "https://www.hltv.org/results?event=7796",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7825,
+    "name": "David's Cup 2024",
+    "winner": "NRG",
+    "maps_count": 1,
+    "results_url": "https://www.hltv.org/results?event=7825",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7814,
+    "name": "RES Regional Series 4 LATAM",
+    "winner": "paiN",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=7814",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7795,
+    "name": "CCT Season 2 Europe Series 2",
+    "winner": "B8",
+    "maps_count": 25,
+    "results_url": "https://www.hltv.org/results?event=7795",
     "start_date": null,
     "end_date": null
   },
@@ -111,8 +1263,44 @@
     "event_id": 7440,
     "name": "ESL Pro League Season 19",
     "winner": "MOUZ",
-    "maps_count": 193,
+    "maps_count": 178,
     "results_url": "https://www.hltv.org/results?event=7440",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7822,
+    "name": "Thunderpick World Championship 2024 SA Closed Qualifier 1",
+    "winner": "Imperial",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=7822",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7830,
+    "name": "NA Revival Cup 2024",
+    "winner": "Nouns",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=7830",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7700,
+    "name": "Elisa Invitational Spring 2024",
+    "winner": "B8",
+    "maps_count": 30,
+    "results_url": "https://www.hltv.org/results?event=7700",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7817,
+    "name": "CBCS Season 4",
+    "winner": "RED Canids",
+    "maps_count": 10,
+    "results_url": "https://www.hltv.org/results?event=7817",
     "start_date": null,
     "end_date": null
   },
@@ -126,11 +1314,110 @@
     "end_date": null
   },
   {
+    "event_id": 7831,
+    "name": "RES Regional Series 4 Europe",
+    "winner": "Sangal",
+    "maps_count": 55,
+    "results_url": "https://www.hltv.org/results?event=7831",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7517,
+    "name": "CCT Global Finals 2024",
+    "winner": "Eternal Fire",
+    "maps_count": 70,
+    "results_url": "https://www.hltv.org/results?event=7517",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7816,
+    "name": "CCT Season 2 Europe Series 3",
+    "winner": "9 Pandas",
+    "maps_count": 31,
+    "results_url": "https://www.hltv.org/results?event=7816",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7844,
+    "name": "RES European Masters 1 Fall 2024 - BLAST Premier Qualifier",
+    "winner": "Zero Tenacity",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=7844",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7788,
+    "name": "MESA Nomadic Masters Spring 2024",
+    "winner": "The MongolZ",
+    "maps_count": 20,
+    "results_url": "https://www.hltv.org/results?event=7788",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 7438,
     "name": "IEM Dallas 2024",
     "winner": "G2",
     "maps_count": 58,
     "results_url": "https://www.hltv.org/results?event=7438",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7837,
+    "name": "CCT Season 2 Europe Series 4",
+    "winner": "GUN5",
+    "maps_count": 21,
+    "results_url": "https://www.hltv.org/results?event=7837",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7843,
+    "name": "European Pro League Season 16",
+    "winner": "Passion UA",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=7843",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7882,
+    "name": "Thunderpick World Championship 2024 NA Closed Qualifier 2",
+    "winner": "Legacy",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=7882",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7787,
+    "name": "Ace North American Masters Fall 2024 - BLAST Premier Qualifier",
+    "winner": "NRG",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=7787",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7845,
+    "name": "RES European Masters 2 Fall 2024 - BLAST Premier Qualifier",
+    "winner": "AMKAL",
+    "maps_count": 12,
+    "results_url": "https://www.hltv.org/results?event=7845",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7708,
+    "name": "ESL Challenger League Season 47 Asia-Pacific",
+    "winner": "Lynn Vision",
+    "maps_count": 10,
+    "results_url": "https://www.hltv.org/results?event=7708",
     "start_date": null,
     "end_date": null
   },
@@ -144,6 +1431,114 @@
     "end_date": null
   },
   {
+    "event_id": 7621,
+    "name": "ESL Challenger League Season 47 North America",
+    "winner": "M80",
+    "maps_count": 18,
+    "results_url": "https://www.hltv.org/results?event=7621",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7620,
+    "name": "ESL Challenger League Season 47 Europe",
+    "winner": "Sangal",
+    "maps_count": 79,
+    "results_url": "https://www.hltv.org/results?event=7620",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7666,
+    "name": "ESL Challenger League Season 47 South America",
+    "winner": "Imperial",
+    "maps_count": 39,
+    "results_url": "https://www.hltv.org/results?event=7666",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7856,
+    "name": "CCT Season 2 South America Series 1",
+    "winner": "paiN",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=7856",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7834,
+    "name": "ESL Pro League Season 20 Europe Closed Qualifier",
+    "winner": "3DMAX",
+    "maps_count": 10,
+    "results_url": "https://www.hltv.org/results?event=7834",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7884,
+    "name": "RES Regional Series 5 Europe",
+    "winner": "Nemiga",
+    "maps_count": 14,
+    "results_url": "https://www.hltv.org/results?event=7884",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7842,
+    "name": "YGames Pro Series 2024",
+    "winner": "PERA",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=7842",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7801,
+    "name": "ESL Challenger League Season 47 Europe Relegation",
+    "winner": null,
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=7801",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7900,
+    "name": "Skyesports Championship 2024 Europe Closed Qualifier",
+    "winner": "3DMAX",
+    "maps_count": 12,
+    "results_url": "https://www.hltv.org/results?event=7900",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 6981,
+    "name": "FiReLEAGUE 2024 Global Finals",
+    "winner": "9z",
+    "maps_count": 20,
+    "results_url": "https://www.hltv.org/results?event=6981",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7601,
+    "name": "ESL Challenger J\u00f6nk\u00f6ping 2024",
+    "winner": "Complexity",
+    "maps_count": 16,
+    "results_url": "https://www.hltv.org/results?event=7601",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7852,
+    "name": "CCT Season 2 Europe Series 5",
+    "winner": "B8",
+    "maps_count": 16,
+    "results_url": "https://www.hltv.org/results?event=7852",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 7485,
     "name": "BLAST Premier Spring Final 2024",
     "winner": "Spirit",
@@ -153,11 +1548,290 @@
     "end_date": null
   },
   {
+    "event_id": 7886,
+    "name": "Regional Clash Arena Europe 2024",
+    "winner": "5W",
+    "maps_count": 18,
+    "results_url": "https://www.hltv.org/results?event=7886",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7936,
+    "name": "Skin.Club Summer Cup 2024",
+    "winner": "TSM",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=7936",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7923,
+    "name": "CBCS Season 5",
+    "winner": "ODDIK",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=7923",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7965,
+    "name": "PrizePicks NA Revival Series 1",
+    "winner": "Wildcard",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=7965",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7786,
+    "name": "Ace South American Masters Fall 2024 - BLAST Premier Qualifier",
+    "winner": "paiN",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=7786",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 7732,
     "name": "Esports World Cup 2024",
     "winner": "Natus Vincere",
-    "maps_count": 41,
+    "maps_count": 40,
     "results_url": "https://www.hltv.org/results?event=7732",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7949,
+    "name": "Thunderpick World Championship 2024 SA Closed Qualifier 2",
+    "winner": "BESTIA",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=7949",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7950,
+    "name": "RES Regional Series 6 Europe",
+    "winner": "fnatic",
+    "maps_count": 36,
+    "results_url": "https://www.hltv.org/results?event=7950",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7977,
+    "name": "IEM Rio 2024 South America Open Qualifier 1",
+    "winner": "RED Canids",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=7977",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7941,
+    "name": "European Pro League Season 17",
+    "winner": "Passion UA",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=7941",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7978,
+    "name": "IEM Rio 2024 South America Open Qualifier 2",
+    "winner": "Imperial",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=7978",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7968,
+    "name": "Circuito Estadual FERJEE 2024",
+    "winner": null,
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=7968",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7899,
+    "name": "CCT Season 2 Europe Series 6",
+    "winner": "Sangal",
+    "maps_count": 22,
+    "results_url": "https://www.hltv.org/results?event=7899",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7847,
+    "name": "Skyesports Championship 2024",
+    "winner": "3DMAX",
+    "maps_count": 24,
+    "results_url": "https://www.hltv.org/results?event=7847",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7979,
+    "name": "IEM Rio 2024 South America Closed Qualifier",
+    "winner": "paiN",
+    "maps_count": 15,
+    "results_url": "https://www.hltv.org/results?event=7979",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7948,
+    "name": "CCT Season 2 South America Series 2",
+    "winner": "paiN",
+    "maps_count": 9,
+    "results_url": "https://www.hltv.org/results?event=7948",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7994,
+    "name": "BetBoom Dacha Belgrade Season 2 South America Closed Qualifier",
+    "winner": "paiN",
+    "maps_count": 10,
+    "results_url": "https://www.hltv.org/results?event=7994",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8001,
+    "name": "PrizePicks NA Revival Series 2",
+    "winner": "NRG",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=8001",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7960,
+    "name": "ESL Challenger Atlanta 2024 South America Closed Qualifier",
+    "winner": "ODDIK",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=7960",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7554,
+    "name": "BLAST Premier Fall Groups 2024",
+    "winner": null,
+    "maps_count": 63,
+    "results_url": "https://www.hltv.org/results?event=7554",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7992,
+    "name": "BetBoom Dacha Belgrade Season 2 Europe Closed Qualifier",
+    "winner": "9 Pandas",
+    "maps_count": 26,
+    "results_url": "https://www.hltv.org/results?event=7992",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7991,
+    "name": "XSE Pro League 2024",
+    "winner": "TYLOO",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=7991",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7956,
+    "name": "CCT Season 2 Europe Series 7",
+    "winner": "Sangal",
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=7956",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7966,
+    "name": "Pelaajat Nordic Masters Fall 2024 - BLAST Premier Qualifier",
+    "winner": "Metizport",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=7966",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7675,
+    "name": "IEM Cologne 2024 Play-in",
+    "winner": null,
+    "maps_count": 49,
+    "results_url": "https://www.hltv.org/results?event=7675",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7986,
+    "name": "Hellcase Cup 10",
+    "winner": "Nemiga",
+    "maps_count": 13,
+    "results_url": "https://www.hltv.org/results?event=7986",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8007,
+    "name": "European Pro League 2nd Division Season 14",
+    "winner": "TSM",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=8007",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7980,
+    "name": "IEM Rio 2024 North America Open Qualifier 1",
+    "winner": "NRG",
+    "maps_count": 1,
+    "results_url": "https://www.hltv.org/results?event=7980",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7974,
+    "name": "IEM Rio 2024 Europe Open Qualifier 1",
+    "winner": null,
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=7974",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7963,
+    "name": "ESL Challenger Atlanta 2024 Europe Open Qualifier",
+    "winner": null,
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=7963",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7973,
+    "name": "CCT Season 2 North America Series 2",
+    "winner": "Wildcard",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=7973",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7999,
+    "name": "CCT Season 2 Europe Series 8",
+    "winner": "BETBOOM",
+    "maps_count": 10,
+    "results_url": "https://www.hltv.org/results?event=7999",
     "start_date": null,
     "end_date": null
   },
@@ -171,6 +1845,123 @@
     "end_date": null
   },
   {
+    "event_id": 7975,
+    "name": "IEM Rio 2024 Europe Open Qualifier 2",
+    "winner": null,
+    "maps_count": 9,
+    "results_url": "https://www.hltv.org/results?event=7975",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7989,
+    "name": "YaLLa Compass Summer 2024 Contenders",
+    "winner": null,
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=7989",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7866,
+    "name": "Perfect World Shanghai Major 2024 EU RMR Closed Qualifier A",
+    "winner": "SINNERS",
+    "maps_count": 23,
+    "results_url": "https://www.hltv.org/results?event=7866",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7867,
+    "name": "Perfect World Shanghai Major 2024 EU RMR Closed Qualifier B",
+    "winner": "Cloud9",
+    "maps_count": 29,
+    "results_url": "https://www.hltv.org/results?event=7867",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7555,
+    "name": "BLAST Premier Fall Showdown 2024",
+    "winner": null,
+    "maps_count": 30,
+    "results_url": "https://www.hltv.org/results?event=7555",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8005,
+    "name": "BetBoom Dacha Belgrade Season 2 Play-in",
+    "winner": null,
+    "maps_count": 26,
+    "results_url": "https://www.hltv.org/results?event=8005",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7869,
+    "name": "Perfect World Shanghai Major 2024 SA RMR Closed Qualifier",
+    "winner": null,
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=7869",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8011,
+    "name": "CCT Season 2 Europe Series 9",
+    "winner": "ALTERNATE aTTaX",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8011",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7868,
+    "name": "Perfect World Shanghai Major 2024 NA RMR Closed Qualifier",
+    "winner": null,
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=7868",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7976,
+    "name": "IEM Rio 2024 Europe Closed Qualifier",
+    "winner": "Eternal Fire",
+    "maps_count": 30,
+    "results_url": "https://www.hltv.org/results?event=7976",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7962,
+    "name": "ESL Challenger Atlanta 2024 North America Closed Qualifier",
+    "winner": "Wildcard",
+    "maps_count": 10,
+    "results_url": "https://www.hltv.org/results?event=7962",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7964,
+    "name": "ESL Challenger Atlanta 2024 Europe Closed Qualifier",
+    "winner": "SAW",
+    "maps_count": 29,
+    "results_url": "https://www.hltv.org/results?event=7964",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7982,
+    "name": "IEM Rio 2024 North America Closed Qualifier",
+    "winner": "Liquid",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=7982",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 7993,
     "name": "BetBoom Dacha Belgrade Season 2",
     "winner": "Spirit",
@@ -180,11 +1971,155 @@
     "end_date": null
   },
   {
+    "event_id": 8023,
+    "name": "CCT Season 2 South America Series 3",
+    "winner": "Fluxo",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8023",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8028,
+    "name": "Thunderpick World Championship 2024 EU Closed Qualifier 2",
+    "winner": "Cloud9",
+    "maps_count": 21,
+    "results_url": "https://www.hltv.org/results?event=8028",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8020,
+    "name": "CCT Season 2 Europe Series 10",
+    "winner": "B8",
+    "maps_count": 25,
+    "results_url": "https://www.hltv.org/results?event=8020",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7946,
+    "name": "Elisa Invitational Fall 2024",
+    "winner": "RBLS",
+    "maps_count": 16,
+    "results_url": "https://www.hltv.org/results?event=7946",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8033,
+    "name": "CCT Season 2 Europe Series 11",
+    "winner": "SINNERS",
+    "maps_count": 21,
+    "results_url": "https://www.hltv.org/results?event=8033",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8100,
+    "name": "PrizePicks NA Revival Series 3",
+    "winner": "NRG",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8100",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 7441,
     "name": "ESL Pro League Season 20",
     "winner": "Natus Vincere",
-    "maps_count": 188,
+    "maps_count": 181,
     "results_url": "https://www.hltv.org/results?event=7441",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8090,
+    "name": "ESL Challenger Katowice 2024 Poland Open Qualifier",
+    "winner": "Monte",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8090",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8087,
+    "name": "FASTCUP CSGORUN Cup Season 1",
+    "winner": "9INE",
+    "maps_count": 24,
+    "results_url": "https://www.hltv.org/results?event=8087",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8091,
+    "name": "ESL Challenger Katowice 2024 Europe Open Qualifier",
+    "winner": null,
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=8091",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8082,
+    "name": "CBCS Masters 2024",
+    "winner": null,
+    "maps_count": 11,
+    "results_url": "https://www.hltv.org/results?event=8082",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7990,
+    "name": "YaLLa Compass Summer 2024",
+    "winner": "3DMAX",
+    "maps_count": 55,
+    "results_url": "https://www.hltv.org/results?event=7990",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8093,
+    "name": "ESL Challenger Katowice 2024 North America Open Qualifier",
+    "winner": null,
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8093",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8074,
+    "name": "CCT Season 2 Europe Series 12",
+    "winner": "BETBOOM",
+    "maps_count": 43,
+    "results_url": "https://www.hltv.org/results?event=8074",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8094,
+    "name": "ESL Challenger Katowice 2024 North America Closed Qualifier",
+    "winner": "Legacy",
+    "maps_count": 10,
+    "results_url": "https://www.hltv.org/results?event=8094",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8096,
+    "name": "ESL Challenger Katowice 2024 South America Closed Qualifier",
+    "winner": "paiN",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=8096",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8092,
+    "name": "ESL Challenger Katowice 2024 Europe Closed Qualifier",
+    "winner": "B8",
+    "maps_count": 20,
+    "results_url": "https://www.hltv.org/results?event=8092",
     "start_date": null,
     "end_date": null
   },
@@ -198,11 +2133,182 @@
     "end_date": null
   },
   {
+    "event_id": 8053,
+    "name": "Winline Insight Season 5",
+    "winner": "Partizan",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=8053",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8083,
+    "name": "CBCS Masters 2024 Finals",
+    "winner": "RED Canids",
+    "maps_count": 10,
+    "results_url": "https://www.hltv.org/results?event=8083",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8103,
+    "name": "Shuffle Masters Season 2",
+    "winner": "Johnny Speeds",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8103",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8099,
+    "name": "European Pro League Season 19",
+    "winner": "Passion UA",
+    "maps_count": 9,
+    "results_url": "https://www.hltv.org/results?event=8099",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7602,
+    "name": "ESL Challenger Atlanta 2024",
+    "winner": "FlyQuest",
+    "maps_count": 19,
+    "results_url": "https://www.hltv.org/results?event=7602",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8086,
+    "name": "CCT Season 2 Europe Series 13",
+    "winner": "GamerLegion",
+    "maps_count": 26,
+    "results_url": "https://www.hltv.org/results?event=8086",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 7439,
     "name": "IEM Rio 2024",
     "winner": "Natus Vincere",
     "maps_count": 61,
     "results_url": "https://www.hltv.org/results?event=7439",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8105,
+    "name": "CCT Season 2 Europe Series 14",
+    "winner": "Spirit Academy",
+    "maps_count": 42,
+    "results_url": "https://www.hltv.org/results?event=8105",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8006,
+    "name": "ESL Challenger League Season 48 Asia-Pacific",
+    "winner": null,
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=8006",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7778,
+    "name": "RES Regional Champions 2024",
+    "winner": "Nemiga",
+    "maps_count": 19,
+    "results_url": "https://www.hltv.org/results?event=7778",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7860,
+    "name": "Elisa Masters Espoo 2024",
+    "winner": "ENCE",
+    "maps_count": 20,
+    "results_url": "https://www.hltv.org/results?event=7860",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7804,
+    "name": "ESL Challenger League Season 48 South America",
+    "winner": "paiN",
+    "maps_count": 53,
+    "results_url": "https://www.hltv.org/results?event=7804",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7803,
+    "name": "ESL Challenger League Season 48 North America",
+    "winner": "M80",
+    "maps_count": 40,
+    "results_url": "https://www.hltv.org/results?event=7803",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7800,
+    "name": "ESL Challenger League Season 48 Europe",
+    "winner": "Sangal",
+    "maps_count": 146,
+    "results_url": "https://www.hltv.org/results?event=7800",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8107,
+    "name": "YaLLa Compass Fall 2024 Contenders",
+    "winner": null,
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=8107",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7791,
+    "name": "Thunderpick World Championship 2024",
+    "winner": null,
+    "maps_count": 58,
+    "results_url": "https://www.hltv.org/results?event=7791",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7603,
+    "name": "ESL Challenger Katowice 2024",
+    "winner": "SAW",
+    "maps_count": 22,
+    "results_url": "https://www.hltv.org/results?event=7603",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8159,
+    "name": "500 Casino Halloween Cup 2024",
+    "winner": "ECSTATIC",
+    "maps_count": 9,
+    "results_url": "https://www.hltv.org/results?event=8159",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7694,
+    "name": "Thunderpick World Championship 2024 Finals",
+    "winner": "The MongolZ",
+    "maps_count": 11,
+    "results_url": "https://www.hltv.org/results?event=7694",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8070,
+    "name": "ESL Challenger League Season 48 Asia-Pacific Finals",
+    "winner": "TYLOO",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=8070",
     "start_date": null,
     "end_date": null
   },
@@ -216,11 +2322,227 @@
     "end_date": null
   },
   {
+    "event_id": 8146,
+    "name": "Hellcase Cup 11",
+    "winner": "NAVI Junior",
+    "maps_count": 37,
+    "results_url": "https://www.hltv.org/results?event=8146",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8129,
+    "name": "Winline Insight Season 6",
+    "winner": "9 Pandas",
+    "maps_count": 11,
+    "results_url": "https://www.hltv.org/results?event=8129",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8144,
+    "name": "European Pro League Season 20",
+    "winner": "9 Pandas",
+    "maps_count": 29,
+    "results_url": "https://www.hltv.org/results?event=8144",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8108,
+    "name": "YaLLa Compass Fall 2024",
+    "winner": "BETBOOM",
+    "maps_count": 58,
+    "results_url": "https://www.hltv.org/results?event=8108",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7862,
+    "name": "Perfect World Shanghai Major 2024 Asia RMR",
+    "winner": null,
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=7862",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7863,
+    "name": "Perfect World Shanghai Major 2024 Americas RMR",
+    "winner": null,
+    "maps_count": 41,
+    "results_url": "https://www.hltv.org/results?event=7863",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7864,
+    "name": "Perfect World Shanghai Major 2024 Europe RMR A",
+    "winner": null,
+    "maps_count": 49,
+    "results_url": "https://www.hltv.org/results?event=7864",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8193,
+    "name": "PrizePicks NA Revival Series 4",
+    "winner": "Nouns",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8193",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7865,
+    "name": "Perfect World Shanghai Major 2024 Europe RMR B",
+    "winner": null,
+    "maps_count": 48,
+    "results_url": "https://www.hltv.org/results?event=7865",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8111,
+    "name": "A1 Gaming League Season 9",
+    "winner": "ENCE",
+    "maps_count": 27,
+    "results_url": "https://www.hltv.org/results?event=8111",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7861,
+    "name": "Perfect World Shanghai Major 2024 Opening Stage",
+    "winner": null,
+    "maps_count": 54,
+    "results_url": "https://www.hltv.org/results?event=7861",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8079,
+    "name": "Fragadelphia 18",
+    "winner": "NRG",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8079",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8199,
+    "name": "ESEA Advanced Season 51 Europe",
+    "winner": "500",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8199",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8172,
+    "name": "CCT Season 2 Europe Series 15",
+    "winner": "Spirit Academy",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=8172",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 7524,
     "name": "Perfect World Shanghai Major 2024",
     "winner": "Spirit",
     "maps_count": 72,
     "results_url": "https://www.hltv.org/results?event=7524",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8204,
+    "name": "European Pro League Season 21",
+    "winner": "GUN5",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=8204",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8209,
+    "name": "500 Casino Christmas Cup 2024",
+    "winner": "GUN5",
+    "maps_count": 27,
+    "results_url": "https://www.hltv.org/results?event=8209",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8256,
+    "name": "1xBet MESA Asia Series 2024 Finals",
+    "winner": "ATOX",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=8256",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8220,
+    "name": "Frost and Fire South America Season 1",
+    "winner": "BESTIA",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=8220",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8259,
+    "name": "Frost and Fire Europe Season 1",
+    "winner": "Wildcard",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8259",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8281,
+    "name": "XSE Pro League 2025",
+    "winner": "Rare Atom",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8281",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8288,
+    "name": "CCT Season 2 Europe Series 16 Closed Qualifier",
+    "winner": null,
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8288",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8120,
+    "name": "ZOWIE eXTREMESLAND Asia Open 2024",
+    "winner": "XO",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8120",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7903,
+    "name": "BLAST Bounty 2025 Season 1",
+    "winner": null,
+    "maps_count": 53,
+    "results_url": "https://www.hltv.org/results?event=7903",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8285,
+    "name": "ICE Invitational 2025",
+    "winner": "500",
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=8285",
     "start_date": null,
     "end_date": null
   },
@@ -234,11 +2556,209 @@
     "end_date": null
   },
   {
+    "event_id": 8229,
+    "name": "IEM Katowice 2025 Play-in",
+    "winner": null,
+    "maps_count": 43,
+    "results_url": "https://www.hltv.org/results?event=8229",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8290,
+    "name": "CCT Season 2 South America Series 6",
+    "winner": "Solid",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8290",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8289,
+    "name": "CCT Season 2 Europe Series 16",
+    "winner": "PARIVISION",
+    "maps_count": 49,
+    "results_url": "https://www.hltv.org/results?event=8289",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8348,
+    "name": "ACE South American Masters Spring 2025 Closed Qualifier",
+    "winner": null,
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8348",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8346,
+    "name": "RES Showdown 1 Closed Qualifier",
+    "winner": null,
+    "maps_count": 31,
+    "results_url": "https://www.hltv.org/results?event=8346",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8291,
+    "name": "CCT Season 2 North America Series 4",
+    "winner": "NRG",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=8291",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8276,
+    "name": "IEM Dallas 2025 South America Open Qualifier",
+    "winner": null,
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=8276",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8272,
+    "name": "IEM Dallas 2025 Europe Open Qualifier",
+    "winner": null,
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=8272",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8310,
+    "name": "European Pro League Season 22",
+    "winner": "Aurora",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=8310",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8349,
+    "name": "ACE SA Masters 2025 Season 1 - BLAST Premier Rising Event",
+    "winner": "Imperial",
+    "maps_count": 16,
+    "results_url": "https://www.hltv.org/results?event=8349",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8347,
+    "name": "RES Showdown 1: BLAST Premier Rising Event",
+    "winner": "Astralis",
+    "maps_count": 13,
+    "results_url": "https://www.hltv.org/results?event=8347",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 8034,
     "name": "IEM Katowice 2025",
     "winner": "Vitality",
     "maps_count": 69,
     "results_url": "https://www.hltv.org/results?event=8034",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8360,
+    "name": "ACE North American Masters Spring 2025 Closed Qualifier",
+    "winner": null,
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=8360",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8275,
+    "name": "IEM Dallas 2025 North America Closed Qualifier",
+    "winner": "NRG",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=8275",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8277,
+    "name": "IEM Dallas 2025 South America Closed Qualifier",
+    "winner": "Legacy",
+    "maps_count": 12,
+    "results_url": "https://www.hltv.org/results?event=8277",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8279,
+    "name": "IEM Dallas 2025 Asia Closed Qualifier",
+    "winner": "Lynn Vision",
+    "maps_count": 17,
+    "results_url": "https://www.hltv.org/results?event=8279",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8353,
+    "name": "BLAST Rising Asia 2025 Season 1",
+    "winner": "ATOX",
+    "maps_count": 10,
+    "results_url": "https://www.hltv.org/results?event=8353",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8361,
+    "name": "ACE NA Masters 2025 Season 1 - BLAST Premier Rising Event",
+    "winner": "M80",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=8361",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8367,
+    "name": "PGL Bucharest 2025 Europe Open Qualifier 1",
+    "winner": "Ninjas in Pyjamas",
+    "maps_count": 1,
+    "results_url": "https://www.hltv.org/results?event=8367",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8313,
+    "name": "CCT Season 2 Europe Series 17",
+    "winner": "500",
+    "maps_count": 51,
+    "results_url": "https://www.hltv.org/results?event=8313",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8368,
+    "name": "PGL Bucharest 2025 Europe Open Qualifier 2",
+    "winner": "OG",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8368",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8273,
+    "name": "IEM Dallas 2025 Europe Closed Qualifier",
+    "winner": null,
+    "maps_count": 32,
+    "results_url": "https://www.hltv.org/results?event=8273",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8354,
+    "name": "CCT Season 2 South America Series 7",
+    "winner": "Imperial",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=8354",
     "start_date": null,
     "end_date": null
   },
@@ -252,11 +2772,146 @@
     "end_date": null
   },
   {
+    "event_id": 8345,
+    "name": "CCT Season 2 Europe Series 18",
+    "winner": "B8",
+    "maps_count": 58,
+    "results_url": "https://www.hltv.org/results?event=8345",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8387,
+    "name": "CCT Season 2 Europe Series 19 Closed Qualifier",
+    "winner": null,
+    "maps_count": 9,
+    "results_url": "https://www.hltv.org/results?event=8387",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8380,
+    "name": "MESA Asian Masters 2025 Asia Closed Qualifier",
+    "winner": "Chinggis Warriors",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8380",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8397,
+    "name": "CCT Season 2 Europe Series 20 Closed Qualifier",
+    "winner": null,
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=8397",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8403,
+    "name": "Fragadelphia Block 2025",
+    "winner": "BLUEJAYS",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8403",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8035,
+    "name": "ESL Pro League Season 21 Stage 1",
+    "winner": null,
+    "maps_count": 67,
+    "results_url": "https://www.hltv.org/results?event=8035",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8364,
+    "name": "PGL Bucharest 2025 North America Closed Qualifier",
+    "winner": "Complexity",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=8364",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8388,
+    "name": "CCT Season 2 Europe Series 19",
+    "winner": "BC.Game",
+    "maps_count": 78,
+    "results_url": "https://www.hltv.org/results?event=8388",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8363,
+    "name": "PGL Bucharest 2025 South America Closed Qualifier",
+    "winner": "Legacy",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=8363",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8362,
+    "name": "PGL Bucharest 2025 Europe Closed Qualifier",
+    "winner": "Betclic",
+    "maps_count": 106,
+    "results_url": "https://www.hltv.org/results?event=8362",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8283,
+    "name": "YaLLa Compass Winter 2025",
+    "winner": "ECLOT",
+    "maps_count": 14,
+    "results_url": "https://www.hltv.org/results?event=8283",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 8292,
     "name": "ESL Pro League Season 21",
     "winner": "Vitality",
     "maps_count": 98,
     "results_url": "https://www.hltv.org/results?event=8292",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8398,
+    "name": "CCT Season 2 Europe Series 20",
+    "winner": "OG",
+    "maps_count": 84,
+    "results_url": "https://www.hltv.org/results?event=8398",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8423,
+    "name": "PGL Astana 2025 Europe Open Qualifier 2",
+    "winner": "ECSTATIC",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=8423",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8404,
+    "name": "European Pro League Season 23",
+    "winner": "ECLOT",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=8404",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8432,
+    "name": "PGL Astana 2025 China Closed Qualifier",
+    "winner": "Rare Atom",
+    "maps_count": 1,
+    "results_url": "https://www.hltv.org/results?event=8432",
     "start_date": null,
     "end_date": null
   },
@@ -270,11 +2925,164 @@
     "end_date": null
   },
   {
+    "event_id": 8414,
+    "name": "Galaxy Battle 2025 STARTER",
+    "winner": "Aurora",
+    "maps_count": 42,
+    "results_url": "https://www.hltv.org/results?event=8414",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8420,
+    "name": "PGL Astana 2025 North America Closed Qualifier",
+    "winner": "M80",
+    "maps_count": 18,
+    "results_url": "https://www.hltv.org/results?event=8420",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8419,
+    "name": "PGL Astana 2025 Europe Closed Qualifier",
+    "winner": "Ninjas in Pyjamas",
+    "maps_count": 55,
+    "results_url": "https://www.hltv.org/results?event=8419",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8441,
+    "name": "MESA Pro Series Spring 2025",
+    "winner": "The Huns",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8441",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8284,
+    "name": "YaLLa Compass Spring 2025 Closed Qualifier",
+    "winner": null,
+    "maps_count": 13,
+    "results_url": "https://www.hltv.org/results?event=8284",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8440,
+    "name": "BetBoom LanDaLan 2 Closed Qualifier",
+    "winner": null,
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=8440",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8401,
+    "name": "Tipsport Cup Spring 2025 Finals",
+    "winner": "SINNERS",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8401",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8428,
+    "name": "FiReLEAGUE Buenos Aires 2025 Brazil Closed Qualifier",
+    "winner": null,
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8428",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8463,
+    "name": "Level Up LUND! 2025",
+    "winner": "TNL",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8463",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 8044,
     "name": "PGL Bucharest 2025",
     "winner": "Falcons",
     "maps_count": 97,
     "results_url": "https://www.hltv.org/results?event=8044",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8384,
+    "name": "BLAST.tv Austin Major 2025 North America Regional Qualifier",
+    "winner": null,
+    "maps_count": 12,
+    "results_url": "https://www.hltv.org/results?event=8384",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8316,
+    "name": "BLAST.tv Austin Major 2025 South America Regional Qualifier",
+    "winner": null,
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=8316",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8385,
+    "name": "BLAST.tv Austin Major 2025 China Regional Qualifier",
+    "winner": "Lynn Vision",
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=8385",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8317,
+    "name": "BLAST.tv Austin Major 2025 Asia Regional Qualifier",
+    "winner": "Chinggis Warriors",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8317",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8315,
+    "name": "BLAST.tv Austin Major 2025 Europe Regional Qualifier",
+    "winner": null,
+    "maps_count": 59,
+    "results_url": "https://www.hltv.org/results?event=8315",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8062,
+    "name": "YaLLa Compass Spring 2025",
+    "winner": "NAVI Junior",
+    "maps_count": 22,
+    "results_url": "https://www.hltv.org/results?event=8062",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8457,
+    "name": "Fragadelphia Las Vegas 2025",
+    "winner": "Ninjas in Pyjamas",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=8457",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8400,
+    "name": "CCT Global Finals 2025",
+    "winner": "HEROIC",
+    "maps_count": 24,
+    "results_url": "https://www.hltv.org/results?event=8400",
     "start_date": null,
     "end_date": null
   },
@@ -288,11 +3096,137 @@
     "end_date": null
   },
   {
+    "event_id": 8408,
+    "name": "Dust2.us Eagle Masters Series 1",
+    "winner": "Marsborne",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8408",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8456,
+    "name": "Galaxy Battle 2025 Phase 1",
+    "winner": "Passion UA",
+    "maps_count": 33,
+    "results_url": "https://www.hltv.org/results?event=8456",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8483,
+    "name": "PrizePicks NA Revival Series 6",
+    "winner": "NRG",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8483",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 7905,
     "name": "BLAST Rivals 2025 Season 1",
     "winner": "Vitality",
     "maps_count": 32,
     "results_url": "https://www.hltv.org/results?event=7905",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8358,
+    "name": "MESA Nomadic Masters Spring 2025",
+    "winner": "HEROIC",
+    "maps_count": 27,
+    "results_url": "https://www.hltv.org/results?event=8358",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8305,
+    "name": "ESL Challenger League Season 49 Asia-Pacific",
+    "winner": "Lynn Vision",
+    "maps_count": 28,
+    "results_url": "https://www.hltv.org/results?event=8305",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8472,
+    "name": "Thunderpick World Championship 2025 European Series 1",
+    "winner": "NAVI Junior",
+    "maps_count": 26,
+    "results_url": "https://www.hltv.org/results?event=8472",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8409,
+    "name": "BetBoom LanDaLan 2",
+    "winner": "Spirit Academy",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=8409",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8446,
+    "name": "Tipsport Conquest of Prague 2025",
+    "winner": null,
+    "maps_count": 16,
+    "results_url": "https://www.hltv.org/results?event=8446",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8411,
+    "name": "A1 Gaming League Season 10",
+    "winner": "ECSTATIC",
+    "maps_count": 39,
+    "results_url": "https://www.hltv.org/results?event=8411",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8303,
+    "name": "ESL Challenger League Season 49 North America",
+    "winner": "NRG",
+    "maps_count": 20,
+    "results_url": "https://www.hltv.org/results?event=8303",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8294,
+    "name": "ESL Challenger League Season 49 Europe",
+    "winner": "B8",
+    "maps_count": 103,
+    "results_url": "https://www.hltv.org/results?event=8294",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8491,
+    "name": "Thunderpick World Championship 2025 North America Series 1",
+    "winner": "Legacy",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=8491",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8435,
+    "name": "Hero Esports Asian Champions League 2025",
+    "winner": "TYLOO",
+    "maps_count": 23,
+    "results_url": "https://www.hltv.org/results?event=8435",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8493,
+    "name": "XSE Pro League Chengdu 2025",
+    "winner": "TYLOO",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8493",
     "start_date": null,
     "end_date": null
   },
@@ -306,11 +3240,119 @@
     "end_date": null
   },
   {
+    "event_id": 8485,
+    "name": "CCT Season 3 Europe Series 1",
+    "winner": "ENCE",
+    "maps_count": 33,
+    "results_url": "https://www.hltv.org/results?event=8485",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8494,
+    "name": "Rainbet Cup 2025",
+    "winner": "ECLOT",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=8494",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 8037,
     "name": "IEM Dallas 2025",
     "winner": "Vitality",
     "maps_count": 71,
     "results_url": "https://www.hltv.org/results?event=8037",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8477,
+    "name": "YaLLa Compass 2025 Contenders 1",
+    "winner": "Astrum",
+    "maps_count": 25,
+    "results_url": "https://www.hltv.org/results?event=8477",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8498,
+    "name": "Galaxy Battle 2025 Phase 2",
+    "winner": "Nexus",
+    "maps_count": 35,
+    "results_url": "https://www.hltv.org/results?event=8498",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8447,
+    "name": "Tipsport Conquest of Prague 2025 Finals",
+    "winner": "fnatic",
+    "maps_count": 10,
+    "results_url": "https://www.hltv.org/results?event=8447",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8503,
+    "name": "CCT Season 3 Europe Series 2",
+    "winner": "NAVI Junior",
+    "maps_count": 29,
+    "results_url": "https://www.hltv.org/results?event=8503",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8455,
+    "name": "YGames Pro Series Season 5",
+    "winner": "ENCE",
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=8455",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8436,
+    "name": "BLAST.tv Austin Major 2025 Stage 1",
+    "winner": null,
+    "maps_count": 52,
+    "results_url": "https://www.hltv.org/results?event=8436",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8437,
+    "name": "BLAST.tv Austin Major 2025 Stage 2",
+    "winner": null,
+    "maps_count": 51,
+    "results_url": "https://www.hltv.org/results?event=8437",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8536,
+    "name": "Glitched Masters 2025",
+    "winner": "Passion UA",
+    "maps_count": 29,
+    "results_url": "https://www.hltv.org/results?event=8536",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8526,
+    "name": "ESEA Advanced Season 53 Europe",
+    "winner": "33",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8526",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8533,
+    "name": "CCT Season 3 Europe Series 3",
+    "winner": "NAVI Junior",
+    "maps_count": 19,
+    "results_url": "https://www.hltv.org/results?event=8533",
     "start_date": null,
     "end_date": null
   },
@@ -324,11 +3366,200 @@
     "end_date": null
   },
   {
+    "event_id": 8530,
+    "name": "Exort The Proving Grounds Season 1",
+    "winner": "TNL",
+    "maps_count": 34,
+    "results_url": "https://www.hltv.org/results?event=8530",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8553,
+    "name": "Galaxy Battle 2025 Phase 3",
+    "winner": "Iberian Soul",
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=8553",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8506,
+    "name": "Thunderpick World Championship 2025 South America Series 1",
+    "winner": "Imperial",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8506",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8548,
+    "name": "Thunderpick World Championship 2025 South America Series 2",
+    "winner": "9z",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=8548",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8564,
+    "name": "Exort The Proving Grounds Season 2",
+    "winner": "Iberian Soul",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=8564",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8574,
+    "name": "EEF European Esports Championship 2025",
+    "winner": "Lithuania",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=8574",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8572,
+    "name": "ESL Pro League Season 22 Asia Closed Qualifier",
+    "winner": "HOTU",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8572",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8569,
+    "name": "ESL Pro League Season 22 Europe Closed Qualifier",
+    "winner": "TNL",
+    "maps_count": 51,
+    "results_url": "https://www.hltv.org/results?event=8569",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8571,
+    "name": "ESL Pro League Season 22 South America Closed Qualifier",
+    "winner": "Legacy",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=8571",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8482,
+    "name": "Fragadelphia 19",
+    "winner": "KOLESIE",
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=8482",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8584,
+    "name": "Intel epic45",
+    "winner": "Iberian Soul",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8584",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 8063,
     "name": "FISSURE Playground 1",
     "winner": "TYLOO",
     "maps_count": 67,
     "results_url": "https://www.hltv.org/results?event=8063",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8595,
+    "name": "RES Showdown 2 Nordics Open Qualifier",
+    "winner": "OG",
+    "maps_count": 1,
+    "results_url": "https://www.hltv.org/results?event=8595",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8596,
+    "name": "RES Showdown 2 Adria Open Qualifier",
+    "winner": "Zero Tenacity",
+    "maps_count": 1,
+    "results_url": "https://www.hltv.org/results?event=8596",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8579,
+    "name": "Whale Cup 2025",
+    "winner": "Partizan",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=8579",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8230,
+    "name": "IEM Cologne 2025 Stage 1",
+    "winner": null,
+    "maps_count": 48,
+    "results_url": "https://www.hltv.org/results?event=8230",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8611,
+    "name": "OMEN Roman Imperium Cup I",
+    "winner": "Iberian Soul",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=8611",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8603,
+    "name": "CCT Season 3 Europe Series 4 Closed Qualifier",
+    "winner": null,
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=8603",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8549,
+    "name": "Thunderpick World Championship 2025 North America Series 2",
+    "winner": "M80",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8549",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8606,
+    "name": "Ace NA Masters 2025 Season 2 - BLAST Premier Rising Event",
+    "winner": "M80",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8606",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8607,
+    "name": "Ace SA Masters 2025 Season 2 - BLAST Premier Rising Event",
+    "winner": "Legacy",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8607",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8594,
+    "name": "RES Showdown 2: BLAST Premier Rising Event",
+    "winner": "ECSTATIC",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=8594",
     "start_date": null,
     "end_date": null
   },
@@ -342,11 +3573,110 @@
     "end_date": null
   },
   {
+    "event_id": 7906,
+    "name": "BLAST Bounty 2025 Season 2",
+    "winner": null,
+    "maps_count": 59,
+    "results_url": "https://www.hltv.org/results?event=7906",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8604,
+    "name": "CCT Season 3 Europe Series 4",
+    "winner": "OG",
+    "maps_count": 56,
+    "results_url": "https://www.hltv.org/results?event=8604",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8627,
+    "name": "CS Asia Championships 2025 Europe Open Qualifier",
+    "winner": null,
+    "maps_count": 17,
+    "results_url": "https://www.hltv.org/results?event=8627",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8550,
+    "name": "Thunderpick World Championship 2025 European Series 2",
+    "winner": "ENCE",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8550",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8621,
+    "name": "CCT Season 3 North America Series 1",
+    "winner": "NRG",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=8621",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8520,
+    "name": "Circuito FERJEE de Esports 2025 Finals",
+    "winner": "Imperial",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=8520",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8633,
+    "name": "CS Asia Championships 2025 Americas Open Qualifier",
+    "winner": "Imperial",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8633",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 7910,
     "name": "BLAST Bounty 2025 Season 2 Finals",
     "winner": "Spirit",
     "maps_count": 15,
     "results_url": "https://www.hltv.org/results?event=7910",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8566,
+    "name": "StarLadder StarSeries Fall 2025 Europe Closed Qualifier",
+    "winner": null,
+    "maps_count": 42,
+    "results_url": "https://www.hltv.org/results?event=8566",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8620,
+    "name": "CCT Season 3 South America Series 3",
+    "winner": "Fluxo",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=8620",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8626,
+    "name": "Exort The Proving Grounds Season 3",
+    "winner": "BETBOOM",
+    "maps_count": 35,
+    "results_url": "https://www.hltv.org/results?event=8626",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8622,
+    "name": "European Pro League Season 27",
+    "winner": "EYEBALLERS",
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=8622",
     "start_date": null,
     "end_date": null
   },
@@ -360,11 +3690,173 @@
     "end_date": null
   },
   {
+    "event_id": 8601,
+    "name": "ESL Challenger League Season 50 Asia-Pacific Cup 1",
+    "winner": "Lynn Vision",
+    "maps_count": 9,
+    "results_url": "https://www.hltv.org/results?event=8601",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8668,
+    "name": "MESA Pro Series Fall 2025",
+    "winner": "The Huns",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8668",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8635,
+    "name": "Digital Crusade DraculaN Season 1",
+    "winner": "fnatic",
+    "maps_count": 35,
+    "results_url": "https://www.hltv.org/results?event=8635",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8648,
+    "name": "Perfect World CS Challenge Series 1",
+    "winner": "3DMAX",
+    "maps_count": 19,
+    "results_url": "https://www.hltv.org/results?event=8648",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8629,
+    "name": "CCT Season 3 Europe Series 5",
+    "winner": "BETBOOM",
+    "maps_count": 29,
+    "results_url": "https://www.hltv.org/results?event=8629",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 7907,
+    "name": "BLAST Open London 2025",
+    "winner": null,
+    "maps_count": 59,
+    "results_url": "https://www.hltv.org/results?event=7907",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8597,
+    "name": "ESL Challenger League Season 50 Europe Cup 1",
+    "winner": "PARIVISION",
+    "maps_count": 54,
+    "results_url": "https://www.hltv.org/results?event=8597",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8687,
+    "name": "eXTREMESLAND 2025 Mongolia Open Qualifier 1",
+    "winner": "The Huns",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=8687",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8647,
+    "name": "Fragadelphia Fragville 2025",
+    "winner": "NRG",
+    "maps_count": 15,
+    "results_url": "https://www.hltv.org/results?event=8647",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8685,
+    "name": "Night Shift Invitational 2025 Europe",
+    "winner": "TNL",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=8685",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 7912,
     "name": "BLAST Open London 2025 Finals",
     "winner": "G2",
     "maps_count": 14,
     "results_url": "https://www.hltv.org/results?event=7912",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8682,
+    "name": "Betclic Clash Summer 2025 Play-in",
+    "winner": null,
+    "maps_count": 12,
+    "results_url": "https://www.hltv.org/results?event=8682",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8679,
+    "name": "CCT Season 3 Europe Series 6 Closed Qualifier",
+    "winner": null,
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8679",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8481,
+    "name": "Thunderpick World Championship 2025 Closed Qualifier",
+    "winner": null,
+    "maps_count": 27,
+    "results_url": "https://www.hltv.org/results?event=8481",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8699,
+    "name": "Radio Popular Roman Imperium Cup II",
+    "winner": "SAW",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=8699",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8707,
+    "name": "CS Asia Championships 2025 East Asia Open Qualifier",
+    "winner": "The Huns",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=8707",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8670,
+    "name": "Betclic Clash Summer 2025",
+    "winner": "ECSTATIC",
+    "maps_count": 18,
+    "results_url": "https://www.hltv.org/results?event=8670",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8650,
+    "name": "ESL Challenger League Season 50 Asia-Pacific Cup 2",
+    "winner": "Rare Atom",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8650",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8539,
+    "name": "StarLadder StarSeries Fall 2025",
+    "winner": "Natus Vincere",
+    "maps_count": 32,
+    "results_url": "https://www.hltv.org/results?event=8539",
     "start_date": null,
     "end_date": null
   },
@@ -378,6 +3870,132 @@
     "end_date": null
   },
   {
+    "event_id": 8680,
+    "name": "CCT Season 3 Europe Series 6",
+    "winner": "ESC",
+    "maps_count": 18,
+    "results_url": "https://www.hltv.org/results?event=8680",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8653,
+    "name": "ESL Challenger League Season 50 Europe Cup 2",
+    "winner": "BC.Game",
+    "maps_count": 54,
+    "results_url": "https://www.hltv.org/results?event=8653",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8692,
+    "name": "Exort The Proving Grounds Season 4",
+    "winner": "FUT",
+    "maps_count": 30,
+    "results_url": "https://www.hltv.org/results?event=8692",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8660,
+    "name": "European Pro League Series 2",
+    "winner": "HOTU",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=8660",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8700,
+    "name": "Birch Cup 2025",
+    "winner": "9INE",
+    "maps_count": 35,
+    "results_url": "https://www.hltv.org/results?event=8700",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8638,
+    "name": "Majestic LanDaLan 3",
+    "winner": "PARIVISION",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=8638",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8698,
+    "name": "Digital Crusade DraculaN Season 2",
+    "winner": "OG",
+    "maps_count": 35,
+    "results_url": "https://www.hltv.org/results?event=8698",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8712,
+    "name": "Urban Riga Open Season 1",
+    "winner": "Passion UA",
+    "maps_count": 16,
+    "results_url": "https://www.hltv.org/results?event=8712",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8683,
+    "name": "FERJEE Rush 2025",
+    "winner": "MIBR",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=8683",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8696,
+    "name": "CCT Season 3 Europe Series 7",
+    "winner": "CYBERSHOKE",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=8696",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8393,
+    "name": "ESL Pro League Season 22 Stage 1",
+    "winner": null,
+    "maps_count": 77,
+    "results_url": "https://www.hltv.org/results?event=8393",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8735,
+    "name": "Circuit X South America Season 1",
+    "winner": "MIBR",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=8735",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8645,
+    "name": "Fragadelphia Blocktober 2025",
+    "winner": "fnatic",
+    "maps_count": 27,
+    "results_url": "https://www.hltv.org/results?event=8645",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8688,
+    "name": "Galaxy Battle 2025 Phase 4",
+    "winner": "PARIVISION",
+    "maps_count": 12,
+    "results_url": "https://www.hltv.org/results?event=8688",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 8040,
     "name": "ESL Pro League Season 22",
     "winner": "Vitality",
@@ -387,11 +4005,29 @@
     "end_date": null
   },
   {
-    "event_id": 8027,
-    "name": "CS Asia Championships 2025",
-    "winner": "Legacy",
-    "maps_count": 68,
-    "results_url": "https://www.hltv.org/results?event=8027",
+    "event_id": 8718,
+    "name": "CCT Season 3 Europe Series 8",
+    "winner": "RUBY",
+    "maps_count": 11,
+    "results_url": "https://www.hltv.org/results?event=8718",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8745,
+    "name": "Exort The Proving Grounds Season 5",
+    "winner": "BETBOOM",
+    "maps_count": 12,
+    "results_url": "https://www.hltv.org/results?event=8745",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8720,
+    "name": "ESL Challenger League Season 50 Asia-Pacific Cup 3",
+    "winner": "Rare Atom",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8720",
     "start_date": null,
     "end_date": null
   },
@@ -405,11 +4041,128 @@
     "end_date": null
   },
   {
+    "event_id": 8723,
+    "name": "ESL Challenger League Season 50 North America Cup 3",
+    "winner": "Rave",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8723",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8027,
+    "name": "CS Asia Championships 2025",
+    "winner": "Legacy",
+    "maps_count": 68,
+    "results_url": "https://www.hltv.org/results?event=8027",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8739,
+    "name": "NODWIN Clutch Series 1",
+    "winner": "Nemiga",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=8739",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8721,
+    "name": "ESL Challenger League Season 50 Europe Cup 3",
+    "winner": "ESC",
+    "maps_count": 17,
+    "results_url": "https://www.hltv.org/results?event=8721",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8781,
+    "name": "Skyesports Chennai Esports Global Championship 2025 Europe Open Qualifier",
+    "winner": "BIG",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8781",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8782,
+    "name": "PrizePicks NA Revival Series 10",
+    "winner": "NRG",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=8782",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 8046,
     "name": "PGL Masters Bucharest 2025",
     "winner": "Aurora",
     "maps_count": 104,
     "results_url": "https://www.hltv.org/results?event=8046",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8725,
+    "name": "DreamHack Knockout Atlanta 2025",
+    "winner": "M80",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=8725",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8766,
+    "name": "CCT Season 3 Europe Series 9",
+    "winner": "Nemiga",
+    "maps_count": 13,
+    "results_url": "https://www.hltv.org/results?event=8766",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8772,
+    "name": "Winline Insight Season 9",
+    "winner": "ECSTATIC",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=8772",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8768,
+    "name": "Red Bull GIBAWAY JOURNEY 2025",
+    "winner": "EYEBALLERS",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=8768",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8804,
+    "name": "Fragadelphia Ultra Mega Jersey 2025",
+    "winner": "NRG",
+    "maps_count": 12,
+    "results_url": "https://www.hltv.org/results?event=8804",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8824,
+    "name": "Circuit X Retake S\u00e3o Paulo 2025",
+    "winner": "Fluxo",
+    "maps_count": 12,
+    "results_url": "https://www.hltv.org/results?event=8824",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8774,
+    "name": "CCT Season 3 Europe Series 10",
+    "winner": "Oramond",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8774",
     "start_date": null,
     "end_date": null
   },
@@ -423,11 +4176,155 @@
     "end_date": null
   },
   {
+    "event_id": 8795,
+    "name": "NODWIN Clutch Series 2",
+    "winner": "Nuclear TigeRES",
+    "maps_count": 11,
+    "results_url": "https://www.hltv.org/results?event=8795",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8792,
+    "name": "Svenska Cupen 2025",
+    "winner": "Alliance",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8792",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8779,
+    "name": "ESL Challenger League Season 50 South America Cup 4",
+    "winner": "9z",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8779",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8834,
+    "name": "Perfect World CS Challenge Series 2",
+    "winner": "Lynn Vision",
+    "maps_count": 10,
+    "results_url": "https://www.hltv.org/results?event=8834",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 7908,
     "name": "BLAST Rivals 2025 Season 2",
     "winner": "FURIA",
     "maps_count": 34,
     "results_url": "https://www.hltv.org/results?event=7908",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8778,
+    "name": "ESL Challenger League Season 50 Europe Cup 4",
+    "winner": "SINNERS",
+    "maps_count": 18,
+    "results_url": "https://www.hltv.org/results?event=8778",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8728,
+    "name": "ESL Challenger League Season 50 Asia-Pacific Finals",
+    "winner": "Lynn Vision",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8728",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8729,
+    "name": "ESL Challenger League Season 50 Europe Finals",
+    "winner": "PARIVISION",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8729",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8841,
+    "name": "Digital Crusade DraculaN Season 3",
+    "winner": "FUT",
+    "maps_count": 13,
+    "results_url": "https://www.hltv.org/results?event=8841",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8849,
+    "name": "JB Pro League Season 1",
+    "winner": "FAVBET",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=8849",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8831,
+    "name": "CCT Season 3 Europe Series 11",
+    "winner": "EYEBALLERS",
+    "maps_count": 18,
+    "results_url": "https://www.hltv.org/results?event=8831",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8860,
+    "name": "X2ONE Masters Season 1",
+    "winner": "K27",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8860",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8504,
+    "name": "StarLadder Budapest Major 2025 Stage 1",
+    "winner": null,
+    "maps_count": 44,
+    "results_url": "https://www.hltv.org/results?event=8504",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8726,
+    "name": "DreamHack Knockout Stockholm 2025",
+    "winner": "Monte",
+    "maps_count": 22,
+    "results_url": "https://www.hltv.org/results?event=8726",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8505,
+    "name": "StarLadder Budapest Major 2025 Stage 2",
+    "winner": null,
+    "maps_count": 51,
+    "results_url": "https://www.hltv.org/results?event=8505",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8798,
+    "name": "Galaxy Battle 2025 Phase 5",
+    "winner": "FUT",
+    "maps_count": 23,
+    "results_url": "https://www.hltv.org/results?event=8798",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8844,
+    "name": "European Pro League Series 3",
+    "winner": "EYEBALLERS",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=8844",
     "start_date": null,
     "end_date": null
   },
@@ -441,11 +4338,236 @@
     "end_date": null
   },
   {
+    "event_id": 8865,
+    "name": "CCT Season 3 Europe Series 12",
+    "winner": "BIG",
+    "maps_count": 15,
+    "results_url": "https://www.hltv.org/results?event=8865",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8857,
+    "name": "NODWIN Clutch Series 3",
+    "winner": "Oramond",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=8857",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8892,
+    "name": "Roman Imperium Cup III",
+    "winner": "Ninjas in Pyjamas",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=8892",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8886,
+    "name": "Digital Crusade DraculaN Season 4",
+    "winner": "BESTIA",
+    "maps_count": 17,
+    "results_url": "https://www.hltv.org/results?event=8886",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8904,
+    "name": "META Cup Season 3",
+    "winner": "BETBOOM",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8904",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8906,
+    "name": "Fragadelphia Miami 2026",
+    "winner": "NRG",
+    "maps_count": 30,
+    "results_url": "https://www.hltv.org/results?event=8906",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8751,
+    "name": "fl0m Mythical LAN Las Vegas 2026",
+    "winner": "M80",
+    "maps_count": 9,
+    "results_url": "https://www.hltv.org/results?event=8751",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8900,
+    "name": "IEM Rio 2026 Open Qualifier",
+    "winner": null,
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=8900",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8931,
+    "name": "BetBoom RUSH B Summit Season 1",
+    "winner": "Sharks",
+    "maps_count": 17,
+    "results_url": "https://www.hltv.org/results?event=8931",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8876,
+    "name": "BLAST Bounty 2026 Season 1",
+    "winner": null,
+    "maps_count": 54,
+    "results_url": "https://www.hltv.org/results?event=8876",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8902,
+    "name": "IEM Rio 2026 Americas Closed Qualifier",
+    "winner": "RED Canids",
+    "maps_count": 19,
+    "results_url": "https://www.hltv.org/results?event=8902",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8899,
+    "name": "IEM Rio 2026 Closed Qualifier",
+    "winner": "HOTU",
+    "maps_count": 43,
+    "results_url": "https://www.hltv.org/results?event=8899",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8941,
+    "name": "BetBoom Circuit X Redemption Curitiba 2026",
+    "winner": "MIBR",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=8941",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8945,
+    "name": "United21 Esplay Challenge Season 1",
+    "winner": "BIG",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=8945",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 8246,
     "name": "BLAST Bounty 2026 Season 1 Finals",
     "winner": "PARIVISION",
     "maps_count": 18,
     "results_url": "https://www.hltv.org/results?event=8246",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8947,
+    "name": "MySkill Pro League Series 1",
+    "winner": "BETBOOM",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=8947",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8575,
+    "name": "IEM Krak\u00f3w 2026 Stage 1",
+    "winner": null,
+    "maps_count": 48,
+    "results_url": "https://www.hltv.org/results?event=8575",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8936,
+    "name": "CCT Season 3 Europe Series 13",
+    "winner": "SINNERS",
+    "maps_count": 11,
+    "results_url": "https://www.hltv.org/results?event=8936",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8916,
+    "name": "FiRe CONTER Season 1",
+    "winner": "MIBR",
+    "maps_count": 31,
+    "results_url": "https://www.hltv.org/results?event=8916",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8951,
+    "name": "Exort Cataclysm Season 1",
+    "winner": "K27",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=8951",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8925,
+    "name": "NODWIN Clutch Series 4",
+    "winner": "illwill",
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=8925",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8944,
+    "name": "CCT Season 3 Europe Series 14",
+    "winner": "magic",
+    "maps_count": 17,
+    "results_url": "https://www.hltv.org/results?event=8944",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8952,
+    "name": "Ace SA Masters 2026 Season 1 - BLAST Premier Rising Event",
+    "winner": "9z",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=8952",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8949,
+    "name": "Yuqilin Pinnacle of Battle Season 2 - BLAST Premier Rising Event",
+    "winner": "TYLOO",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=8949",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8953,
+    "name": "Ace NA Masters 2026 Season 1 - BLAST Premier Rising Event",
+    "winner": "NRG",
+    "maps_count": 11,
+    "results_url": "https://www.hltv.org/results?event=8953",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8968,
+    "name": "RES Showdown 3: BLAST Premier Rising Event",
+    "winner": "Ninjas in Pyjamas",
+    "maps_count": 10,
+    "results_url": "https://www.hltv.org/results?event=8968",
     "start_date": null,
     "end_date": null
   },
@@ -459,11 +4581,254 @@
     "end_date": null
   },
   {
+    "event_id": 8909,
+    "name": "IEM Atlanta 2026 Closed Qualifier",
+    "winner": "BETBOOM",
+    "maps_count": 37,
+    "results_url": "https://www.hltv.org/results?event=8909",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8975,
+    "name": "IstanbuLAN 2026",
+    "winner": "Gentle Mates",
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=8975",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8979,
+    "name": "Copenhagen Gaming Week Showdown 2026",
+    "winner": "Monte",
+    "maps_count": 13,
+    "results_url": "https://www.hltv.org/results?event=8979",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8960,
+    "name": "CCT Season 3 South America Series 8",
+    "winner": "Sharks",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8960",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8988,
+    "name": "GLuck StarPearl Season 1",
+    "winner": "Nuclear TigeRES",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8988",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8959,
+    "name": "CCT Season 3 Europe Series 15",
+    "winner": "Alliance",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8959",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8999,
+    "name": "Roman Imperium Cup V",
+    "winner": "HOTU",
+    "maps_count": 40,
+    "results_url": "https://www.hltv.org/results?event=8999",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 8047,
     "name": "PGL Cluj-Napoca 2026",
     "winner": "Vitality",
     "maps_count": 102,
     "results_url": "https://www.hltv.org/results?event=8047",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9004,
+    "name": "Parken Challenger Championship Season 1",
+    "winner": "GamerLegion",
+    "maps_count": 24,
+    "results_url": "https://www.hltv.org/results?event=9004",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8966,
+    "name": "ESL Challenger League Season 51 North America Cup 1",
+    "winner": "M80",
+    "maps_count": 10,
+    "results_url": "https://www.hltv.org/results?event=8966",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8965,
+    "name": "ESL Challenger League Season 51 South America Cup 1",
+    "winner": "MIBR",
+    "maps_count": 12,
+    "results_url": "https://www.hltv.org/results?event=8965",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8967,
+    "name": "ESL Challenger League Season 51 Europe Cup 1",
+    "winner": "TDK",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=8967",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8972,
+    "name": "CCT Season 3 Europe Series 16",
+    "winner": "WHITEBIRD",
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=8972",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8998,
+    "name": "Digital Crusade DraculaN Season 5",
+    "winner": "HEROIC",
+    "maps_count": 17,
+    "results_url": "https://www.hltv.org/results?event=8998",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8985,
+    "name": "PGL Bucharest 2026 South America Closed Qualifier",
+    "winner": "Imperial",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8985",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8983,
+    "name": "PGL Bucharest 2026 Europe Closed Qualifier",
+    "winner": "FOKUS",
+    "maps_count": 29,
+    "results_url": "https://www.hltv.org/results?event=8983",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8997,
+    "name": "BetBoom RUSH B Summit Season 2",
+    "winner": "9z",
+    "maps_count": 18,
+    "results_url": "https://www.hltv.org/results?event=8997",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8974,
+    "name": "NODWIN Clutch Series 5",
+    "winner": "BIG",
+    "maps_count": 13,
+    "results_url": "https://www.hltv.org/results?event=8974",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8241,
+    "name": "ESL Pro League Season 23 Stage 1",
+    "winner": null,
+    "maps_count": 63,
+    "results_url": "https://www.hltv.org/results?event=8241",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9035,
+    "name": "IZI WEX Season 1",
+    "winner": "ARCRED",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=9035",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9018,
+    "name": "BetBoom Circuit X Pantanal Cuiab\u00e1 2026",
+    "winner": "9z",
+    "maps_count": 22,
+    "results_url": "https://www.hltv.org/results?event=9018",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8978,
+    "name": "Stake Ranked Episode 1 Closed Qualifier",
+    "winner": null,
+    "maps_count": 24,
+    "results_url": "https://www.hltv.org/results?event=8978",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8934,
+    "name": "A1 Gaming League Season 11",
+    "winner": "Nemiga",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8934",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9040,
+    "name": "Parken Challenger Championship Season 2",
+    "winner": "Betclic",
+    "maps_count": 13,
+    "results_url": "https://www.hltv.org/results?event=9040",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8412,
+    "name": "ESL Pro League Season 23 Stage 2",
+    "winner": null,
+    "maps_count": 81,
+    "results_url": "https://www.hltv.org/results?event=8412",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8981,
+    "name": "European Pro League Series 5",
+    "winner": "K27",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8981",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9003,
+    "name": "MPKBK CIS LAN Season 3",
+    "winner": "K27",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=9003",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8930,
+    "name": "POWER Ligaen Season 31",
+    "winner": "Tricked",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=8930",
     "start_date": null,
     "end_date": null
   },
@@ -477,11 +4842,218 @@
     "end_date": null
   },
   {
+    "event_id": 9042,
+    "name": "HyperX Roman Imperium Cup VI",
+    "winner": "Ninjas in Pyjamas",
+    "maps_count": 28,
+    "results_url": "https://www.hltv.org/results?event=9042",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9032,
+    "name": "CCT Season 3 Europe Series 18",
+    "winner": "K27",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=9032",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9095,
+    "name": "NSTLGA Washington Open 2026",
+    "winner": "Voca",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=9095",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9089,
+    "name": "PGL Astana 2026 Europe Open Qualifier 1",
+    "winner": null,
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=9089",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9046,
+    "name": "Urban Riga Open Season 3",
+    "winner": "FOKUS",
+    "maps_count": 1,
+    "results_url": "https://www.hltv.org/results?event=9046",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9047,
+    "name": "BC Game Masters Championship Season 1",
+    "winner": "SINNERS",
+    "maps_count": 37,
+    "results_url": "https://www.hltv.org/results?event=9047",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9025,
+    "name": "ESL Challenger League Season 51 Europe Cup 2",
+    "winner": "Nemiga",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=9025",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9045,
+    "name": "ROG JOURNEY Spring 2026",
+    "winner": "Alliance",
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=9045",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 8248,
     "name": "BLAST Open Rotterdam 2026",
     "winner": "Vitality",
     "maps_count": 70,
     "results_url": "https://www.hltv.org/results?event=8248",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9043,
+    "name": "Radio Popular Roman Imperium Cup VII",
+    "winner": "BETBOOM",
+    "maps_count": 14,
+    "results_url": "https://www.hltv.org/results?event=9043",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9049,
+    "name": "FERJEE In House 2026",
+    "winner": "9z",
+    "maps_count": 37,
+    "results_url": "https://www.hltv.org/results?event=9049",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9051,
+    "name": "NODWIN Clutch Series 6",
+    "winner": "Johnny Speeds",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=9051",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9074,
+    "name": "Parken Challenger Championship Season 3",
+    "winner": "B8",
+    "maps_count": 13,
+    "results_url": "https://www.hltv.org/results?event=9074",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9044,
+    "name": "Digital Crusade DraculaN Season 6",
+    "winner": "M80",
+    "maps_count": 43,
+    "results_url": "https://www.hltv.org/results?event=9044",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9066,
+    "name": "CCT Season 3 Europe Series 19",
+    "winner": "Nemesis",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=9066",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9069,
+    "name": "PGL Astana 2026 South America Closed Qualifier",
+    "winner": "9z",
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=9069",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9067,
+    "name": "PGL Astana 2026 Europe Closed Qualifier",
+    "winner": "magic",
+    "maps_count": 9,
+    "results_url": "https://www.hltv.org/results?event=9067",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8977,
+    "name": "Stake Ranked Episode 1",
+    "winner": "G2",
+    "maps_count": 35,
+    "results_url": "https://www.hltv.org/results?event=8977",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9079,
+    "name": "XSE GangKui Cup Season 2 Finals",
+    "winner": "TYLOO",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=9079",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9038,
+    "name": "HLC Belgrade PRO 2026",
+    "winner": "BIG",
+    "maps_count": 15,
+    "results_url": "https://www.hltv.org/results?event=9038",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9085,
+    "name": "Urban Riga Open Season 4",
+    "winner": "Sangal",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=9085",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9099,
+    "name": "MPKBK CIS LAN Season 4",
+    "winner": "1win",
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=9099",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9084,
+    "name": "BetBoom Circuit X Mayhem S\u00e3o Paulo 2026",
+    "winner": "paiN",
+    "maps_count": 13,
+    "results_url": "https://www.hltv.org/results?event=9084",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9101,
+    "name": "CCT Season 3 Europe Series 20",
+    "winner": "Nemesis",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=9101",
     "start_date": null,
     "end_date": null
   },
@@ -504,6 +5076,105 @@
     "end_date": null
   },
   {
+    "event_id": 9036,
+    "name": "LORGAR RANKINGS Season 1",
+    "winner": "SINNERS",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=9036",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9122,
+    "name": "FRAG 20",
+    "winner": "Wildcard",
+    "maps_count": 13,
+    "results_url": "https://www.hltv.org/results?event=9122",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9142,
+    "name": "BetBoom RUSH B Summit Season 3",
+    "winner": "Legacy",
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=9142",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8956,
+    "name": "CCT Global Finals 2026",
+    "winner": "Monte",
+    "maps_count": 32,
+    "results_url": "https://www.hltv.org/results?event=8956",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9120,
+    "name": "NODWIN Clutch Series 7",
+    "winner": "Nemiga",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=9120",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9132,
+    "name": "Tipsport Conquest of Prague 2026",
+    "winner": null,
+    "maps_count": 14,
+    "results_url": "https://www.hltv.org/results?event=9132",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9153,
+    "name": "Thunderpick World Championship 2026 North America",
+    "winner": "M80",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=9153",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9131,
+    "name": "ESL Challenger League Season 51 North America Cup 4",
+    "winner": "Voca",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=9131",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9128,
+    "name": "ESL Challenger League Season 51 Asia-Pacific Cup 4",
+    "winner": "TYLOO",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=9128",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9055,
+    "name": "Stake Ranked Episode 2 Closed Qualifier",
+    "winner": null,
+    "maps_count": 11,
+    "results_url": "https://www.hltv.org/results?event=9055",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9129,
+    "name": "ESL Challenger League Season 51 Europe Cup 4",
+    "winner": "Nemesis",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=9129",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 8250,
     "name": "BLAST Rivals 2026 Season 1",
     "winner": "Vitality",
@@ -513,11 +5184,20 @@
     "end_date": null
   },
   {
-    "event_id": 8049,
-    "name": "PGL Astana 2026",
-    "winner": "Spirit",
-    "maps_count": 96,
-    "results_url": "https://www.hltv.org/results?event=8049",
+    "event_id": 9147,
+    "name": "BC Game Masters Europe Season 2 Series 1",
+    "winner": "Walczaki",
+    "maps_count": 10,
+    "results_url": "https://www.hltv.org/results?event=9147",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9157,
+    "name": "CCT 2026 Europe Series 1",
+    "winner": "Nemiga",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=9157",
     "start_date": null,
     "end_date": null
   },
@@ -531,11 +5211,164 @@
     "end_date": null
   },
   {
+    "event_id": 8587,
+    "name": "Hero Esports Asian Champions League 2026",
+    "winner": "Lynn Vision",
+    "maps_count": 14,
+    "results_url": "https://www.hltv.org/results?event=8587",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8049,
+    "name": "PGL Astana 2026",
+    "winner": "Spirit",
+    "maps_count": 96,
+    "results_url": "https://www.hltv.org/results?event=8049",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9162,
+    "name": "NODWIN Clutch Series 8",
+    "winner": "1win",
+    "maps_count": 24,
+    "results_url": "https://www.hltv.org/results?event=9162",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9133,
+    "name": "Tipsport Conquest of Prague 2026 Finals",
+    "winner": "Alliance",
+    "maps_count": 14,
+    "results_url": "https://www.hltv.org/results?event=9133",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9155,
+    "name": "BC Game Masters Championship Season 2",
+    "winner": "Wildcard",
+    "maps_count": 23,
+    "results_url": "https://www.hltv.org/results?event=9155",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 8263,
     "name": "CS Asia Championships 2026",
     "winner": "Legacy",
     "maps_count": 64,
     "results_url": "https://www.hltv.org/results?event=8263",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9170,
+    "name": "WINLINE MPKBK CIS LAN Season 5",
+    "winner": "Virtus.pro",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=9170",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9183,
+    "name": "ESL Challenger League Season 51 Europe Finals",
+    "winner": "TDK",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=9183",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9054,
+    "name": "Stake Ranked Episode 2",
+    "winner": "Ninjas in Pyjamas",
+    "maps_count": 34,
+    "results_url": "https://www.hltv.org/results?event=9054",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9171,
+    "name": "Thunderpick World Championship 2026 Europe Series 1",
+    "winner": "DragonClaw",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=9171",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9178,
+    "name": "BC Game Masters Europe Season 2 Series 2",
+    "winner": "Nemesis",
+    "maps_count": 18,
+    "results_url": "https://www.hltv.org/results?event=9178",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9028,
+    "name": "IEM Cologne Major 2026 Stage 1",
+    "winner": null,
+    "maps_count": 48,
+    "results_url": "https://www.hltv.org/results?event=9028",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9195,
+    "name": "CCT 2026 Europe Series 3",
+    "winner": "100 Thieves",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=9195",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9029,
+    "name": "IEM Cologne Major 2026 Stage 2",
+    "winner": null,
+    "maps_count": 51,
+    "results_url": "https://www.hltv.org/results?event=9029",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9143,
+    "name": "ROG JOURNEY Summer 2026",
+    "winner": "Alliance",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=9143",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9200,
+    "name": "NODWIN Clutch Series 9",
+    "winner": "Nuclear TigeRES",
+    "maps_count": 38,
+    "results_url": "https://www.hltv.org/results?event=9200",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9174,
+    "name": "Stake Ranked Episode 3 Closed Qualifier",
+    "winner": null,
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=9174",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9218,
+    "name": "CCT 2026 Europe Series 4",
+    "winner": "TDK",
+    "maps_count": 26,
+    "results_url": "https://www.hltv.org/results?event=9218",
     "start_date": null,
     "end_date": null
   },
@@ -549,11 +5382,137 @@
     "end_date": null
   },
   {
+    "event_id": 9202,
+    "name": "European Pro League Series 7",
+    "winner": "Walczaki",
+    "maps_count": 12,
+    "results_url": "https://www.hltv.org/results?event=9202",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9118,
+    "name": "Digital Crusade Super DraculaN Season 1",
+    "winner": "Inner Circle",
+    "maps_count": 34,
+    "results_url": "https://www.hltv.org/results?event=9118",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9233,
+    "name": "CCT 2026 South America Series 3",
+    "winner": "Imperial",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=9233",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9238,
+    "name": "RES Showdown 4 South America: BLAST Premier Rising Event",
+    "winner": "Sharks",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=9238",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9237,
+    "name": "RES Showdown 4 Europe: BLAST Premier Rising Event",
+    "winner": "Inner Circle",
+    "maps_count": 10,
+    "results_url": "https://www.hltv.org/results?event=9237",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9274,
+    "name": "Thunderpick World Championship 2026 South America Series 2",
+    "winner": "Imperial",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=9274",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9254,
+    "name": "GGMEDIA Challenger Series 1: BLAST Premier Rising Event",
+    "winner": "Lynn Vision",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=9254",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 8914,
     "name": "XSE Pro League Guangzhou 2026",
     "winner": "9z",
     "maps_count": 72,
     "results_url": "https://www.hltv.org/results?event=8914",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9259,
+    "name": "ESL Challenger League Season 52 Europe Cup 1",
+    "winner": "fnatic",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=9259",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9173,
+    "name": "Stake Ranked Episode 3",
+    "winner": "HEROIC",
+    "maps_count": 26,
+    "results_url": "https://www.hltv.org/results?event=9173",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9252,
+    "name": "DFRAG HyperX Nationals 2026",
+    "winner": "FlyQuest",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=9252",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9280,
+    "name": "BetBoom RUSH B Summit Season 4",
+    "winner": "Fluxo",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=9280",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9154,
+    "name": "BLAST Bounty 2026 Season 2",
+    "winner": null,
+    "maps_count": 54,
+    "results_url": "https://www.hltv.org/results?event=9154",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9286,
+    "name": "StarLadder StarSeries Fall 2026 Europe Closed Qualifier",
+    "winner": null,
+    "maps_count": 64,
+    "results_url": "https://www.hltv.org/results?event=9286",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9290,
+    "name": "CCT 2026 Europe Series 5",
+    "winner": "Sashi",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=9290",
     "start_date": null,
     "end_date": null
   },
@@ -567,11 +5526,110 @@
     "end_date": null
   },
   {
+    "event_id": 9288,
+    "name": "StarLadder StarSeries Fall 2026 South America Closed Qualifier",
+    "winner": "MIBR",
+    "maps_count": 8,
+    "results_url": "https://www.hltv.org/results?event=9288",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9221,
+    "name": "Stake Pulse Beat I",
+    "winner": "Betclic",
+    "maps_count": 12,
+    "results_url": "https://www.hltv.org/results?event=9221",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9277,
+    "name": "NODWIN Clutch Series 10",
+    "winner": "Nuclear TigeRES",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=9277",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 8762,
+    "name": "Esports World Cup 2026 Open Qualifier",
+    "winner": null,
+    "maps_count": 70,
+    "results_url": "https://www.hltv.org/results?event=8762",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 8261,
     "name": "Esports World Cup 2026",
     "winner": "Spirit",
     "maps_count": 115,
     "results_url": "https://www.hltv.org/results?event=8261",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9294,
+    "name": "IEM Beijing 2026 Open Qualifier",
+    "winner": null,
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=9294",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9349,
+    "name": "GLuck Moscow Cyber Games 2026 Closed Qualifier",
+    "winner": null,
+    "maps_count": 14,
+    "results_url": "https://www.hltv.org/results?event=9349",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9315,
+    "name": "NODWIN Clutch Series 11",
+    "winner": "3DMAX",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=9315",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9367,
+    "name": "PGL Masters Bucharest 2026 Europe Open Qualifier 1",
+    "winner": null,
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=9367",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9293,
+    "name": "IEM Beijing 2026 Closed Qualifier",
+    "winner": "B8",
+    "maps_count": 54,
+    "results_url": "https://www.hltv.org/results?event=9293",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9368,
+    "name": "PGL Masters Bucharest 2026 Europe Open Qualifier 2",
+    "winner": null,
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=9368",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9281,
+    "name": "Stake Ranked Episode 4 Closed Qualifier",
+    "winner": null,
+    "maps_count": 25,
+    "results_url": "https://www.hltv.org/results?event=9281",
     "start_date": null,
     "end_date": null
   },
@@ -585,11 +5643,74 @@
     "end_date": null
   },
   {
+    "event_id": 9360,
+    "name": "BASED 1win Private Club Season 1 Closed Qualifier",
+    "winner": null,
+    "maps_count": 14,
+    "results_url": "https://www.hltv.org/results?event=9360",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9243,
+    "name": "PGL Masters Bucharest 2026 North America Closed Qualifier",
+    "winner": "Liquid",
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=9243",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9241,
+    "name": "PGL Masters Bucharest 2026 Europe Closed Qualifier",
+    "winner": "Nemiga",
+    "maps_count": 29,
+    "results_url": "https://www.hltv.org/results?event=9241",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9284,
+    "name": "Radio Popular Roman Imperium Cup VIII",
+    "winner": "M80",
+    "maps_count": 9,
+    "results_url": "https://www.hltv.org/results?event=9284",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9308,
+    "name": "Thunderpick World Championship 2026 Closed Qualifier",
+    "winner": "Virtus.pro",
+    "maps_count": 58,
+    "results_url": "https://www.hltv.org/results?event=9308",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 8266,
     "name": "FISSURE Playground 3",
     "winner": "Legacy",
     "maps_count": 69,
     "results_url": "https://www.hltv.org/results?event=8266",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9352,
+    "name": "CCT 2026 Europe Series 8",
+    "winner": "Color",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=9352",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9345,
+    "name": "WINLINE MPKBK CIS LAN Season 7",
+    "winner": "Nemiga",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=9345",
     "start_date": null,
     "end_date": null
   },
@@ -603,11 +5724,146 @@
     "end_date": null
   },
   {
+    "event_id": 9266,
+    "name": "Logitech G Play Connect 2026",
+    "winner": "3DMAX",
+    "maps_count": 35,
+    "results_url": "https://www.hltv.org/results?event=9266",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9222,
+    "name": "Stake Pulse Beat II",
+    "winner": "HEROIC",
+    "maps_count": 42,
+    "results_url": "https://www.hltv.org/results?event=9222",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9346,
+    "name": "FERJEE In House Season 2",
+    "winner": "Imperial",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=9346",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9342,
+    "name": "Stake Ranked Episode 5 Closed Qualifier",
+    "winner": null,
+    "maps_count": 10,
+    "results_url": "https://www.hltv.org/results?event=9342",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9187,
+    "name": "iBUYPOWER Masters FML 2026",
+    "winner": "Liquid",
+    "maps_count": 18,
+    "results_url": "https://www.hltv.org/results?event=9187",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9364,
+    "name": "NODWIN Clutch Series 12",
+    "winner": "Nemiga",
+    "maps_count": 6,
+    "results_url": "https://www.hltv.org/results?event=9364",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9327,
+    "name": "BASED 1win Private Club Season 1",
+    "winner": "Ninjas in Pyjamas",
+    "maps_count": 36,
+    "results_url": "https://www.hltv.org/results?event=9327",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9361,
+    "name": "WINLINE MPKBK CIS LAN Season 8",
+    "winner": "K27",
+    "maps_count": 11,
+    "results_url": "https://www.hltv.org/results?event=9361",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9253,
+    "name": "ROG JOURNEY Autumn 2026",
+    "winner": "Ninjas in Pyjamas",
+    "maps_count": 28,
+    "results_url": "https://www.hltv.org/results?event=9253",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9256,
+    "name": "Stake Ranked Episode 4",
+    "winner": "Astralis",
+    "maps_count": 36,
+    "results_url": "https://www.hltv.org/results?event=9256",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9318,
+    "name": "Roman Imperium Cup IX",
+    "winner": "FaZe",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=9318",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9408,
+    "name": "BASED 1win Private Club Season 2 Closed Qualifier",
+    "winner": null,
+    "maps_count": 18,
+    "results_url": "https://www.hltv.org/results?event=9408",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9413,
+    "name": "FRAG University 2026",
+    "winner": "Wildcard",
+    "maps_count": 13,
+    "results_url": "https://www.hltv.org/results?event=9413",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 8244,
     "name": "ESL Pro League Season 24",
     "winner": "Vitality",
     "maps_count": 99,
     "results_url": "https://www.hltv.org/results?event=8244",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9451,
+    "name": "PGL Bucharest 2027 Open Qualifier 2",
+    "winner": "Nuclear TigeRES",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=9451",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9223,
+    "name": "Stake Pulse Beat III",
+    "winner": "Ninjas in Pyjamas",
+    "maps_count": 65,
+    "results_url": "https://www.hltv.org/results?event=9223",
     "start_date": null,
     "end_date": null
   },
@@ -621,11 +5877,110 @@
     "end_date": null
   },
   {
+    "event_id": 9449,
+    "name": "PGL Bucharest 2027 Closed Qualifier",
+    "winner": "BBL",
+    "maps_count": 26,
+    "results_url": "https://www.hltv.org/results?event=9449",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9407,
+    "name": "BASED 1win Private Club Season 2",
+    "winner": "The MongolZ",
+    "maps_count": 31,
+    "results_url": "https://www.hltv.org/results?event=9407",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9312,
+    "name": "Digital Crusade DraculaN Season 7",
+    "winner": "Eternal Fire",
+    "maps_count": 36,
+    "results_url": "https://www.hltv.org/results?event=9312",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9422,
+    "name": "Circuit X Curitiba Season 4",
+    "winner": "Imperial",
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=9422",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9440,
+    "name": "NODWIN Clutch Series 13",
+    "winner": "FOKUS",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=9440",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9434,
+    "name": "RLG Tesla Cup 2026",
+    "winner": "HOTU",
+    "maps_count": 34,
+    "results_url": "https://www.hltv.org/results?event=9434",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9257,
+    "name": "Stake Ranked Episode 5",
+    "winner": "Eternal Fire",
+    "maps_count": 37,
+    "results_url": "https://www.hltv.org/results?event=9257",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9458,
+    "name": "CIS Esports League CyberClash Season 2 Finals",
+    "winner": "PRIVATE",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=9458",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 8050,
     "name": "PGL Masters Bucharest 2026",
     "winner": "FURIA",
     "maps_count": 97,
     "results_url": "https://www.hltv.org/results?event=8050",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9421,
+    "name": "FiRe Last Chance 2026",
+    "winner": "100 Thieves",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=9421",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9344,
+    "name": "GLuck Moscow Cyber Games 2026",
+    "winner": "1win",
+    "maps_count": 4,
+    "results_url": "https://www.hltv.org/results?event=9344",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9292,
+    "name": "Gamers Club Masters VII",
+    "winner": "DENDELE",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=9292",
     "start_date": null,
     "end_date": null
   },
@@ -639,6 +5994,33 @@
     "end_date": null
   },
   {
+    "event_id": 9377,
+    "name": "ESL Challenger League Season 52 Europe Cup 11",
+    "winner": "9INE",
+    "maps_count": 5,
+    "results_url": "https://www.hltv.org/results?event=9377",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9393,
+    "name": "PGL Cluj-Napoca 2027 Open Qualifier 1",
+    "winner": "magic",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=9393",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9394,
+    "name": "PGL Cluj-Napoca 2027 Open Qualifier 2",
+    "winner": "33",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=9394",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 8251,
     "name": "BLAST Rivals 2026 Season 2",
     "winner": "FURIA",
@@ -648,11 +6030,110 @@
     "end_date": null
   },
   {
+    "event_id": 9135,
+    "name": "PGL Cluj-Napoca 2027 Closed Qualifier",
+    "winner": "100 Thieves",
+    "maps_count": 27,
+    "results_url": "https://www.hltv.org/results?event=9135",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9258,
+    "name": "Stake Ranked Episode 6",
+    "winner": "Luminosity",
+    "maps_count": 27,
+    "results_url": "https://www.hltv.org/results?event=9258",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9273,
+    "name": "Tipsport RUSH Brno 2026",
+    "winner": "SINNERS",
+    "maps_count": 20,
+    "results_url": "https://www.hltv.org/results?event=9273",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9303,
+    "name": "PGL Major Singapore 2026 Stage 1",
+    "winner": null,
+    "maps_count": 45,
+    "results_url": "https://www.hltv.org/results?event=9303",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9304,
+    "name": "PGL Major Singapore 2026 Stage 2",
+    "winner": null,
+    "maps_count": 53,
+    "results_url": "https://www.hltv.org/results?event=9304",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9379,
+    "name": "ESL Challenger League Season 52 Europe Cup 13",
+    "winner": "magic",
+    "maps_count": 2,
+    "results_url": "https://www.hltv.org/results?event=9379",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9436,
+    "name": "ROG JOURNEY Winter 2026",
+    "winner": "BIG",
+    "maps_count": 31,
+    "results_url": "https://www.hltv.org/results?event=9436",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9386,
+    "name": "ESL Challenger League Season 52 South America Cup 4",
+    "winner": "DENDELE",
+    "maps_count": 3,
+    "results_url": "https://www.hltv.org/results?event=9386",
+    "start_date": null,
+    "end_date": null
+  },
+  {
     "event_id": 8302,
     "name": "PGL Major Singapore 2026",
-    "winner": null,
-    "maps_count": 95,
+    "winner": "FURIA",
+    "maps_count": 102,
     "results_url": "https://www.hltv.org/results?event=8302",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9285,
+    "name": "ESL Challenger League Season 52 Europe Finals",
+    "winner": "fnatic",
+    "maps_count": 7,
+    "results_url": "https://www.hltv.org/results?event=9285",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9415,
+    "name": "ZOWIE eXTREMESLAND Asia Open 2026",
+    "winner": null,
+    "maps_count": 1,
+    "results_url": "https://www.hltv.org/results?event=9415",
+    "start_date": null,
+    "end_date": null
+  },
+  {
+    "event_id": 9488,
+    "name": "Digital Crusade DraculaN Season 8",
+    "winner": null,
+    "maps_count": 17,
+    "results_url": "https://www.hltv.org/results?event=9488",
     "start_date": null,
     "end_date": null
   }
