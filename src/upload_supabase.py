@@ -95,8 +95,10 @@ def main():
 
     # 2. Matches
     print("Preparing cs2_matches...")
-    match_rows = [
-        {
+    match_rows = []
+    for r in conn.execute("SELECT * FROM matches").fetchall():
+        map_veto_json = json.loads(r["map_veto_json"]) if r["map_veto_json"] else None
+        match_rows.append({
             "match_id": r["match_id"],
             "event_id": r["event_id"],
             "team1": r["team1"],
@@ -104,12 +106,13 @@ def main():
             "score1": clean_val(r["score1"]),
             "score2": clean_val(r["score2"]),
             "format": r["format"],
+            "play_format": r["play_format"],
+            "stage": r["stage"],
+            "map_veto_json": map_veto_json,
             "url": r["url"],
             "match_date": r["match_date"],
             "created_at": r["created_at"],
-        }
-        for r in conn.execute("SELECT * FROM matches").fetchall()
-    ]
+        })
     upload_table("cs2_matches", "match_id", match_rows)
 
     # 3. Demos

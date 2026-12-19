@@ -16,6 +16,7 @@ from src.db import (
     get_db,
     get_db_conn,
     upsert_match,
+    upsert_match_info,
     upsert_demo,
     upsert_hltv_map_stat,
     upsert_hltv_player_stat,
@@ -108,6 +109,77 @@ def parse_match_page_demos(soup: BeautifulSoup, match_id: int) -> Optional[Dict[
     }
 
 
+VETO_LINE_RE = re.compile(r"^(\d+)\.\s*(.*)$")
+
+
+def _parse_map_veto(veto_box) -> List[Dict[str, Any]]:
+    """Parse the veto/pick-ban sequence from a `.real-veto-only` box."""
+    padding = veto_box.find("div", class_="padding") if veto_box else None
+    if not padding:
+        return []
+
+    veto: List[Dict[str, Any]] = []
+    for div in padding.find_all("div", recursive=False):
+        text = div.get_text(" ", strip=True)
+        match = VETO_LINE_RE.match(text)
+        if not match:
+            continue
+
+        step = int(match.group(1))
+        rest = match.group(2)
+
+        if rest.endswith(" was left over"):
+            veto.append({
+                "step": step,
+                "team": None,
+                "action": "left_over",
+                "map": rest[: -len(" was left over")].strip(),
+            })
+        elif " removed " in rest:
+            team, _, map_name = rest.partition(" removed ")
+            veto.append({"step": step, "team": team.strip(), "action": "removed", "map": map_name.strip()})
+        elif " picked " in rest:
+            team, _, map_name = rest.partition(" picked ")
+            veto.append({"step": step, "team": team.strip(), "action": "picked", "map": map_name.strip()})
+        else:
+            veto.append({"step": step, "team": None, "action": "unknown", "map": rest})
+
+    return veto
+
+
+def parse_match_page_info(soup: BeautifulSoup, match_id: int) -> Optional[Dict[str, Any]]:
+    """Extract format, LAN/Online context, stage, and map veto from a match page."""
+    info_box = soup.find("div", class_="preformatted-text")
+    veto_box = soup.find("div", class_="real-veto-only")
+
+    if info_box is None and veto_box is None:
+        return None
+
+    info: Dict[str, Any] = {"match_id": match_id}
+
+    if info_box is not None:
+        text = info_box.get_text("\n", strip=True)
+        best_of = re.match(r"Best of (\d+)\s*\(([^)]*)\)", text)
+        if best_of:
+            info["format"] = f"bo{best_of.group(1)}"
+            info["play_format"] = best_of.group(2).strip() or None
+
+        stage_lines = []
+        for line in text.splitlines():
+            line = line.strip()
+            if line.startswith("**"):
+                continue  # notes (e.g. coach substitution), not the stage itself
+            if line.startswith("*"):
+                stage_lines.append(line.lstrip("*").strip())
+        if stage_lines:
+            info["stage"] = " ".join(stage_lines)
+
+    if veto_box is not None:
+        info["map_veto"] = _parse_map_veto(veto_box)
+
+    return info
+
+
 def harvest_matches_for_event(
     event_id: int,
     resolve_demos: bool = True,
@@ -179,7 +251,14 @@ def harvest_matches_for_event(
                 resolved_count += 1
                 logger.info("[RESOLVED] Demo %d with maps: %s", demo_info["demo_id"], demo_info["maps"])
 
-            # 2. Extract HLTV Stats & Scoreboards
+            # 2. Extract match info (format, LAN/Online, stage) and map veto
+            match_info = parse_match_page_info(soup, match_id)
+            if match_info:
+                with get_db_conn() as conn:
+                    upsert_match_info(conn, match_info)
+                    conn.commit()
+
+            # 3. Extract HLTV Stats & Scoreboards
             parsed_stats = parse_hltv_match_stats(match_html, match_id=match_id, event_id=event_id)
             with get_db_conn() as conn:
                 for mr in parsed_stats["map_results"]:

@@ -441,6 +441,9 @@ python explore.py --utility        # Grenade detonation totals and map distribut
 | `score1` | `INTEGER` | Team 1 score |
 | `score2` | `INTEGER` | Team 2 score |
 | `format` | `TEXT` | Format (`bo1`, `bo3`, `bo5`) |
+| `play_format` | `TEXT` | `LAN` or `Online` (NULL if unknown) |
+| `stage` | `TEXT` | Stage/context text (e.g. `Group A upper bracket semi-final`) |
+| `map_veto_json` | `TEXT` | JSON list of map veto/pick-ban steps |
 | `url` | `TEXT` | Match page URL |
 | `match_date` | `TEXT` | Match timestamp |
 

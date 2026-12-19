@@ -49,6 +49,9 @@ def init_db(db_path: Path = DATABASE_PATH) -> None:
             score1 INTEGER,
             score2 INTEGER,
             format TEXT,
+            play_format TEXT,
+            stage TEXT,
+            map_veto_json TEXT,
             url TEXT NOT NULL,
             match_date TEXT,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -111,12 +114,18 @@ def init_db(db_path: Path = DATABASE_PATH) -> None:
         CREATE INDEX IF NOT EXISTS idx_hltv_map_stats_match ON hltv_map_stats(match_id);
         """)
 
-        # Migration: ensure round_swing column exists
+        # Migrations: ensure columns added after the initial schema exist
         cursor = conn.cursor()
         cursor.execute("PRAGMA table_info(hltv_player_stats);")
         existing_cols = {row["name"] for row in cursor.fetchall()}
         if "round_swing" not in existing_cols:
             conn.execute("ALTER TABLE hltv_player_stats ADD COLUMN round_swing REAL;")
+
+        cursor.execute("PRAGMA table_info(matches);")
+        match_cols = {row["name"] for row in cursor.fetchall()}
+        for col in ("play_format", "stage", "map_veto_json"):
+            if col not in match_cols:
+                conn.execute(f"ALTER TABLE matches ADD COLUMN {col} TEXT;")
 
 
 
@@ -152,6 +161,32 @@ def upsert_match(conn: sqlite3.Connection, match: Dict[str, Any]) -> None:
             match_date=excluded.match_date;
         """,
         match,
+    )
+
+
+def upsert_match_info(conn: sqlite3.Connection, info: Dict[str, Any]) -> None:
+    """Update match format, LAN/Online context, stage, and map veto from a match page."""
+    updates: Dict[str, Any] = {}
+
+    if info.get("format") is not None:
+        updates["format"] = info["format"]
+    if info.get("play_format") is not None:
+        updates["play_format"] = info["play_format"]
+    if info.get("stage") is not None:
+        updates["stage"] = info["stage"]
+
+    map_veto = info.get("map_veto")
+    if map_veto:
+        updates["map_veto_json"] = json.dumps(map_veto)
+
+    if not updates:
+        return
+
+    set_clause = ", ".join(f"{col} = :{col}" for col in updates)
+    updates["match_id"] = info["match_id"]
+    conn.execute(
+        f"UPDATE matches SET {set_clause} WHERE match_id = :match_id",
+        updates,
     )
 
 
