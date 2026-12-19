@@ -11,7 +11,7 @@ from src.config import (
     BROWSER_IMPERSONATE,
     DEFAULT_HEADERS,
     HLTV_BASE_URL,
-    HLTV_MVP_EVENTS_URL,
+    HLTV_SESSION_TARGET_URL,
     INITIAL_BACKOFF_SECONDS,
     MAX_REQUEST_DELAY_SECONDS,
     MAX_RETRIES,
@@ -62,7 +62,7 @@ class StealthHLTVClient:
         if self.auto_auth:
             self._init_session()
 
-    def _init_session(self, force: bool = False, target_url: str = HLTV_MVP_EVENTS_URL) -> None:
+    def _init_session(self, force: bool = False, target_url: str = HLTV_SESSION_TARGET_URL) -> None:
         """Load or acquire Cloudflare cookies and the matching Chrome User-Agent."""
         try:
             session_data = get_or_create_session(force=force, target_url=target_url)

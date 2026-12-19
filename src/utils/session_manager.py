@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 
 import websockets
 
-from src.config import CACHE_DIR, HLTV_MVP_EVENTS_URL, setup_logging
+from src.config import CACHE_DIR, HLTV_SESSION_TARGET_URL, setup_logging
 from src.utils.chrome import start_chrome, stop_chrome, wait_for_cdp_endpoint
 
 logger = logging.getLogger(__name__)
@@ -25,8 +25,12 @@ CHALLENGE_MARKERS = (
 
 def _required_selector(url: str) -> Optional[str]:
     """Return a selector proving that a protected page rendered real content."""
-    if urlparse(url).path == "/stats/events":
+    path = urlparse(url).path
+    if path == "/stats/events":
         return "table td.name-col a[href*='event=']"
+    if path == "/events":
+        # Event cards link to /events/{id}/...; proves the real events page rendered.
+        return "a[href*='/events/']"
     return None
 
 
@@ -71,7 +75,7 @@ def load_saved_session() -> Optional[Dict[str, Any]]:
 
 
 def acquire_cf_session(
-    timeout: int = 90, target_url: str = HLTV_MVP_EVENTS_URL
+    timeout: int = 90, target_url: str = HLTV_SESSION_TARGET_URL
 ) -> Dict[str, Any]:
     """Launch Chrome, solve Cloudflare, and verify the requested page itself."""
     logger.info("Launching Chrome via CDP to acquire Cloudflare clearance for %s...", target_url)
@@ -205,7 +209,7 @@ def acquire_cf_session(
 
 
 def get_or_create_session(
-    force: bool = False, target_url: str = HLTV_MVP_EVENTS_URL
+    force: bool = False, target_url: str = HLTV_SESSION_TARGET_URL
 ) -> Dict[str, Any]:
     """Return a saved session or acquire one verified against ``target_url``."""
     if not force:

@@ -68,7 +68,9 @@ DEMOS_DIR = STORAGE_DIR / "demos"
 LAKE_DIR = STORAGE_DIR / "lake"
 
 # External tools. Override with env vars; empty string means "not installed".
-# 7-Zip (7zz/7z) is preferred for reliable RAR5 extraction; unar is the fallback.
+# unrar (RARLAB) is preferred for RAR archives such as HLTV demos, since 7-Zip can
+# falsely report a valid RAR as corrupt; 7-Zip and unar remain fallbacks.
+UNRAR_PATH = os.getenv("UNRAR_PATH") or shutil.which("unrar") or ""
 UNAR_PATH = os.getenv("UNAR_PATH") or shutil.which("unar") or ""
 SEVEN_ZIP_PATH = os.getenv("SEVEN_ZIP_PATH") or shutil.which("7zz") or shutil.which("7z") or ""
 LSAR_PATH = os.getenv("LSAR_PATH") or shutil.which("lsar") or ""
@@ -110,6 +112,11 @@ HLTV_MVP_EVENTS_URL = (
     "https://www.hltv.org/stats/events"
     "?csVersion=CS2&startDate=2023-01-01&endDate=2026-12-31&rankingFilter=Top50"
 )
+
+# Page the Cloudflare cookie handshake opens to obtain cf_clearance. /stats/events is
+# heavily protected; the lighter /events page usually passes automated Chrome more
+# easily while still setting the same hltv.org cf_clearance cookie.
+HLTV_SESSION_TARGET_URL = "https://www.hltv.org/events"
 
 # Scraping & Caution Parameters
 MIN_REQUEST_DELAY_SECONDS = 5.0

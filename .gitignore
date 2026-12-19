@@ -21,5 +21,6 @@ data/cache/
 data/archives/
 data/demos/
 data/lake/
+data/hand_downloaded_top50
 *.parquet
 scratch/

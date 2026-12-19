@@ -13,6 +13,7 @@ from src.config import (
     LSAR_PATH,
     SEVEN_ZIP_PATH,
     UNAR_PATH,
+    UNRAR_PATH,
     setup_logging,
 )
 from src.db import get_db, get_db_conn
@@ -52,24 +53,37 @@ def _validate_downloaded_archive(path: Path) -> None:
 
 
 def verify_archive_integrity(path: Path) -> bool:
-    """Verify a downloaded .rar is complete and uncorrupted.
+    """Verify a downloaded archive is complete and uncorrupted.
 
-    Uses 7-Zip's ``t`` (test) command when available — a robust CRC check that
-    catches truncated RAR5 archives — otherwise falls back to ``lsar -t``.
+    Tries, in order of reliability: ``unrar t``, 7-Zip's ``t``, then ``lsar -t``.
+    ``unrar`` is the reference RAR tool and avoids 7-Zip's false negatives on some
+    valid HLTV RAR archives.
     """
-    cmd = None
+    candidates = []
+    if UNRAR_PATH:
+        candidates.append([UNRAR_PATH, "t", str(path)])
     if SEVEN_ZIP_PATH:
-        cmd = [SEVEN_ZIP_PATH, "t", str(path)]
-    elif LSAR_PATH:
-        cmd = [LSAR_PATH, "-t", str(path)]
-    if not cmd:
+        candidates.append([SEVEN_ZIP_PATH, "t", str(path)])
+    if LSAR_PATH:
+        candidates.append([LSAR_PATH, "-t", str(path)])
+    if not candidates:
         return True  # no integrity tool available
-    result = subprocess.run(cmd, capture_output=True, text=True)
-    if result.returncode != 0:
-        logger.warning("Archive integrity check failed for %s: rc=%d (%s)",
-                       path.name, result.returncode,
-                       (result.stdout + result.stderr).strip()[:200])
-    return result.returncode == 0
+
+    for cmd in candidates:
+        try:
+            result = subprocess.run(cmd, capture_output=True, text=True)
+        except OSError as exc:
+            logger.warning("Integrity tool %s failed to run: %s", Path(cmd[0]).name, exc)
+            continue
+        if result.returncode == 0:
+            return True
+        logger.warning(
+            "Archive integrity check failed with %s: rc=%d (%s)",
+            Path(cmd[0]).name,
+            result.returncode,
+            (result.stdout + result.stderr).strip()[:200],
+        )
+    return False
 
 
 def _has_rar_signature(path: Path) -> bool:
@@ -234,7 +248,7 @@ def download_demo_archive(demo_id: int, client: Optional[StealthHLTVClient] = No
 
 
 def extract_demo_archive(demo_id: int, archive_path: Path, keep_archive: bool = True) -> List[Path]:
-    """Unpack .rar archive via unar/7zz and validate CS2 demo files."""
+    """Unpack .rar archive via unrar/7-Zip/unar and validate CS2 demo files."""
     with get_db_conn() as conn:
         row = conn.execute("""
             SELECT d.demo_id, d.match_id,
@@ -262,13 +276,19 @@ def extract_demo_archive(demo_id: int, archive_path: Path, keep_archive: bool = 
 
     logger.info("Extracting %s into %s...", archive_path.name, extract_dir)
 
-    # 7-Zip handles RAR5 reliably; unar is only a fallback.
-    if SEVEN_ZIP_PATH:
+    # unrar (RARLAB) is the reference RAR tool and avoids 7-Zip's false negatives on
+    # HLTV's archives; 7-Zip and unar remain fallbacks (and can also handle zip).
+    if UNRAR_PATH:
+        cmd = [UNRAR_PATH, "x", "-y", str(archive_path), f"{extract_dir}/"]
+    elif SEVEN_ZIP_PATH:
         cmd = [SEVEN_ZIP_PATH, "x", str(archive_path), f"-o{extract_dir}", "-y"]
     elif UNAR_PATH:
         cmd = [UNAR_PATH, "-o", str(extract_dir), "-f", "-D", str(archive_path)]
     else:
-        raise RuntimeError("No extractor found. Install 7-Zip (7zz/7z) or unar, or set SEVEN_ZIP_PATH / UNAR_PATH.")
+        raise RuntimeError(
+            "No extractor found. Install unrar, 7-Zip (7zz/7z), or unar, "
+            "or set UNRAR_PATH / SEVEN_ZIP_PATH / UNAR_PATH."
+        )
 
     if not _has_rar_signature(archive_path):
         err_msg = (
