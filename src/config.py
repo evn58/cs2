@@ -97,14 +97,18 @@ for path in (
 # HLTV URLs
 HLTV_BASE_URL = "https://www.hltv.org"
 HLTV_MVP_EVENTS_URL = (
-    "https://www.hltv.org/stats/events"
-    "?csVersion=CS2&startDate=2023-01-01&endDate=2026-12-31&matchType=MvpEvents"
+    # "https://www.hltv.org/stats/events"
+    # "?csVersion=CS2&startDate=2023-01-01&endDate=2026-12-31&matchType=MvpEvents"
     
     # All events
     # https://www.hltv.org/stats/events?csVersion=CS2&startDate=2023-01-01&endDate=2026-12-31
     
     # LAN events only
     # https://www.hltv.org/stats/events?csVersion=CS2&startDate=2023-01-01&endDate=2026-12-31&matchType=Lan
+    
+    # Top 50 teams each team in amtch
+    "https://www.hltv.org/stats/events"
+    "?csVersion=CS2&startDate=2023-01-01&endDate=2026-12-31&rankingFilter=Top50"
 )
 
 # Scraping & Caution Parameters
