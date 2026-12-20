@@ -188,7 +188,7 @@ def sync_mvp_events(
     }
 
 
-def run_sync_daemon(interval_seconds: int = 1800, auto_parse: bool = False) -> None:
+def run_sync_daemon(interval_seconds: int = 3600, auto_parse: bool = False) -> None:
     """Continuously monitor and sync new matches at a fixed interval."""
     logger.info("Starting automated sync daemon (interval: %d seconds, auto_parse=%s)...",
                 interval_seconds, auto_parse)
@@ -218,7 +218,7 @@ if __name__ == "__main__":
     parser.add_argument("--all", action="store_true", help="Force sync check across all tournaments")
     parser.add_argument("--parse", action="store_true", help="Automatically trigger demo parsing for new matches")
     parser.add_argument("--watch", action="store_true", help="Run in continuous daemon mode")
-    parser.add_argument("--interval", type=int, default=1800, help="Watch mode interval in seconds (default: 1800)")
+    parser.add_argument("--interval", type=int, default=3600, help="Watch mode interval in seconds (default: 3600)")
 
     args = parser.parse_args()
 

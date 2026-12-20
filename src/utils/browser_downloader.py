@@ -114,7 +114,7 @@ async def _navigate_and_download(
         raise RuntimeError(f"Timed out waiting for browser download of {url}")
 
 
-def download_via_cdp(url: str, download_dir: Path, timeout: float = 180.0) -> Path:
+def download_via_cdp(url: str, download_dir: Path, timeout: float = 360.0) -> Path:
     """Download ``url`` via headful Chrome, solving any Cloudflare challenge.
 
     Returns the path to the downloaded file. Caller is responsible for moving
