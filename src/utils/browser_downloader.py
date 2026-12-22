@@ -11,7 +11,7 @@ import logging
 import os
 import time
 from pathlib import Path
-from typing import List
+from typing import List, Optional
 
 import websockets
 
@@ -36,6 +36,54 @@ def _find_new_files(download_dir: Path, before: List[str]) -> List[Path]:
     return out
 
 
+async def _await_file_ready(candidate: Path, upto_seconds: float = 15.0) -> bool:
+    """Wait until ``candidate`` exists, is non-empty, and its size stops changing."""
+    deadline = time.time() + upto_seconds
+    last_size = -1
+    stable_since = time.time()
+    while time.time() < deadline:
+        try:
+            cur = candidate.stat().st_size
+        except FileNotFoundError:
+            await asyncio.sleep(0.5)
+            continue
+        if cur == 0:
+            await asyncio.sleep(0.5)
+            continue
+        if cur != last_size:
+            last_size = cur
+            stable_since = time.time()
+        elif time.time() - stable_since >= 2.0:
+            return True
+        await asyncio.sleep(0.5)
+    try:
+        return candidate.exists() and candidate.stat().st_size > 0
+    except FileNotFoundError:
+        return False
+
+
+async def _resolve_downloaded_file(
+    download_dir: Path, before: List[str], suggested_name: Optional[str]
+) -> Optional[Path]:
+    """Locate the finished download by Chrome's reported name, then by directory scan."""
+    if suggested_name:
+        candidate = download_dir / suggested_name
+        if await _await_file_ready(candidate):
+            return candidate
+
+    found = _find_new_files(download_dir, before)
+    if found:
+        return found[0]
+
+    # CIFS/SMB mounts can lag on the .crdownload -> .rar rename; poll a little longer.
+    for _ in range(20):
+        await asyncio.sleep(0.5)
+        found = _find_new_files(download_dir, before)
+        if found:
+            return found[0]
+    return None
+
+
 async def _navigate_and_download(
     ws_url: str,
     url: str,
@@ -43,9 +91,21 @@ async def _navigate_and_download(
     before: List[str],
     timeout: float,
 ) -> Path:
-    """Drive Chrome to navigate to ``url`` and wait for the resulting file."""
+    """Drive Chrome to ``url`` and return the downloaded file via CDP download events."""
     async with websockets.connect(ws_url, max_size=None) as ws:
         counter = 0
+        suggested_name: Optional[str] = None
+        completed = asyncio.Event()
+
+        def handle_event(m: dict) -> None:
+            nonlocal suggested_name
+            method = m.get("method")
+            params = m.get("params") or {}
+            if method == "Browser.downloadWillBegin":
+                suggested_name = params.get("suggestedFilename")
+            elif method == "Browser.downloadProgress":
+                if params.get("state") == "completed":
+                    completed.set()
 
         async def call(method: str, params: Optional[dict] = None, sid: Optional[str] = None):
             nonlocal counter
@@ -59,6 +119,7 @@ async def _navigate_and_download(
             await ws.send(json.dumps(msg))
             while True:
                 m = json.loads(await ws.recv())
+                handle_event(m)
                 if m.get("id") == mid:
                     return m
 
@@ -90,31 +151,29 @@ async def _navigate_and_download(
         await call("Page.navigate", {"url": url}, sid)
 
         deadline = time.time() + timeout
-        while time.time() < deadline:
-            await asyncio.sleep(1)
-            candidates = _find_new_files(download_dir, before)
-            if not candidates:
-                continue
+        while not completed.is_set():
+            remaining = deadline - time.time()
+            if remaining <= 0:
+                break
+            try:
+                raw = await asyncio.wait_for(ws.recv(), timeout=remaining)
+            except asyncio.TimeoutError:
+                break
+            handle_event(json.loads(raw))
 
-            # Wait for the file size to stabilise (download fully flushed to disk).
-            target = candidates[0]
-            stable_since = time.time()
-            last_size = target.stat().st_size
-            while time.time() - stable_since < 3.0:
-                await asyncio.sleep(0.5)
-                try:
-                    cur = target.stat().st_size
-                except FileNotFoundError:
-                    cur = -1
-                if cur != last_size:
-                    last_size = cur
-                    stable_since = time.time()
-            return target
+        result = await _resolve_downloaded_file(download_dir, before, suggested_name)
+        if result is not None:
+            logger.info(
+                "Browser download complete: %s (%.1f MB)",
+                result.name,
+                result.stat().st_size / (1024 * 1024),
+            )
+            return result
 
         raise RuntimeError(f"Timed out waiting for browser download of {url}")
 
 
-def download_via_cdp(url: str, download_dir: Path, timeout: float = 360.0) -> Path:
+def download_via_cdp(url: str, download_dir: Path, timeout: float = 1800.0) -> Path:
     """Download ``url`` via headful Chrome, solving any Cloudflare challenge.
 
     Returns the path to the downloaded file. Caller is responsible for moving

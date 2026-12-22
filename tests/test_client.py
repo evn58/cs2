@@ -1,4 +1,5 @@
 import unittest
+from pathlib import Path
 from unittest.mock import Mock, patch
 
 from curl_cffi import BrowserType
@@ -71,6 +72,28 @@ class StealthHLTVClientTests(unittest.TestCase):
                 self.client.get(HLTV_MVP_EVENTS_URL)
 
         refresh.assert_not_called()
+
+    def test_challenge_with_cache_path_falls_back_to_cdp_fetch(self):
+        response = Mock(status_code=403, text="<title>Just a moment...</title>")
+        session = Mock()
+        session.get.return_value = response
+        self.client._session.close()
+        self.client._session = session
+
+        cache_path = Path("/nonexistent/match_2367336.html")
+        with patch(
+            "src.utils.client.fetch_page_html", return_value="<html>real</html>"
+        ) as fetch:
+            result = self.client.get(
+                "https://www.hltv.org/matches/2367336/x", cache_path=cache_path
+            )
+
+        self.assertEqual(result, "<html>real</html>")
+        fetch.assert_called_once_with(
+            url="https://www.hltv.org/matches/2367336/x",
+            cache_path=cache_path,
+            referer=None,
+        )
 
     def test_forced_refresh_does_not_hide_cdp_failures(self):
         with patch(

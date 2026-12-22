@@ -18,6 +18,7 @@ from src.config import (
     MIN_REQUEST_DELAY_SECONDS,
 )
 from src.utils.cache import DiskCache
+from src.utils.cdp_fetch import fetch_page_html
 from src.utils.session_manager import get_or_create_session
 
 logger = logging.getLogger(__name__)
@@ -189,15 +190,27 @@ class StealthHLTVClient:
 
             except CloudflareChallengeError as e:
                 logger.warning("Cloudflare challenge encountered: %s", e)
+                # curl_cffi impersonates chrome152 while the installed Chrome that
+                # obtained cf_clearance is chrome158; Cloudflare binds the cookie to
+                # that TLS fingerprint, so a session refresh + retry keeps returning
+                # 403. Fetch the rendered page through headful Chrome instead.
+                if cache_path is not None:
+                    try:
+                        html = fetch_page_html(url=url, cache_path=cache_path, referer=referer)
+                    except Exception as cdp_err:
+                        logger.error("CDP page fetch failed for %s: %s", url, cdp_err)
+                        raise CloudflareChallengeError(str(e)) from cdp_err
+                    self.consecutive_errors = 0
+                    return html
+
                 if self.auto_auth and attempt <= 2 and attempt < self.max_retries:
                     logger.info("Attempting automated session refresh via Chrome CDP...")
                     self._init_session(force=True, target_url=url)
                     headers = self.build_headers(referer)
                     time.sleep(2.0)
                     continue
-                else:
-                    logger.critical("Circuit breaker tripped. Halting execution to protect IP!")
-                    raise
+                logger.critical("Circuit breaker tripped. Halting execution to protect IP!")
+                raise
 
             except Exception as e:
                 logger.warning("Request error on attempt %d/%d: %s", attempt, self.max_retries, e)

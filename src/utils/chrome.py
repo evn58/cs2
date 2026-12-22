@@ -1,5 +1,7 @@
 """Start, poll, and stop a Chrome instance with the DevTools (CDP) port open."""
 import json
+import os
+import signal
 import subprocess
 import time
 import urllib.request
@@ -18,7 +20,12 @@ def start_chrome(port: int, profile_name: str) -> subprocess.Popen:
         "--no-default-browser-check",
         "about:blank",
     ]
-    return subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return subprocess.Popen(
+        cmd,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        start_new_session=True,
+    )
 
 
 def wait_for_cdp_endpoint(port: int, timeout: float = 60.0) -> Optional[dict]:
@@ -34,9 +41,22 @@ def wait_for_cdp_endpoint(port: int, timeout: float = 60.0) -> Optional[dict]:
 
 
 def stop_chrome(proc: subprocess.Popen) -> None:
-    """Stop only the Chrome process we started."""
-    proc.terminate()
+    """Stop the Chrome process group we started, including its window/children."""
+    if proc.poll() is not None:
+        return
+
+    # Chrome spawns many children; kill the whole session group so no orphan
+    # window survives. start_new_session=True makes the child its own session
+    # leader, so its process group id equals its pid.
+    try:
+        os.killpg(proc.pid, signal.SIGTERM)
+    except (ProcessLookupError, PermissionError):
+        pass
+
     try:
         proc.wait(timeout=5)
     except subprocess.TimeoutExpired:
-        proc.kill()
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
